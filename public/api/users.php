@@ -48,10 +48,6 @@ try {
             'prenomUtilisateur',
             'emailUtilisateur',
             'mdpUtilisateur',
-            'dateNaissance',
-            'genreUtilisateur',
-            'languePrincipale',
-            'idEquipe'
         ];
         if (!is_array($datas)) {
             ans(400, ['erreur' => 'JSON invalide']);
@@ -115,7 +111,6 @@ try {
             'specificite' => $datas['specificite'] ?? null,
             'equipe' => $datas['idEquipe'] ?? null
         ]);
-
         ans(201, [
             'message' => 'Utilisateur créé',
             'id' => (int)$pdo->lastInsertId()
