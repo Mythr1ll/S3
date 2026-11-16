@@ -2,6 +2,22 @@ body{
     background-color: #3a2e39;
 }
 
-.logo{
-    background-color: #EB6F92;
+.card {
+  display: flex;
+  justify-content: space-between; /* un bloc à gauche, un à droite */
+  align-items: center;
+  gap: 24px;
+  padding: 16px;
+}
+
+.card-left {
+  flex: 1; /* prend la place restante */
+}
+
+.card-right {
+  display: flex;
+  flex-direction: column; /* empile récompense / places / bouton */
+  align-items: flex-end;  /* aligne le contenu sur la droite */
+  gap: 8px;
+  text-align: right;
 }

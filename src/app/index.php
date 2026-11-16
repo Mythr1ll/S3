@@ -42,9 +42,28 @@ try {
     <title>S3</title>
 </head>
 <body>
-    <?php
-        include_once 'header.php';
-    ?>
+    <h1>LabExpe</h1>
+    <br>
+    <p>Application de gestion des expérimentations de recherche de Le Mans<br>
+        Université. Les chercheurs publient leurs études, les participants<br>
+        s'inscrivent aux créneaux disponibles.</p>
+    <br>
+    <button><a href="experimentations.php">Voir les expérimentations</a></button>
+    <br>
+    <br>
+    <br>
+    <p>Ouvertes aux inscriptions</p>
+    <article class="card">
+        <div class="card-left">
+            <h3>Impact du bruit ambiant sur la concentration</h3>
+            <p>Étude des effets du bruit ambiant sur les performances cognitives…</p>
+        </div>
 
+        <div class="card-right">
+            <span class="reward">Chèque cadeau 20€</span>
+            <span class="places">29 places</span>
+            <button><a href="inscriptionExpe.php">S'inscrire</a></button>
+        </div>
+    </article>
 </body>
 </html>
