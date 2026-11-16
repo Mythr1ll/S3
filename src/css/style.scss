@@ -21,3 +21,18 @@ body{
   gap: 8px;
   text-align: right;
 }
+
+.section-header {
+  display: flex;
+  justify-content: space-between; // titre à gauche, "Toutes →" à droite
+  align-items: baseline;
+  margin-bottom: 16px;
+
+  h2, a {
+    font-size: 0.9rem;
+    font-weight: 400;
+    margin: 0;
+    color: #8a8696;
+    text-decoration: none;
+  }
+}

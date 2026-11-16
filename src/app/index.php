@@ -52,7 +52,10 @@ try {
     <br>
     <br>
     <br>
-    <p>Ouvertes aux inscriptions</p>
+    <div class="section-header">
+        <h2>Ouvertes aux inscriptions</h2>
+        <a href="experimentations.php">Toutes →</a>
+    </div>
     <article class="card">
         <div class="card-left">
             <h3>Impact du bruit ambiant sur la concentration</h3>
