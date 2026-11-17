@@ -1,5 +1,62 @@
 <?php
+session_start();
+
 require_once __DIR__ . '/../includes/database.php';
+
+$error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    try {
+        $sql = "SELECT idUtilisateur, nomUtilisateur, prenomUtilisateur,
+                       emailUtilisateur, mdpUtilisateur, statutCompte
+                FROM UTILISATEUR
+                WHERE emailUtilisateur = :email";
+
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->execute([
+            ':email' => $email
+        ]);
+
+        $user = $stmt->fetch();
+
+        if ($user) {
+
+            if (password_verify($password, $user['mdpUtilisateur'])) {
+
+                if ($user['statutCompte'] === 'actif') {
+
+                    session_regenerate_id(true);
+
+                    $_SESSION['idUtilisateur'] = $user['idUtilisateur'];
+                    $_SESSION['nomUtilisateur'] = $user['nomUtilisateur'];
+                    $_SESSION['prenomUtilisateur'] = $user['prenomUtilisateur'];
+                    $_SESSION['emailUtilisateur'] = $user['emailUtilisateur'];
+
+                    header('Location: ../../index.php');
+                    exit();
+
+                } else {
+                    $error = "Votre compte n'est pas actif.";
+                }
+
+            } else {
+                $error = "Mot de passe incorrect.";
+            }
+
+        } else {
+            $error = "Aucun utilisateur trouvé avec cette adresse email.";
+        }
+
+    } catch (PDOException $e) {
+        error_log($e->getMessage());
+        $error = "Une erreur est survenue lors de la connexion.";
+    }
+}
 ?>
 <html lang="fr" prefix="og: https://ogp.me/ns#">
 <head>
@@ -26,14 +83,23 @@ require_once __DIR__ . '/../includes/database.php';
 
         <section class="login-box">
 
-            <form>
+            <form action="signin.php" method="POST">
+
+                <?php if (!empty($error)): ?>
+                    <div class="error-message">
+                        <?= htmlspecialchars($error) ?>
+                    </div>
+                <?php endif; ?>
 
                 <div class="field">
                     <label for="email">Adresse Mail / Identifiant</label>
                     <input
                         type="text"
                         id="email"
+                        name="email"
                         placeholder="john.doe.etu@univ-lemans.fr / IXXXXXXX"
+                        value="<?= htmlspecialchars($_POST['email'] ?? '') ?>"
+                        required
                     >
                 </div>
 
@@ -42,10 +108,13 @@ require_once __DIR__ . '/../includes/database.php';
                     <input
                         type="password"
                         id="password"
+                        name="password"
+                        required
                     >
                 </div>
 
                 <div class="buttons">
+
                     <button type="submit" class="btn-login">
                         <i class="fa-solid fa-right-to-bracket"></i>
                         Se Connecter
@@ -53,8 +122,11 @@ require_once __DIR__ . '/../includes/database.php';
 
                     <button type="button" class="btn-lmu">
                         <i class="fa-solid fa-building-columns"></i>
-                        Se Connecter avec LMU
+                        <a href="https://cas.univ-lemans.fr/cas/login?service=http%3A%2F%2Fmon-ent-etudiant.univ-lemans.fr%2F_authenticate%3FrequestedURL%3D%252Ffr%252Findex.html">
+                            Se Connecter avec LMU
+                        </a>
                     </button>
+
                 </div>
 
                 <div class="register">
@@ -63,6 +135,7 @@ require_once __DIR__ . '/../includes/database.php';
                 </div>
 
             </form>
+
 
         </section>
 
