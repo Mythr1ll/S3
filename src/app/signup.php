@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../includes/database.php';
+
 $error = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -8,47 +10,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $firstname = trim($_POST['firstname'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
-    $confirmPassword = $_POST['confirm-password'] ?? '';
 
-    if ($password !== $confirmPassword) {
-
-        $error = "Les mots de passe ne correspondent pas.";
-
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = 'Adresse email invalide.';
     } else {
+        try {
+            $motDePasse = password_hash($password, PASSWORD_DEFAULT);
+            $requete = $pdo->prepare(
+                "INSERT INTO UTILISATEUR (
+                    nomUtilisateur,
+                    prenomUtilisateur,
+                    emailUtilisateur,
+                    mdpUtilisateur,
+                    dateCompte,
+                    statutCompte
+                ) VALUES (
+                    :nom,
+                    :prenom,
+                    :email,
+                    :mdp,
+                    NOW(),
+                    'actif'
+                )"
+            );
+            $requete->execute([
+                'nom' => $lastname,
+                'prenom' => $firstname,
+                'email' => $email,
+                'mdp' => $motDePasse
+            ]);
 
-        $datas = [
-            'nomUtilisateur' => $lastname,
-            'prenomUtilisateur' => $firstname,
-            'emailUtilisateur' => $email,
-            'mdpUtilisateur' => $password
-        ];
-
-        $ch = curl_init(
-            'http://localhost:8000/src/public/api/users.php'
-        );
-
-        curl_setopt_array($ch, [
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => json_encode($datas),
-            CURLOPT_HTTPHEADER => [
-                'Content-Type: application/json'
-            ],
-            CURLOPT_RETURNTRANSFER => true
-        ]);
-
-        $response = curl_exec($ch);
-        $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-
-        curl_close($ch);
-
-        $result = json_decode($response, true);
-
-        if ($status === 201) {
-            header('Location: login.php?registered=1');
-            exit;
+        header('Location: signin.php?registered=1');
+        exit;
+        } catch (PDOException $exception) {
+            error_log($exception->getMessage());
+            $error = $exception->getCode() === '23000'
+                ? 'Cette adresse email est déjà utilisée.'
+                : "Erreur lors de la création du compte.";
         }
-
-        $error = $result['erreur'] ?? "Erreur lors de la création du compte.";
     }
 }
 
@@ -116,16 +115,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     name="password" placeholder="Créer un mot de passe" required>
                 </div>
 
-                <div class="field">
-                    <label for="confirm-password">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        Confirmer le mot de passe
-                    </label>
-                    <input type="password" id="confirm-password"
-                    name="confirm-password"
-                    placeholder="Confirmer le mot de passe" required>
-                </div>
-
                 <div class="buttons">
                     <button type="submit" class="btn-signup">
                         <i class="fa-solid fa-user-plus"></i>
@@ -135,7 +124,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="register">
                     Vous avez déjà un compte ?
-                    <a href="login.html">Connectez-vous.</a>
+                    <a href="signin.php">Connectez-vous.</a>
                 </div>
                 <?php if (!empty($error)): ?>
                     <p class="error">

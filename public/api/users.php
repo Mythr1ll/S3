@@ -77,25 +77,15 @@ try {
                     prenomUtilisateur,
                     emailUtilisateur,
                     mdpUtilisateur,
-                    dateNaissance,
                     dateCompte,
-                    statutCompte,
-                    genreUtilisateur,
-                    languePrincipale,
-                    specificite,
-                    idEquipe
+                    statutCompte
                 ) VALUES (
                     :nom,
                     :prenom,
                     :email,
                     :mdp,
-                    :naissance,
                     NOW(),
-                    'actif',
-                    :genre,
-                    :langue,
-                    :specificite,
-                    :equipe
+                    'actif'
                 )";
 
         $requete = $pdo->prepare($sql);
@@ -104,12 +94,7 @@ try {
             'nom' => trim($datas['nomUtilisateur']),
             'prenom' => trim($datas['prenomUtilisateur']),
             'email' => trim($datas['emailUtilisateur']),
-            'mdp' => $motDePasse,
-            'naissance' => $datas['dateNaissance'] ?? null,
-            'genre' => $datas['genreUtilisateur'] ?? null,
-            'langue' => $datas['languePrincipale'] ?? null,
-            'specificite' => $datas['specificite'] ?? null,
-            'equipe' => $datas['idEquipe'] ?? null
+            'mdp' => $motDePasse
         ]);
         ans(201, [
             'message' => 'Utilisateur créé',
