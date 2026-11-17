@@ -141,6 +141,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     </main>
 
+    <style>
+        .error-message {
+            background-color: #ffe5e5;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+
 </body>
 </html>
 </html>
