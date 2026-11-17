@@ -42,6 +42,7 @@ try {
     <title>S3</title>
 </head>
 <body>
+    <?php require_once __DIR__ . '/../includes/header.php'; ?>
     <h1>LabExpe</h1>
     <br>
     <p>Application de gestion des expérimentations de recherche de Le Mans<br>
@@ -68,5 +69,6 @@ try {
             <button><a href="inscriptionExpe.php">S'inscrire</a></button>
         </div>
     </article>
+    <?php require_once __DIR__ . '/../includes/footer.php'; ?>
 </body>
 </html>

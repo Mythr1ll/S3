@@ -1,0 +1,40 @@
+body{
+    background-color: #3a2e39;
+}
+
+//index
+.card {
+  display: flex;
+  justify-content: space-between; /* un bloc à gauche, un à droite */
+  align-items: center;
+  gap: 24px;
+  padding: 16px;
+}
+
+.card-left {
+  flex: 1; /* prend la place restante */
+}
+
+.card-right {
+  display: flex;
+  flex-direction: column; /* empile récompense / places / bouton */
+  align-items: flex-end;  /* aligne le contenu sur la droite */
+  gap: 8px;
+  text-align: right;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between; // titre à gauche, "Toutes →" à droite
+  align-items: baseline;
+  margin-bottom: 16px;
+
+  h2, a {
+    font-size: 0.9rem;
+    font-weight: 400;
+    margin: 0;
+    color: #8a8696;
+    text-decoration: none;
+  }
+}
+//
