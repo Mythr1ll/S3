@@ -2,7 +2,6 @@ body{
     background-color: #3a2e39;
 }
 
-//index
 .card {
   display: flex;
   justify-content: space-between; /* un bloc à gauche, un à droite */
@@ -19,8 +18,7 @@ body{
   display: flex;
   flex-direction: column; /* empile récompense / places / bouton */
   align-items: flex-end;  /* aligne le contenu sur la droite */
-  gap: 8px;
-  text-align: right;
+  gap: 6px;
 }
 
 .section-header {
@@ -37,4 +35,8 @@ body{
     text-decoration: none;
   }
 }
-//
+
+.places {
+  font-size: 0.8rem;
+  color: #8a8696;
+}

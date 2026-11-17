@@ -1,34 +1,25 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-require_once __DIR__ . '/../../vendor/autoload.php';
+require_once __DIR__ . '/../includes/database.php';
 
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../..');
-$dotenv->load();
+$sql = "
+    SELECT EXPERIMENTATION.idExpe, EXPERIMENTATION.nomExpe, EXPERIMENTATION.descExpe,
+        (
+            SELECT COALESCE(SUM(CRENEAU.maxParticipantCreneau), 0) FROM CRENEAU
+            WHERE CRENEAU.idExpe = EXPERIMENTATION.idExpe AND CRENEAU.dateFinCreneau > NOW()
+        ) - (
+            SELECT COUNT(*) FROM INSCRIPTION
+            JOIN CRENEAU ON CRENEAU.idCreneau = INSCRIPTION.idCreneau
+            WHERE CRENEAU.idExpe = EXPERIMENTATION.idExpe
+              AND CRENEAU.dateFinCreneau > NOW()
+              AND INSCRIPTION.statutInscription IN ('Acceptée', 'En attente')
+        ) AS placesRestantes
+    FROM EXPERIMENTATION
+    WHERE EXPERIMENTATION.statutExpe = 'En cours'
+    ORDER BY EXPERIMENTATION.dateDebutExpe DESC
+    LIMIT 3";
 
-$host = $_ENV['DB_HOST'];
-$dbname = $_ENV['DB_NAME'];
-$username = $_ENV['DB_USER'];
-$password = $_ENV['DB_PASSWORD'];
-
-try {
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-        $username,
-        $password
-    );
-
-    $pdo->setAttribute(
-        PDO::ATTR_ERRMODE,
-        PDO::ERRMODE_EXCEPTION
-    );
-
-    echo "connected";
-
-} catch (PDOException $e) {
-    die("Database connection failed.");
-}?>
+$experimentations = $pdo->query($sql)->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="fr" prefix="og: https://ogp.me/ns#">
 <head>
@@ -36,7 +27,7 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/src/css/index.css">
     <meta og:title content="S3">
-    <meta og:type content="website"> 
+    <meta og:type content="website">
     <meta og:image content="#">
     <meta og:url content="http://localhost:8000/src/app/index.php">
     <title>S3</title>
@@ -57,18 +48,25 @@ try {
         <h2>Ouvertes aux inscriptions</h2>
         <a href="experimentations.php">Toutes →</a>
     </div>
-    <article class="card">
-        <div class="card-left">
-            <h3>Impact du bruit ambiant sur la concentration</h3>
-            <p>Étude des effets du bruit ambiant sur les performances cognitives…</p>
-        </div>
 
-        <div class="card-right">
-            <span class="reward">Chèque cadeau 20€</span>
-            <span class="places">29 places</span>
-            <button><a href="inscriptionExpe.php">S'inscrire</a></button>
-        </div>
-    </article>
+    <?php foreach ($experimentations as $expe): ?>
+        <article class="card">
+            <div class="card-left">
+                <h3><?= htmlspecialchars($expe['nomExpe']) ?></h3>
+                <p><?= htmlspecialchars($expe['descExpe']) ?></p>
+            </div>
+
+            <div class="card-right">
+                <span class="places"><?= (int) $expe['placesRestantes'] ?> places</span>
+                <button><a href="inscriptionExpe.php?id=<?= (int) $expe['idExpe'] ?>">S'inscrire</a></button>
+            </div>
+        </article>
+    <?php endforeach; ?>
+
+    <?php if (empty($experimentations)): ?>
+        <p>Aucune expérimentation ouverte pour le moment.</p>
+    <?php endif; ?>
+
     <?php require_once __DIR__ . '/../includes/footer.php'; ?>
 </body>
 </html>
