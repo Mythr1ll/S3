@@ -11,7 +11,7 @@ $sql = "
             JOIN CRENEAU ON CRENEAU.idCreneau = INSCRIPTION.idCreneau
             WHERE CRENEAU.idExpe = EXPERIMENTATION.idExpe
               AND CRENEAU.dateFinCreneau > NOW()
-              AND INSCRIPTION.statutInscription IN ('Acceptée', 'En attente')
+              AND INSCRIPTION.statutIncription IN ('Acceptée', 'En attente')
         ) AS placesRestantes
     FROM EXPERIMENTATION
     WHERE EXPERIMENTATION.statutExpe = 'En cours'
