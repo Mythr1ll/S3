@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $_SESSION['prenomUtilisateur'] = $user['prenomUtilisateur'];
                     $_SESSION['emailUtilisateur'] = $user['emailUtilisateur'];
 
-                    header('Location: ../../index.php');
+                    header('Location: index.php');
                     exit();
 
                 } else {
