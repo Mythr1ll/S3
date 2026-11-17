@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/../includes/database.php';
-<<<<<<< HEAD
 
 $sql = "
     SELECT EXPERIMENTATION.idExpe, EXPERIMENTATION.nomExpe, EXPERIMENTATION.descExpe,
@@ -20,15 +19,13 @@ $sql = "
     LIMIT 3";
 
 $experimentations = $pdo->query($sql)->fetchAll();
-=======
->>>>>>> main
 ?>
 <!DOCTYPE html>
 <html lang="fr" prefix="og: https://ogp.me/ns#">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/src/css/index.css">
+    <link rel="stylesheet" href="/src/css/style.css">
     <meta og:title content="S3">
     <meta og:type content="website">
     <meta og:image content="#">
@@ -36,7 +33,6 @@ $experimentations = $pdo->query($sql)->fetchAll();
     <title>S3</title>
 </head>
 <body>
-<<<<<<< HEAD
     <?php require_once __DIR__ . '/../includes/header.php'; ?>
     <h1>LabExpe</h1>
     <br>
@@ -72,8 +68,5 @@ $experimentations = $pdo->query($sql)->fetchAll();
     <?php endif; ?>
 
     <?php require_once __DIR__ . '/../includes/footer.php'; ?>
-=======
-
->>>>>>> main
 </body>
 </html>
