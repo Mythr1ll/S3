@@ -1,68 +1,10 @@
-<?php
-session_start();
 
-require_once __DIR__ . '/../includes/database.php';
-
-$error = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $email = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
-
-    try {
-        $sql = "SELECT idUtilisateur, nomUtilisateur, prenomUtilisateur,
-                       emailUtilisateur, mdpUtilisateur, statutCompte
-                FROM UTILISATEUR
-                WHERE emailUtilisateur = :email";
-
-        $stmt = $pdo->prepare($sql);
-
-        $stmt->execute([
-            ':email' => $email
-        ]);
-
-        $user = $stmt->fetch();
-
-        if ($user) {
-
-            if (password_verify($password, $user['mdpUtilisateur'])) {
-
-                if ($user['statutCompte'] === 'actif') {
-
-                    session_regenerate_id(true);
-
-                    $_SESSION['idUtilisateur'] = $user['idUtilisateur'];
-                    $_SESSION['nomUtilisateur'] = $user['nomUtilisateur'];
-                    $_SESSION['prenomUtilisateur'] = $user['prenomUtilisateur'];
-                    $_SESSION['emailUtilisateur'] = $user['emailUtilisateur'];
-
-                    header('Location: index.php');
-                    exit();
-
-                } else {
-                    $error = "Votre compte n'est pas actif.";
-                }
-
-            } else {
-                $error = "Mot de passe incorrect.";
-            }
-
-        } else {
-            $error = "Aucun utilisateur trouvé avec cette adresse email.";
-        }
-
-    } catch (PDOException $e) {
-        error_log($e->getMessage());
-        $error = "Une erreur est survenue lors de la connexion.";
-    }
-}
-?>
+<!DOCTYPE html>
 <html lang="fr" prefix="og: https://ogp.me/ns#">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/src/css/signin.css">
+    <link rel="stylesheet" href="/css/signin.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <meta og:title content="S3">
     <meta og:type content="website">
@@ -74,16 +16,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <main class="container">
 
-        <header class="header">
-
-            <!-- Emplacement de l'image du logo -->
-            <div class="logo-placeholder"></div>
-
-        </header>
 
         <section class="login-box">
 
-            <form action="signin.php" method="POST">
+            <form action="/signin.php" method="POST">
 
                 <?php if (!empty($error)): ?>
                     <div class="error-message">
@@ -131,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="register">
                     Vous n'avez pas de compte ?
-                    <a href="signup.php">Créez-en un.</a>
+                    <a href="/signup.php">Créez-en un.</a>
                 </div>
 
             </form>
@@ -155,5 +91,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </style>
 
 </body>
-</html>
 </html>
