@@ -1,3 +1,7 @@
+<php?>
+    $pageTitle = "Contact - LabExp";
+    include 'header.php';
+</php>
 
 <main class="contact-main">
 
@@ -62,5 +66,8 @@
     </section>
 
 </main>
+<php?>
+    include 'footer.php';
+</php>
 
 
