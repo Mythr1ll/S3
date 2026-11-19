@@ -432,6 +432,41 @@ body {
     padding: 35px 20px 0;
   }
 }
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-tab {
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  border: 1px solid;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+/* Bouton rose transparent */
+.filter-tab--rose {
+  color: #EB6F92;
+  background: rgba(235, 111, 146, 0.15);
+  border-color: rgba(235, 111, 146, 0.5);
+}
+
+.filter-tab--rose:hover {
+  background: rgba(235, 111, 146, 0.25);
+}
+
+/* Bouton gris-violet transparent */
+.filter-tab--gris {
+  color: #908CAA;
+  background: rgba(144, 140, 170, 0.12);
+  border-color: rgba(144, 140, 170, 0.4);
+}
+
+.filter-tab--gris:hover {
+  background: rgba(144, 140, 170, 0.22);
+}
+
 body {
   background-color: #121212;
   color: #E0DEF4;

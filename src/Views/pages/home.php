@@ -14,6 +14,7 @@
     </div>
 
     <?php foreach ($experimentations as $expe): ?>
+    if(<?= (int) $expe['placesRestantes'] ?> > 0) {
         <article class="card">
             <div class="card-left">
                 <h3><?= htmlspecialchars($expe['nomExpe']) ?></h3>
@@ -25,6 +26,7 @@
                 <a class="btn btn-outline" href="inscriptionExpe.php?id=<?= (int) $expe['idExpe'] ?>">S'inscrire</a>
             </div>
         </article>
+    }
     <?php endforeach; ?>
 
     <?php if (empty($experimentations)): ?>
