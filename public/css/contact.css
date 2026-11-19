@@ -1,0 +1,121 @@
+.contact-page {
+  color: #4A363B;
+  font-family: Arial, sans-serif;
+}
+
+.contact-hero {
+  background: #FECACA;
+  text-align: center;
+  padding: 70px 20px;
+}
+.contact-hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+.contact-hero p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+.contact-section {
+  background: #FFF1F2;
+  padding: 60px 20px;
+}
+
+.contact-container {
+  max-width: 700px;
+  margin: auto;
+  background: #FFFFFF;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.contact-intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.contact-intro h2 {
+  color: #B5838D;
+  margin-bottom: 12px;
+}
+.contact-intro p {
+  line-height: 1.6;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.form-group label {
+  font-weight: bold;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #E5C8CC;
+  border-radius: 7px;
+  font: inherit;
+  box-sizing: border-box;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid #B5838D;
+  border-color: #B5838D;
+}
+.form-group textarea {
+  resize: vertical;
+}
+
+.contact-button {
+  background: #B5838D;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 7px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.contact-button:hover {
+  background: rgb(157.0666666667, 93.7333333333, 106.4);
+}
+
+.form-errors,
+.form-success {
+  padding: 15px;
+  border-radius: 7px;
+  margin-bottom: 20px;
+}
+
+.form-errors {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.form-success {
+  background: #F0FDF4;
+  color: #166534;
+}
+
+@media (max-width: 600px) {
+  .contact-container {
+    padding: 25px 18px;
+  }
+  .contact-hero {
+    padding: 50px 20px;
+  }
+  .contact-hero h1 {
+    font-size: 30px;
+  }
+}/*# sourceMappingURL=contact.css.map */

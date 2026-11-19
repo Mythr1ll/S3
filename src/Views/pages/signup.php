@@ -1,76 +1,18 @@
-<?php
-
-require_once __DIR__ . '/../includes/database.php';
-
-$error = "";
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $lastname = trim($_POST['lastname'] ?? '');
-    $firstname = trim($_POST['firstname'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
-
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $error = 'Adresse email invalide.';
-    } else {
-        try {
-            $motDePasse = password_hash($password, PASSWORD_DEFAULT);
-            $requete = $pdo->prepare(
-                "INSERT INTO UTILISATEUR (
-                    nomUtilisateur,
-                    prenomUtilisateur,
-                    emailUtilisateur,
-                    mdpUtilisateur,
-                    dateCompte,
-                    statutCompte
-                ) VALUES (
-                    :nom,
-                    :prenom,
-                    :email,
-                    :mdp,
-                    NOW(),
-                    'actif'
-                )"
-            );
-            $requete->execute([
-                'nom' => $lastname,
-                'prenom' => $firstname,
-                'email' => $email,
-                'mdp' => $motDePasse
-            ]);
-
-        header('Location: signin.php?registered=1');
-        exit;
-        } catch (PDOException $exception) {
-            error_log($exception->getMessage());
-            $error = $exception->getCode() === '23000'
-                ? 'Cette adresse email est déjà utilisée.'
-                : "Erreur lors de la création du compte.";
-        }
-    }
-}
-
-?>
-
 <!DOCTYPE html>
 <html lang="fr" prefix="og: https://ogp.me/ns#">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/src/css/signup.css">
+    <link rel="stylesheet" href="/css/signup.css">
     <meta og:title content="S3">
     <meta og:type content="website">
     <meta og:image content="#">
-    <meta og:url content="http://localhost:8000/src/app/signup.php">
+    <meta og:url content="http://localhost:8000/src/Views/pages/signup.php">
     <title>S3</title>
 </head>
 <body>
 
     <main class="container">
-        <header class="header">
-            <div class="logo-placeholder"></div>
-        </header>
 
         <section class="signup-box">
             <h2>
@@ -78,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 Créer un compte
             </h2>
 
-            <form action="" method="POST">
+            <form action="/signup.php" method="POST">
                 <div class="field">
                     <label for="lastname">
                         <i class="fa-solid fa-user"></i>
@@ -124,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="register">
                     Vous avez déjà un compte ?
-                    <a href="signin.php">Connectez-vous.</a>
+                    <a href="/signin.php">Connectez-vous.</a>
                 </div>
                 <?php if (!empty($error)): ?>
                     <p class="error">

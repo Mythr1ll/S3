@@ -1,9 +1,4 @@
 
-<?php
-$pageTitle = "Contact";
-include "header.php";
-?>
-
 <main class="contact-main">
 
     <section class="contact-hero">
@@ -68,4 +63,4 @@ include "header.php";
 
 </main>
 
-<?php include "footer.php"; ?>
+

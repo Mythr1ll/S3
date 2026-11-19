@@ -1,9 +1,4 @@
 
-<?php
-$pageTitle = "À propos";
-include 'header.php';
-?>
-
 <main class="about-page">
 
     <!-- Présentation -->
@@ -101,4 +96,4 @@ include 'header.php';
 
 </main>
 
-<?php include 'footer.php'; ?>
+

@@ -341,7 +341,7 @@ body {
   transition: background 0.3s;
 }
 .contact-button:hover {
-  background: rgb(61.5947712418%, 36.7581699346%, 41.7254901961%);
+  background: rgb(157.0666666667, 93.7333333333, 106.4);
 }
 
 .form-errors,
@@ -433,6 +433,4 @@ body {
 }
 body {
   background-color: #3a2e39;
-}
-
-/*# sourceMappingURL=style.css.map */
+}/*# sourceMappingURL=style.css.map */
