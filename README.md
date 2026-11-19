@@ -2,7 +2,8 @@
 
 ## Installation :
 
-### Have a database ready.
+### Prerequisites
+Have a database ready.
 
 1. Clone the repo :
 ```bash
