@@ -4,170 +4,234 @@
 @use "footer";
 @use "expe";
 
-$bg: #121212;
-$surface: #1F1D2E;
-$border: #2C2942;
-$text: #E0DEF4;
-$muted: #908CAA;
-$accent: #EB6F92;
+$bg: #3A2E39;
+$panel: #B5838D;
+$title: #3A2D32;
+$pink-text: #E0829B;
 
-body {
-  background-color: $bg;
-  color: $text;
-  margin: 0;
-  padding: 0;
+.home-page {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 12px;
+  padding: 12px;
+  min-height: 70vh;
+  background: linear-gradient(135deg, $bg, #6B5566);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+.home-main,
+.home-sidebar {
+  background-color: $panel;
+  border-radius: 16px;
 }
 
-.page-content {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 64px 24px;
-  h1 {
-    font-size: clamp(2.2rem, 5vw, 3rem);
-    letter-spacing: -0.02em;
-    margin: 0 0 16px;
-  }
+.home-main {
+  padding: 24px 20px;
 }
 
-.hero-text {
-  color: $muted;
-  line-height: 1.6;
-  max-width: 560px;
-  margin: 0 0 28px;
-}
-
-/* Boutons */
-.btn {
-  display: inline-block;
-  padding: 12px 24px;
-  border-radius: 6px;
-  background: $accent;
-  color: #121212;
-  font-size: 14px;
-  font-weight: bold;
-  transition: transform 0.2s, filter 0.2s;
-}
-
-.btn:hover {
-  filter: brightness(1.1);
-  transform: translateY(-2px);
-}
-
-.btn-outline {
-  padding: 8px 18px;
-  font-size: 13px;
-  background: rgba(235, 111, 146, 0.15);
-  color: $accent;
-}
-
-.btn-outline:hover {
-  background: rgba(235, 111, 146, 0.28);
-  filter: none;
-}
-
-/* Liste des expérimentations */
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 64px 0 16px;
-  h2 {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: $muted;
-    margin: 0;
-  }
-
-  a {
-    font-size: 0.85rem;
-    color: $muted;
-    transition: color 0.2s;
-  }
-}
-
-.section-header a:hover {
-  color: $accent;
-}
-
-.card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  padding: 18px 20px;
-  margin-bottom: 12px;
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: 6px;
-  transition: border-color 0.2s;
-}
-
-.card:hover {
-  border-color: $accent;
-}
-
-.card-left {
-  flex: 1;
-  h3 {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 1rem;
-    font-weight: 500;
-    margin: 0 0 6px;
-  }
-
-  p {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: $muted;
-  }
-}
-
-.card-left h3::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  background: $accent;
-  flex-shrink: 0;
-}
-
-.card-right {
+.home-sidebar {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
+  gap: 16px;
+  padding: 16px;
 }
 
-.places {
+/* Bloc blanc de la colonne de droite (ex. "Loading...") */
+.sidebar-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Calendrier ---------- */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.calendar-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $title;
+}
+
+.calendar-nav {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.calendar-weekdays {
+  margin-bottom: 6px;
+
+  span {
+    font-size: 0.7rem;
+    color: rgba($title, 0.55);
+  }
+}
+
+.calendar-day {
+  padding: 7px 0;
+  background: #ffffff;
+  border-radius: 6px;
   font-size: 0.8rem;
-  color: $muted;
+  color: #292929;
+
+  &.is-other {
+    background: rgba(255, 255, 255, 0.35);
+    color: rgba(41, 41, 41, 0.5);
+  }
+
+  &.is-today {
+    background: $title;
+    color: #ffffff;
+    font-weight: 700;
+  }
+}
+
+.calendar-status {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: $title;
+}
+
+.calendar-divider {
+  width: 36px;
+  margin: 4px auto;
+  border: 0;
+  border-top: 2px solid rgba($title, 0.5);
+}
+
+.section-experimentations {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  border-bottom: 2px solid #c48b9f;
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+
+  h1 {
+    margin: 0;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: $title;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #292929;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #292929;
+    }
+  }
+
+  .card-media {
+    background-color: #f2f2f2;
+    border-radius: 10px;
+    height: 140px;
+    width: 100%;
+  }
+}
+
+.section-actualites {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: $title;
+  }
+
+  .carte-actualite {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    h3 {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: $pink-text;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #292929;
+    }
+  }
 }
 
 .empty-state {
-  padding: 24px;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 16px;
   text-align: center;
-  color: $muted;
-  background: $surface;
-  border: 1px dashed $border;
-  border-radius: 6px;
+  color: $title;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
 }
 
-@media (max-width: 600px) {
-  .page-content {
-    padding: 40px 16px;
+/* Responsive */
+@media (max-width: 1000px) {
+  .home-page {
+    grid-template-columns: 1fr;
   }
-  .card {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .card-right {
-    align-items: flex-start;
+}
+
+@media (max-width: 700px) {
+  .section-experimentations .cards-grid {
+    grid-template-columns: 1fr;
   }
 }

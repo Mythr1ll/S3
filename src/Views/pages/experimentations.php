@@ -3,13 +3,12 @@
     <h1>Expérimentations</h1>
     <p class="hero-text">Le Mans Université · LIUM</p>
 
-    <div class="filter-tabs">
-        <a class="filter-tab filter-tab--rose" href="experimentations.php">Ouvertes aux inscriptions</a>
-        <a class="filter-tab filter-tab--gris" href="experimentations.php?filtre=toutes">Toutes</a>
-    </div>
-
-    <?php if( isset($_GET['filtre']) && $_GET['filtre'] === 'toutes') {
-        foreach ($experimentations as $expe): ?>
+    <?php if( isset($_GET['filtre']) && $_GET['filtre'] === 'toutes') {?>
+        <div class="filter-tabs">
+            <a class="filter-tab filter-tab--gris" href="experimentations.php">Ouvertes aux inscriptions</a>
+            <a class="filter-tab filter-tab--rose" href="experimentations.php?filtre=toutes">Toutes</a>
+        </div>
+        <?php foreach ($experimentations as $expe): ?>
         <article class="card">
             <div class="card-left">
                 <h3><?= htmlspecialchars($expe['nomExpe']) ?></h3>
@@ -22,8 +21,12 @@
             </div>
         </article>
     <?php endforeach;
-    } else {
-        foreach ($experimentations as $expe): ?>
+    } else {?>
+        <div class="filter-tabs">
+            <a class="filter-tab filter-tab--rose" href="experimentations.php">Ouvertes aux inscriptions</a>
+            <a class="filter-tab filter-tab--gris" href="experimentations.php?filtre=toutes">Toutes</a>
+        </div>
+        <?php foreach ($experimentations as $expe): ?>
         if(<?= (int) $expe['placesRestantes'] ?> > 0) {
             <article class="card">
                 <div class="card-left">
@@ -41,6 +44,6 @@
     }
 
     if (empty($experimentations)): ?>
-        <p class="empty-state">Aucune expérimentation ouverte pour le moment.</p>
+        <p class="empty-state">Aucune expérimentation pour le moment.</p>
     <?php endif; ?>
 </div>

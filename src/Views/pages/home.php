@@ -1,35 +1,119 @@
-<?php /** @var array $experimentations */ ?>
-<div class="page-content">
-    <h1>LabExpe</h1>
-    <p class="hero-text">
-        Application de gestion des expérimentations de recherche de Le Mans
-        Université. Les chercheurs publient leurs études, les participants
-        s'inscrivent aux créneaux disponibles.
-    </p>
-    <a class="btn" href="experimentations.php">Voir les expérimentations</a>
+<?php
+/** @var array $experimentations */
+/** @var array $notifications */
+?>
+<div class="home-page">
+    <div class="home-main">
+        <section class="section-experimentations">
+            <h1>Dernières expérimentations</h1>
+            <div class="cards-grid">
+                <?php foreach ($experimentations as $expe): ?>
+                    <article class="card">
+                        <h2><?= htmlspecialchars($expe['nomExpe']) ?></h2>
+                        <p><?= htmlspecialchars($expe['descExpe']) ?></p>
+                        <div class="card-media"></div>
+                    </article>
+                <?php endforeach; ?>
 
-    <div class="section-header">
-        <h2>Ouvertes aux inscriptions</h2>
-        <a href="experimentations.php">Toutes →</a>
+                <?php if (empty($experimentations)): ?>
+                    <p class="empty-state">Aucune expérimentation pour le moment.</p>
+                <?php endif; ?>
+            </div>
+        </section>
+
+        <section class="section-actualites">
+            <h1>Actualités</h1>
+
+            <?php foreach ($notifications as $notif): ?>
+                <article class="carte-actualite">
+                    <h3>
+                        <?= htmlspecialchars($notif['sujetNotification']) ?>
+                        - <?= (new DateTime($notif['dateEnvoi']))->format('d/m/Y') ?>
+                    </h3>
+                    <p><?= htmlspecialchars($notif['contenuNotification']) ?></p>
+                </article>
+            <?php endforeach; ?>
+
+            <?php if (empty($notifications)): ?>
+                <p class="empty-state">Aucune actualité pour le moment.</p>
+            <?php endif; ?>
+        </section>
     </div>
 
-    <?php foreach ($experimentations as $expe): ?>
-    if(<?= (int) $expe['placesRestantes'] ?> > 0) {
-        <article class="card">
-            <div class="card-left">
-                <h3><?= htmlspecialchars($expe['nomExpe']) ?></h3>
-                <p><?= htmlspecialchars($expe['descExpe']) ?></p>
+    <aside class="home-sidebar">
+        <div class="calendar">
+            <div class="calendar-header">
+                <button type="button" class="calendar-nav" id="cal-prev" aria-label="Mois précédent">←</button>
+                <span class="calendar-title" id="cal-title"></span>
+                <button type="button" class="calendar-nav" id="cal-next" aria-label="Mois suivant">→</button>
             </div>
 
-            <div class="card-right">
-                <span class="places"><?= (int) $expe['placesRestantes'] ?> places</span>
-                <a class="btn btn-outline" href="inscriptionExpe.php?id=<?= (int) $expe['idExpe'] ?>">S'inscrire</a>
+            <div class="calendar-grid calendar-weekdays">
+                <span>Lu</span><span>Ma</span><span>Me</span><span>Je</span>
+                <span>Ve</span><span>Sa</span><span>Di</span>
             </div>
-        </article>
-    }
-    <?php endforeach; ?>
+            <div class="calendar-grid" id="cal-days"></div>
+        </div>
 
-    <?php if (empty($experimentations)): ?>
-        <p class="empty-state">Aucune expérimentation ouverte pour le moment.</p>
-    <?php endif; ?>
+        <p class="calendar-status">Aucun évènement en cours</p>
+        <hr class="calendar-divider">
+        <p class="calendar-status">Évènements à venir</p>
+
+        <div class="sidebar-card">Loading…</div>
+    </aside>
 </div>
+
+<script>
+    (function () {
+        const mois = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet',
+                    'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+
+        const title = document.getElementById('cal-title');
+        const daysEl = document.getElementById('cal-days');
+        const current = new Date();
+        current.setDate(1);
+
+        function sameDay(a, b) {
+            return a.getFullYear() === b.getFullYear()
+                && a.getMonth() === b.getMonth()
+                && a.getDate() === b.getDate();
+        }
+
+        function render() {
+            const year = current.getFullYear();
+            const month = current.getMonth();
+            title.textContent = mois[month] + ' ' + year;
+            daysEl.innerHTML = '';
+
+            // getDay() : dimanche = 0. On décale pour que la semaine commence le lundi.
+            const firstDay = (new Date(year, month, 1).getDay() + 6) % 7;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const total = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+            const start = new Date(year, month, 1 - firstDay);
+            const today = new Date();
+
+            for (let i = 0; i < total; i++) {
+                const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+                const cell = document.createElement('span');
+                cell.className = 'calendar-day';
+                cell.textContent = d.getDate();
+
+                if (d.getMonth() !== month) cell.classList.add('is-other');
+                if (sameDay(d, today)) cell.classList.add('is-today');
+
+                daysEl.appendChild(cell);
+            }
+        }
+
+        document.getElementById('cal-prev').addEventListener('click', function () {
+            current.setMonth(current.getMonth() - 1);
+            render();
+        });
+        document.getElementById('cal-next').addEventListener('click', function () {
+            current.setMonth(current.getMonth() + 1);
+            render();
+        });
+
+        render();
+    })();
+</script>
