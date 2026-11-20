@@ -1,7 +1,6 @@
 
 <main class="about-page">
 
-    <!-- Présentation -->
     <section class="about-main">
         <div class="about-content">
 
@@ -22,7 +21,6 @@
         </div>
     </section>
 
-    <!-- Objectif -->
     <section class="about-mission" id="mission">
         <div class="about-container">
 
@@ -41,7 +39,6 @@
         </div>
     </section>
 
-    <!-- Fonctionnalités -->
     <section class="about-features">
         <div class="about-container">
 
