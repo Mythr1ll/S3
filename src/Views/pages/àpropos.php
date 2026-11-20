@@ -1,3 +1,7 @@
+<?php
+$pageTitle = "à Propos - LabExp";
+require_once __DIR__ . '/../layout/header.php'; 
+?>
 
 <main class="about-page">
 
@@ -92,5 +96,6 @@
     </section>
 
 </main>
-
-
+<php?>
+<?php require_once __DIR__ . '/../layout/footer.php'; ?>
+</php>

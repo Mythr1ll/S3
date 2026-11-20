@@ -1,7 +1,7 @@
 
 <?php
 $pageTitle = "Mentions légales - LabExp";
-include 'S3/src/Views/includes/header.php';
+require_once __DIR__ . '/../layout/header.php'; 
 ?>
 
 <main class="legal-page">
@@ -102,4 +102,4 @@ include 'S3/src/Views/includes/header.php';
 
 </main>
 
-<?php include 'S3/src/Views/includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../layout/footer.php'; ?>
