@@ -22,8 +22,8 @@ $currentPage = basename($_SERVER["PHP_SELF"]);
                 Accueil
             </a>
 
-            <a href="mesExperimentations.php"
-               class="<?= $currentPage === 'mesExperimentations.php' ? 'active' : '' ?>">
+            <a href="mesExpeParticipant.php"
+               class="<?= $currentPage === 'mesExpeParticipant.php' ? 'active' : '' ?>">
                 Mes expérimentations
             </a>
         </nav>

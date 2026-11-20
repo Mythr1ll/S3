@@ -23,7 +23,7 @@ $router = new Router();
 
 $router->get('/', [HomeController::class, 'index']);
 $router->get('/index.php', [HomeController::class, 'index']);
-$router->get('/experimentations.php', [HomeController::class,'experimentations']);
+$router->get('/mesExpeParticipant.php', [HomeController::class,'mesExpeParticipant']);
 $router->get('/àpropos.php', [HomeController::class, 'about']);
 $router->get('/contact.php', [HomeController::class, 'contact']);
 $router->post('/contact.php', [HomeController::class, 'contact']);

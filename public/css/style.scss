@@ -4,7 +4,7 @@
 @use "footer";
 @use "expe";
 
-$bg: #3A2E39;
+$bg: #6B5262;
 $panel: #B5838D;
 $title: #3A2D32;
 $pink-text: #E0829B;
@@ -35,7 +35,6 @@ $pink-text: #E0829B;
   padding: 16px;
 }
 
-/* Bloc blanc de la colonne de droite (ex. "Loading...") */
 .sidebar-card {
   background-color: #ffffff;
   border-radius: 12px;
@@ -43,7 +42,6 @@ $pink-text: #E0829B;
   font-size: 0.85rem;
 }
 
-/* ---------- Calendrier ---------- */
 .calendar-header {
   display: flex;
   align-items: center;
@@ -223,7 +221,7 @@ $pink-text: #E0829B;
   border-radius: 12px;
 }
 
-/* Responsive */
+// Responsive
 @media (max-width: 1000px) {
   .home-page {
     grid-template-columns: 1fr;

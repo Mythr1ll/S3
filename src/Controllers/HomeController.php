@@ -3,21 +3,27 @@
 namespace App\Controllers;
 
 use App\Core\View;
-//use App\Models\Experimentation;
-//use App\Models\Notification;
+use App\Models\Experimentation;
+use App\Models\Notification;
+use App\Models\Inscription;
 
 class HomeController
 {
     public function index(): void
     {
-        //$experimentations = (new Experimentation())->latestOpen();
+        $experimentations = (new Experimentation())->latestOpen();
 
-        /*$notifications = [];
+        $notifications = [];
         if (isset($_SESSION['idUtilisateur'])) {
             $notifications = (new Notification())->latestForUser((int) $_SESSION['idUtilisateur']);
-        }*/
+        }
 
-        View::render('home', compact('experimentations', 'notifications'));
+        $inscriptions = [];
+        if (isset($_SESSION['idUtilisateur'])) {
+            $inscriptions = (new Inscription())->allForUser((int) $_SESSION['idUtilisateur']);
+        }
+
+        View::render('home', compact('experimentations', 'notifications', 'inscriptions'));
     }
 
     public function about(): void
@@ -31,13 +37,13 @@ class HomeController
         View::render('contact', ['pageTitle' => 'Contact', 'success' => $success]);
     }
 
-    public function experimentations(): void
+    public function mesExpeParticipant(): void
     {
-        //$experimentations = (new Experimentation())->allOpen();
+        $experimentations = (new Experimentation())->allOpen();
 
-        View::render('experimentations', [
-            'pageTitle' => 'Expérimentations',
-            //'experimentations' => $experimentations,
+        View::render('mesExpeParticipant', [
+            'pageTitle' => 'Mes expérimentations',
+            'experimentations' => $experimentations,
         ]);
     }
 }
