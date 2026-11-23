@@ -1,0 +1,138 @@
+
+$primary: #B5838D;
+$primary-dark: #8F626D;
+$background: #FFF1F2;
+$text: #4A363B;
+$white: #FFFFFF;
+$dark-background: #49343F;
+
+.settings-page {
+    min-height: calc(100vh - 35px);
+    background-color: $dark-background;
+    padding: 22px 15px 15px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    color: $text;
+}
+
+.settings-card {
+    width: 100%;
+    min-height: calc(100vh - 92px);
+    background-color: $white;
+    border-radius: 12px;
+    padding: 5px 7px 30px;
+    box-sizing: border-box;
+}
+
+.settings-title {
+    color: $primary;
+    font-size: 25px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin: 0 0 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #E8DADD;
+}
+
+.settings-theme {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+
+    label {
+        font-size: 13px;
+        color: $text;
+        font-weight: 500;
+    }
+
+    select {
+        width: 197px;
+        height: 23px;
+        padding: 3px 7px;
+        border: 1px solid #E5E5E5;
+        border-radius: 6px;
+        background-color: $white;
+        color: #777777;
+        font-size: 11px;
+        outline: none;
+        cursor: pointer;
+        transition: border-color 0.3s ease;
+
+        &:focus {
+            border-color: $primary;
+        }
+
+        &:hover {
+            border-color: $primary;
+        }
+    }
+}
+
+.settings-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+
+    a {
+        color: #38205E;
+        font-size: 13px;
+        text-decoration: underline;
+        font-weight: 400;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: $primary-dark;
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .settings-page {
+        padding: 15px 10px;
+    }
+
+    .settings-card {
+        padding: 10px;
+    }
+
+    .settings-title {
+        font-size: 23px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .settings-page {
+        padding: 10px 7px;
+    }
+
+    .settings-card {
+        min-height: calc(100vh - 75px);
+        padding: 10px 8px;
+        border-radius: 10px;
+    }
+
+    .settings-title {
+        font-size: 21px;
+    }
+
+    .settings-theme {
+        select {
+            width: 100%;
+            max-width: 250px;
+        }
+    }
+
+    .settings-links {
+        gap: 12px;
+
+        a {
+            font-size: 12px;
+        }
+    }
+}
