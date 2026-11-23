@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Core\View;
+use App\Core\Authorization;
 use App\Models\Experimentation;
 use PDOException;
 
@@ -16,8 +17,9 @@ class HomeController
 
     public function experimentations(): void
     {
-        if (session_status() !== PHP_SESSION_ACTIVE) {
-            session_start();
+        if (!in_array('Enseignant-chercheur', Authorization::rolesForCurrentUser(), true)) {
+            Authorization::denyPageAccess();
+            return;
         }
 
         $model = new Experimentation();
@@ -139,6 +141,37 @@ class HomeController
         return $date !== false && $date->format('Y-m-d\TH:i') === $value
             ? $date->format('Y-m-d H:i:s')
             : null;
+    }
+
+    public function inscriptions(): void
+    {
+        if (!in_array('Participant', Authorization::rolesForCurrentUser(), true)) {
+            Authorization::denyPageAccess();
+            return;
+        }
+        View::render('inscriptions', ['pageTitle' => 'S3 - Mes inscriptions']);
+    }
+
+    public function utilisateurs(): void
+    {
+        if (!in_array('Administrateur', Authorization::rolesForCurrentUser(), true)) {
+            Authorization::denyPageAccess();
+            return;
+        }
+        $users = (new \App\Models\User())->allActive();
+        View::render('utilisateurs', [
+            'pageTitle' => 'S3 - Utilisateurs',
+            'users' => $users,
+        ]);
+    }
+
+    public function admin(): void
+    {
+        if (!in_array('Administrateur', Authorization::rolesForCurrentUser(), true)) {
+            Authorization::denyPageAccess();
+            return;
+        }
+        View::render('admin', ['pageTitle' => 'S3 - Administration']);
     }
 
     public function about(): void

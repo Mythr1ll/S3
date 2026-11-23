@@ -1,4 +1,5 @@
 <?php /** @var array $experimentations */ ?>
+<?php $canManageExperiments = in_array('Enseignant-chercheur', $_SESSION['roles'] ?? [], true); ?>
 <div class="page-content">
     <h1>LabExpe</h1>
     <p class="hero-text">
@@ -6,11 +7,15 @@
         Université. Les chercheurs publient leurs études, les participants
         s'inscrivent aux créneaux disponibles.
     </p>
-    <a class="btn" href="experimentations.php">Voir les expérimentations</a>
+    <?php if ($canManageExperiments): ?>
+        <a class="btn" href="/experimentations.php">Gérer mes expérimentations</a>
+    <?php endif; ?>
 
     <div class="section-header">
         <h2>Ouvertes aux inscriptions</h2>
-        <a href="experimentations.php">Toutes →</a>
+        <?php if ($canManageExperiments): ?>
+            <a href="/experimentations.php">Toutes →</a>
+        <?php endif; ?>
     </div>
 
     <?php foreach ($experimentations as $expe): ?>

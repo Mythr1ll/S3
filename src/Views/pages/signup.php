@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/css/signup.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <meta og:title content="S3">
     <meta og:type content="website">
     <meta og:image content="#">
@@ -56,6 +57,7 @@
                     <input type="password" id="password"
                     name="password" placeholder="Créer un mot de passe" required>
                 </div>
+
 
                 <div class="buttons">
                     <button type="submit" class="btn-signup">
