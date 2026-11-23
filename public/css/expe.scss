@@ -5,9 +5,9 @@ $expe-pink-text: #E0829B;
 $expe-text: #1a1a1a;
 $expe-dark: #1a1a1a;
 
-$badge-blue: #2563EB;
-$badge-green: #16A34A;
-$badge-red: #DC2626;
+$status-blue: #2563EB;
+$status-green: #16A34A;
+$status-red: #DC2626;
 
 .expe-page {
   min-height: 70vh;
@@ -55,7 +55,8 @@ $badge-red: #DC2626;
 }
 
 .expe-search {
-  width: 210px;
+  width: 373px;
+  height: 32px;
   padding: 4px 8px;
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 6px;
@@ -74,21 +75,10 @@ $badge-red: #DC2626;
   }
 }
 
-.expe-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 16px;
-  align-items: start;
-}
-
 .expe-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.expe-detail {
-  min-height: 200px;
 }
 
 .expe-card {
@@ -114,7 +104,7 @@ $badge-red: #DC2626;
 
   p {
     margin: 0;
-    max-width: 180px;
+    max-width: 480px;
     font-size: 11px;
     font-weight: 600;
     line-height: 1.4;
@@ -140,29 +130,37 @@ $badge-red: #DC2626;
   white-space: nowrap;
 
   &--attente {
-    background-color: $badge-blue;
+    background-color: $status-blue;
   }
 
   &--valide {
-    background-color: $badge-green;
+    background-color: $status-green;
   }
 
   &--annule {
-    background-color: $badge-red;
+    background-color: $status-red;
   }
+}
+
+.empty-state {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 0.9rem;
 }
 
 // Responsive
-@media (max-width: 900px) {
-  .expe-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 600px) {
   .expe-top {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .expe-search {
+    width: 100%;
+    max-width: 373px;
   }
 
   .expe-card {
