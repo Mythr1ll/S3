@@ -30,13 +30,19 @@ class AuthController
                 } elseif ($user['statutCompte'] !== 'actif') {
                     $error = "Votre compte n'est pas actif.";
                 } else {
-                    session_regenerate_id(true);
-                    $_SESSION['idUtilisateur'] = $user['idUtilisateur'];
-                    $_SESSION['nomUtilisateur'] = $user['nomUtilisateur'];
-                    $_SESSION['prenomUtilisateur'] = $user['prenomUtilisateur'];
-                    $_SESSION['emailUtilisateur'] = $user['emailUtilisateur'];
-                    header('Location: /index.php');
-                    exit;
+                    $roles = (new User())->getRoles((int) $user['idUtilisateur']);
+                    if ($roles === []) {
+                        $error = 'Aucun rôle ne vous est attribué. Contactez un administrateur.';
+                    } else {
+                        session_regenerate_id(true);
+                        $_SESSION['idUtilisateur'] = $user['idUtilisateur'];
+                        $_SESSION['nomUtilisateur'] = $user['nomUtilisateur'];
+                        $_SESSION['prenomUtilisateur'] = $user['prenomUtilisateur'];
+                        $_SESSION['emailUtilisateur'] = $user['emailUtilisateur'];
+                        $_SESSION['roles'] = $roles;
+                        header('Location: /');
+                        exit;
+                    }
                 }
             } catch (PDOException $exception) {
                 error_log($exception->getMessage());
@@ -53,28 +59,29 @@ class AuthController
     public function signup(): void
     {
         $error = '';
+        $userModel = new User();
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $lastname = trim($_POST['lastname'] ?? '');
             $firstname = trim($_POST['firstname'] ?? '');
             $email = trim($_POST['email'] ?? '');
             $password = $_POST['password'] ?? '';
-
-            if ($lastname === '' || $firstname === '' || $password === '') {
+            if ($lastname === '' || $firstname === '' || $password === '' || $email === '') {
                 $error = 'Tous les champs sont obligatoires.';
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $error = 'Adresse email invalide.';
             } else {
                 try {
-                    (new User())->create([
+                    $userModel->create([
                         'lastname' => $lastname,
                         'firstname' => $firstname,
                         'email' => $email,
                         'password_hash' => password_hash($password, PASSWORD_DEFAULT),
+                        'role' => 'Participant',
                     ]);
                     header('Location: /signin.php?registered=1');
                     exit;
-                } catch (PDOException $exception) {
+                } catch (\Throwable $exception) {
                     error_log($exception->getMessage());
                     $error = $exception->getCode() === '23000'
                         ? 'Cette adresse email est déjà utilisée.'

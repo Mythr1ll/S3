@@ -1,20 +1,3 @@
-/* Error: Can't find stylesheet to import.
- *   ,
- * 5 | @use "mentionslegal";
- *   | ^^^^^^^^^^^^^^^^^^^^
- *   '
- *   public\css\style.scss 5:1  root stylesheet */
-
-body::before {
-  font-family: "Source Code Pro", "SF Mono", Monaco, Inconsolata, "Fira Mono",
-      "Droid Sans Mono", monospace, monospace;
-  white-space: pre;
-  display: block;
-  padding: 1em;
-  margin-bottom: 1em;
-  border-bottom: 2px solid black;
-  content: "Error: Can't find stylesheet to import.\a   \2577 \a 5 \2502  @use \"mentionslegal\";\d\a   \2502  ^^^^^^^^^^^^^^^^^^^^\a   \2575 \a   public\\css\\style.scss 5:1  root stylesheet";
-}
 @charset "UTF-8";
 body {
   margin: 0;
@@ -359,7 +342,7 @@ body {
   transition: background 0.3s;
 }
 .contact-button:hover {
-  background: rgb(157.0666666667, 93.7333333333, 106.4);
+  background: rgb(61.5947712418%, 36.7581699346%, 41.7254901961%);
 }
 
 .form-errors,
@@ -449,6 +432,135 @@ body {
     padding: 35px 20px 0;
   }
 }
+.legal-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #FFF1F2;
+  color: #4A363B;
+  padding-bottom: 70px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.legal-hero {
+  width: 100%;
+  min-height: 220px;
+  background: linear-gradient(135deg, #B5838D, #8F626D);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+.legal-hero h1 {
+  color: #FFFFFF;
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.legal-content {
+  width: 85%;
+  max-width: 1000px;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.legal-section-hebergement,
+.legal-section-propriete,
+.legal-section-donnees,
+.legal-section-cookies,
+.legal-section-responsabilite,
+.legal-section-contact {
+  background-color: #FFFFFF;
+  padding: 30px 35px;
+  border-radius: 14px;
+  border-left: 5px solid #B5838D;
+  box-shadow: 0 4px 15px rgba(143, 98, 109, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.legal-section-hebergement:hover,
+.legal-section-propriete:hover,
+.legal-section-donnees:hover,
+.legal-section-cookies:hover,
+.legal-section-responsabilite:hover,
+.legal-section-contact:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(143, 98, 109, 0.16);
+}
+.legal-section-hebergement h2,
+.legal-section-propriete h2,
+.legal-section-donnees h2,
+.legal-section-cookies h2,
+.legal-section-responsabilite h2,
+.legal-section-contact h2 {
+  color: #8F626D;
+  font-size: 23px;
+  margin: 0 0 20px;
+  font-weight: 700;
+}
+.legal-section-hebergement p,
+.legal-section-propriete p,
+.legal-section-donnees p,
+.legal-section-cookies p,
+.legal-section-responsabilite p,
+.legal-section-contact p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 10px 0;
+  color: #4A363B;
+}
+.legal-section-hebergement strong,
+.legal-section-propriete strong,
+.legal-section-donnees strong,
+.legal-section-cookies strong,
+.legal-section-responsabilite strong,
+.legal-section-contact strong {
+  color: #8F626D;
+}
+.legal-section-hebergement a,
+.legal-section-propriete a,
+.legal-section-donnees a,
+.legal-section-cookies a,
+.legal-section-responsabilite a,
+.legal-section-contact a {
+  color: #B5838D;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.legal-section-hebergement a:hover,
+.legal-section-propriete a:hover,
+.legal-section-donnees a:hover,
+.legal-section-cookies a:hover,
+.legal-section-responsabilite a:hover,
+.legal-section-contact a:hover {
+  color: #8F626D;
+  text-decoration: underline;
+}
+
+.legal-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 13px 25px;
+  background-color: #B5838D;
+  color: #FFFFFF !important;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.legal-button:hover {
+  background-color: #8F626D;
+  transform: translateY(-2px);
+  text-decoration: none !important;
+}
+
 body {
   background-color: #121212;
   color: #E0DEF4;
@@ -606,4 +718,6 @@ a {
   .card-right {
     align-items: flex-start;
   }
-}/*# sourceMappingURL=style.css.map */
+}
+
+/*# sourceMappingURL=style.css.map */

@@ -23,5 +23,5 @@ DB_PASSWORD=
 
 4. Launch php server
 ```bash
-php -S localhost:8000
+php -S localhost:8000 -t public public/index.php
 ```

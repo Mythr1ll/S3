@@ -12,6 +12,13 @@ $currentPage = basename($_SERVER["PHP_SELF"]);
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+<?php
+$roles = $_SESSION['roles'] ?? [];
+$canManageExperiments = in_array('Enseignant-chercheur', $roles, true);
+$canManageUsers = in_array('Administrateur', $roles, true);
+$isAdmin = in_array('Administrateur', $roles, true);
+$isParticipant = in_array('Participant', $roles, true);
+?>
 
 <header class="site-header">
     <div class="header-inner">
@@ -22,10 +29,33 @@ $currentPage = basename($_SERVER["PHP_SELF"]);
                 Accueil
             </a>
 
-            <a href="experiments.php"
-               class="<?= $currentPage === 'experiments.php' ? 'active' : '' ?>">
-                Mes expérimentations
-            </a>
+            <?php if ($canManageExperiments): ?>
+                <a href="/experimentations.php"
+                   class="<?= $currentPage === 'experimentations.php' ? 'active' : '' ?>">
+                    Mes expérimentations
+                </a>
+            <?php endif; ?>
+
+            <?php if ($isParticipant): ?>
+                <a href="/inscriptions.php"
+                   class="<?= $currentPage === 'inscriptions.php' ? 'active' : '' ?>">
+                    Mes inscriptions
+                </a>
+            <?php endif; ?>
+
+            <?php if ($canManageUsers): ?>
+                <a href="/utilisateurs.php"
+                   class="<?= $currentPage === 'utilisateurs.php' ? 'active' : '' ?>">
+                    Utilisateurs
+                </a>
+            <?php endif; ?>
+
+            <?php if ($isAdmin): ?>
+                <a href="/admin.php"
+                   class="<?= $currentPage === 'admin.php' ? 'active' : '' ?>">
+                    Administration
+                </a>
+            <?php endif; ?>
         </nav>
 
         <div class="header-actions">
