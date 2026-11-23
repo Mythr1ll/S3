@@ -1,3 +1,7 @@
+<php?>
+    $pageTitle = "Contact - LabExp";
+    require_once __DIR__ . '/../layout/header.php'; 
+</php>
 
 <main class="contact-main">
 
@@ -62,5 +66,8 @@
     </section>
 
 </main>
+<php?>
+<?php require_once __DIR__ . '/../layout/footer.php'; ?>
+</php>
 
 

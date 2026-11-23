@@ -1,7 +1,10 @@
+<?php
+$pageTitle = "à Propos - LabExp";
+require_once __DIR__ . '/../layout/header.php'; 
+?>
 
 <main class="about-page">
 
-    <!-- Présentation -->
     <section class="about-main">
         <div class="about-content">
 
@@ -22,7 +25,6 @@
         </div>
     </section>
 
-    <!-- Objectif -->
     <section class="about-mission" id="mission">
         <div class="about-container">
 
@@ -41,7 +43,6 @@
         </div>
     </section>
 
-    <!-- Fonctionnalités -->
     <section class="about-features">
         <div class="about-container">
 
@@ -95,5 +96,6 @@
     </section>
 
 </main>
-
-
+<php?>
+<?php require_once __DIR__ . '/../layout/footer.php'; ?>
+</php>

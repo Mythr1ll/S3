@@ -14,8 +14,8 @@
         <div class="footer-navigation">
             <h3>Navigation</h3>
             <ul>
-                <li><a href="index.php">Accueil</a></li>
-                <li><a href="about.php">À propos</a></li>
+                <li><a href="/">Accueil</a></li>
+                <li><a href="àpropos.php">À propos</a></li>
                 <li><a href="contact.php">Contact</a></li>
             </ul>
         </div>
