@@ -1,0 +1,209 @@
+$primary: #B5838D;
+$primary-dark: #8F626D;
+$background: #FFF1F2;
+$text: #4A363B;
+$white: #FFFFFF;
+$black: #171717;
+
+.profil-page {
+    min-height: calc(100vh - 40px);
+    background-color: #49343F;
+    padding: 20px 17px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    color: $text;
+}
+
+.profil-card {
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    background-color: $white;
+    border-radius: 16px;
+    padding: 20px 14px;
+    box-sizing: border-box;
+}
+
+.profil-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 5px 20px;
+}
+
+.profil-avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background-color: #F1F1F1;
+    color: #777777;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+}
+
+.profil-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    background-color: $black;
+    color: $white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+        background-color: $primary-dark;
+    }
+}
+
+.profil-code {
+    font-size: 16px;
+    color: $black;
+    margin-right: 5px;
+}
+
+.profil-connection {
+    font-size: 12px;
+    color: $black;
+    margin-left: 5px;
+}
+
+.profil-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 15px 0 18px;
+
+    h1 {
+        color: $primary-dark;
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: underline;
+        margin: 0;
+    }
+}
+
+.profil-edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 12px;
+    background-color: $black;
+    color: $white;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+        background-color: $primary-dark;
+    }
+}
+
+.profil-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 15px;
+}
+
+.profil-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    h2,
+    h3 {
+        font-size: 14px;
+        font-weight: 500;
+        color: $black;
+        margin: 0;
+    }
+
+    p {
+        font-size: 11px;
+        color: $black;
+        margin: 0;
+        line-height: 1.5;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .profil-page {
+        padding: 12px;
+    }
+
+    .profil-card {
+        padding: 18px 12px;
+    }
+
+    .profil-header {
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .profil-title {
+        gap: 10px;
+
+        h1 {
+            font-size: 17px;
+        }
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .profil-page {
+        padding: 8px;
+    }
+
+    .profil-card {
+        min-height: calc(100vh - 50px);
+        padding: 15px 12px;
+        border-radius: 12px;
+    }
+
+    .profil-header {
+        margin-bottom: 25px;
+    }
+
+    .profil-connection {
+        font-size: 10px;
+    }
+
+    .profil-title {
+        align-items: flex-start;
+        flex-direction: column;
+
+        h1 {
+            font-size: 16px;
+        }
+    }
+
+    .profil-details {
+        gap: 15px;
+    }
+
+    .profilgit puh-field {
+        h2,
+        h3 {
+            font-size: 13px;
+        }
+
+        p {
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+    }
+}
