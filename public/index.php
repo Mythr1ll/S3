@@ -23,7 +23,9 @@ $router = new Router();
 
 $router->get('/', [HomeController::class, 'index']);
 $router->get('/index.php', [HomeController::class, 'index']);
-$router->get('/àpropos.php', [HomeController::class, 'about']);
+$router->get('/experimentations.php', [HomeController::class, 'experimentations']);
+$router->post('/experimentations.php', [HomeController::class, 'experimentations']);
+$router->get('/àpropos.php', [HomeController::class, 'àpropos']);
 $router->get('/contact.php', [HomeController::class, 'contact']);
 $router->post('/contact.php', [HomeController::class, 'contact']);
 $router->get('/signin.php', [AuthController::class, 'signin']);

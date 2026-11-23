@@ -37,7 +37,7 @@ class Router
 
         if ($handler === null) {
             http_response_code(404);
-            echo '<h1>404</h1><p>Page introuvable.</p>'; 
+            echo '<h1>404</h1><p>Page introuvable.</p>';
             return;
         }
 
