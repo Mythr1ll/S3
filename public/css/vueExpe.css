@@ -1,0 +1,17 @@
+.vueExpe-description {
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  border-bottom: 2px solid whitesmoke;
+  padding-bottom: 32px;
+  border-radius: 12px;
+  margin: 0;
+  padding-left: 15px;
+}
+.vueExpe-description h2 {
+  color: #B5838D;
+  text-decoration: underline;
+  text-decoration-color: #B5838D;
+}/*# sourceMappingURL=vueExpe.css.map */

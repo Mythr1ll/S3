@@ -1,0 +1,24 @@
+$vueExpe-bg: #6B5262;
+$vueExpe-title: #000000;
+$vueExpe-pink: #B5838D;
+$vueExpe-text: #1a1a1a;
+$vueExpe-dark: #1a1a1a;
+
+.vueExpe-description{
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    border-bottom: 2px solid whitesmoke;
+    padding-bottom: 32px;
+    border-radius: 12px;
+    margin: 0;
+    padding-left: 15px;
+
+    h2{
+        color: $vueExpe-pink;
+        text-decoration: underline;
+        text-decoration-color: $vueExpe-pink;
+    }
+}

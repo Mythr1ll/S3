@@ -24,15 +24,17 @@ if (!function_exists('badgeStatut')) {
         <?php foreach ($experimentations as $expe):
             $statut = $inscriptions[$expe['idExpe']]['statutInscription'] ?? null;
             [$classe, $libelle] = badgeStatut($statut); ?>
-            <article class="expe-card">
-                <div class="expe-card-text">
-                    <span class="expe-card-name"><?= htmlspecialchars($expe['nomExpe']) ?></span>
-                    <p><?= htmlspecialchars($expe['descExpe']) ?></p>
-                </div>
-                <div class="expe-card-side">
-                    <span class="status <?= $classe ?>"><?= $libelle ?></span>
-                </div>
-            </article>
+            <a class="card-link" href="vueExpeParticipant.php?idExpe=<?= (int) $expe['idExpe'] ?>">
+                <article class="expe-card">
+                    <div class="expe-card-text">
+                        <span class="expe-card-name"><?= htmlspecialchars($expe['nomExpe']) ?></span>
+                        <p><?= htmlspecialchars($expe['descExpe']) ?></p>
+                    </div>
+                    <div class="expe-card-side">
+                        <span class="status <?= $classe ?>"><?= $libelle ?></span>
+                    </div>
+                </article>
+            </a>
         <?php endforeach; ?>
 
         <?php if (empty($experimentations)): ?>

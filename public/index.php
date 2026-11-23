@@ -1,10 +1,10 @@
 <?php
 
 if (PHP_SAPI === 'cli-server') {
-    $requestedPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-    $requestedFile = __DIR__ . $requestedPath;
-    if ($requestedPath !== '/' && is_file($requestedFile)) {
-        return false;
+    $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    $file = __DIR__ . $path;
+    if ($path !== '/' && is_file($file) && pathinfo($file, PATHINFO_EXTENSION) !== 'php') {
+        return false; // le serveur intégré sert lui-même le fichier (CSS, images…)
     }
 }
 
@@ -33,7 +33,8 @@ $router = new Router();
 
 $router->get('/', [HomeController::class, 'index']);
 $router->get('/index.php', [HomeController::class, 'index']);
-$router->get('/mesExpeParticipant.php', [HomeController::class,'mesExpeParticipant']);
+$router->get('/mesExpeParticipant.php', [HomeController::class, 'mesExpeParticipant']);
+$router->get('/vueExpeParticipant.php', [HomeController::class,'vueExpeParticipant']);
 $router->get('/àpropos.php', [HomeController::class, 'about']);
 $router->get('/contact.php', [HomeController::class, 'contact']);
 $router->post('/contact.php', [HomeController::class, 'contact']);
