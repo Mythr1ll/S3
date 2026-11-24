@@ -227,15 +227,73 @@ class HomeController
         // $experimentation = (new Experimentation())->findById($idExpe);   //à décommenter si base de données fonctionnelle
 
         $membres = [    //à commenter si base de données fonctionnelle
-            ['idUtilisateur' => 1, 'prenomUtilisateur' => 'Michel', 'nomUtilisateur' => 'Chrome'],  //à commenter si base de données fonctionnelle
-            ['idUtilisateur' => 2, 'prenomUtilisateur' => 'Phil',   'nomUtilisateur' => 'Conteyner'],   //à commenter si base de données fonctionnelle
-        ];  //à commenter si base de données fonctionnelle
+            ['idUtilisateur' => 1, 'prenomUtilisateur' => 'Michel', 'nomUtilisateur' => 'Chrome'],
+            ['idUtilisateur' => 2, 'prenomUtilisateur' => 'Phil',   'nomUtilisateur' => 'Conteyner'],
+        ];
 
         View::render('vueExpeParticipant', [
             'pageTitle' => 'Expérimentation',
             'idExpe' => $idExpe,
             'expe' => $expe,
             'membres' => $membres,
+        ]);
+    }
+
+    public function vueStatsParticipant(): void
+    {
+       $idExpe = filter_var($_GET['idExpe'] ?? null, FILTER_VALIDATE_INT);
+
+        if ($idExpe === false || $idExpe < 1) {
+            header('Location: /mesExpeParticipant.php');
+            exit;
+        }
+
+        $expe = null; //à commenter si base de données fonctionnelle
+        // $experimentation = (new Experimentation())->findById($idExpe);   //à décommenter si base de données fonctionnelle
+
+        $stats = [  //à commenter si base de données fonctionnelle
+            // inscriptions par jour (du 25/09 au 03/10)
+            'jours'                => ['25/09', '26/09', '28/09', '29/09', '01/10', '03/10'],
+            'inscriptionsCumulees' => [1, 3, 5, 6, 8, 9],
+            'accepteesCumulees'    => [1, 2, 3, 3, 5, 5],
+            'pctAcceptees'         => [100, 66.7, 60, 50, 62.5, 55.6],
+            'pctEnAttente'         => [0, 33.3, 20, 33.3, 25, 22.2],
+
+            // rétribution de chaque inscription (total : 130 €)
+            'retributionLabels'    => ['#1', '#2', '#3', '#4', '#5', '#6', '#7', '#8', '#9'],
+            'retributions'         => [15, 20, 0, 10, 15, 25, 10, 20, 15],
+
+            // inscrits / places max de chaque créneau, en %
+            'creneauxLabels'       => ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10'],
+            'remplissage'          => [10, 10, 8.3, 12.5, 16.7, 6.7, 10, 10, 12.5, 0],
+        ];
+
+        /*$stats = [    // à décommenter si base de données fonctionnelle
+            -- Inscriptions par jour
+            SELECT CAST(i.dateInscription AS DATE) AS jour, COUNT(*) AS nb
+            FROM INSCRIPTION i
+            JOIN CRENEAU c ON c.idCreneau = i.idCreneau
+            GROUP BY CAST(i.dateInscription AS DATE)
+            ORDER BY jour;
+
+            -- Rétribution de chaque inscription
+            SELECT i.idInscription, r.valeurRetribution
+            FROM INSCRIPTION i
+            JOIN RETRIBUTION r ON r.idInscription = i.idInscription;
+
+            -- Taux de remplissage par créneau
+            SELECT c.idCreneau,
+                COUNT(i.idInscription) * 100.0 / c.maxParticipantCreneau AS taux
+            FROM CRENEAU c
+            LEFT JOIN INSCRIPTION i ON i.idCreneau = c.idCreneau
+            GROUP BY c.idCreneau, c.maxParticipantCreneau;
+        ]*/
+
+        View::render('vueStatsParticipant', [
+            'pageTitle' => 'Statistiques expérimentation',
+            'idExpe'    => $idExpe,
+            'expe'      => $expe,
+            'stats'     => $stats,
         ]);
     }
 }
