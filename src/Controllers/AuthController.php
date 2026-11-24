@@ -53,7 +53,28 @@ class AuthController
         View::render('signin', [
             'pageTitle' => 'S3 - Connexion',
             'error' => $error,
-        ], false);
+            'pageCss' => [
+                'signin.css',
+                'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css',
+            ],
+        ]);
+    }
+
+    public function signout(): void
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
+        $_SESSION = [];
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+            setcookie(session_name(), '', time() - 42000,
+                $params['path'], $params['domain'],
+                $params['secure'], $params['httponly']);
+        }
+        session_destroy();
+        header('Location: /');
+        exit;
     }
 
     public function signup(): void
@@ -93,6 +114,10 @@ class AuthController
         View::render('signup', [
             'pageTitle' => 'S3 - Inscription',
             'error' => $error,
-        ], false);
+            'pageCss' => [
+                'signup.css',
+                'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css',
+            ],
+        ]);
     }
 }

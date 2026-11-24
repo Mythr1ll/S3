@@ -896,24 +896,134 @@ body {
     overflow-wrap: anywhere;
   }
 }
+.expe-page {
+  padding: 16px 20px;
+}
+
+.home-main {
+  padding: 20px 24px;
+}
+.home-main .section-experimentations {
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
 .vueExpe-description {
-  background-color: white;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 100%;
-  border-bottom: 2px solid whitesmoke;
-  padding-bottom: 32px;
+  background-color: #ffffff;
   border-radius: 12px;
   margin: 0;
-  padding-left: 15px;
+  padding: 20px 24px 32px;
 }
 .vueExpe-description h2 {
   color: #B5838D;
   text-decoration: underline;
   text-decoration-color: #B5838D;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.vueExpe-description p {
+  color: #1a1a1a;
+  margin: 0 0 24px;
+  padding: 0;
+}
+.vueExpe-description h3 {
+  color: #1a1a1a;
+  margin: 16px 0 0;
+  padding: 8px 0 0;
 }
 
+.vueExpe-members {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 14px 0 0;
+  padding: 4px 0 0;
+  list-style: none;
+}
+
+.vueExpe-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 24px 8px 0;
+  padding: 2px 4px;
+  font-size: 0.75rem;
+}
+
+.vueExpe-member-remove {
+  margin-left: 6px;
+  padding: 0 2px;
+  color: #DC2626;
+  text-decoration: none;
+}
+
+.vueExpe-empty {
+  margin: 12px 0 0;
+  padding: 4px 0;
+  font-size: 0.8rem;
+  color: #777777;
+}
+
+.vueExpe-tabs {
+  display: inline-flex;
+  gap: 2px;
+  margin: 0 0 14px;
+  padding: 4px;
+  background-color: #F3F3F3;
+  border-radius: 12px;
+}
+.vueExpe-tabs a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #1a1a1a;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.vueExpe-tabs a:hover {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+.vueExpe-tabs a.active {
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 600px) {
+  .expe-page {
+    margin: 6px;
+    padding: 6px;
+  }
+  .vueExpe-member {
+    margin: 0 14px 8px 0;
+    padding: 2px;
+  }
+}
+.vueStats-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+
+.vueStats-chart {
+  position: relative;
+  min-width: 0;
+  height: 220px;
+}
+
+.vueStats-figure {
+  margin: 0;
+  min-width: 0;
+}
+.vueStats-figure figcaption {
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  color: #777777;
+}
+
+@media (max-width: 800px) {
+  .vueStats-charts {
+    grid-template-columns: 1fr;
+  }
+}
 .home-page {
   display: grid;
   grid-template-columns: 1fr 300px;
