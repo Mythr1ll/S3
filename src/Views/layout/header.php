@@ -22,6 +22,14 @@ $currentPage = basename($_SERVER["PHP_SELF"]);
 </head>
 <body>
 
+<?php
+$roles = $_SESSION['roles'] ?? [];
+$isParticipant = in_array('Participant', $roles, true);
+$canManageExperiments = $canManageExperiments ?? in_array('Enseignant-chercheur', $roles, true);
+$canManageUsers = $canManageUsers ?? in_array('Administrateur', $roles, true);
+$isAdmin = $isAdmin ?? in_array('Administrateur', $roles, true);
+?>
+
 <header class="site-header">
     <div class="header-inner">
 

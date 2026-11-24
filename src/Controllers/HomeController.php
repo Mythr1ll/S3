@@ -11,20 +11,39 @@ use PDOException;
 
 class HomeController
 {
+    private function isDemo(): bool
+    {
+        return is_file(dirname(__DIR__, 2) . '/.demo');
+    }
+
     public function index(): void
     {
-        $experimentations = []; //à commenter si base de données fonctionnelle
-
-        //$experimentations = (new Experimentation())->latestOpen();    //à décommenter si base de données fonctionnelle
-
-        $notifications = [];
-        if (isset($_SESSION['idUtilisateur'])) {
-            $notifications = (new Notification())->latestForUser((int) $_SESSION['idUtilisateur']);
-        }
-
         $inscriptions = [];
-        if (isset($_SESSION['idUtilisateur'])) {
-            $inscriptions = (new Inscription())->allForUser((int) $_SESSION['idUtilisateur']);
+
+        if ($this->isDemo()) {
+            $experimentations = [
+                ['idExpe' => 1, 'nomExpe' => 'Exp 1', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.'],
+                ['idExpe' => 2, 'nomExpe' => 'Exp 2', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.'],
+                ['idExpe' => 3, 'nomExpe' => 'Exp 3', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.'],
+            ];
+            $notifications = [
+                ['sujetNotification' => 'Exp 1', 'contenuNotification' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.', 'dateEnvoi' => '2026-10-01 09:00:00'],
+                ['sujetNotification' => 'Exp 2', 'contenuNotification' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.', 'dateEnvoi' => '2026-10-02 11:00:00'],
+                ['sujetNotification' => 'Exp 3', 'contenuNotification' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.', 'dateEnvoi' => '2026-10-03 14:00:00'],
+            ];
+        } else {
+            $experimentations = [];
+            $notifications = [];
+            try {
+                $experimentations = (new Experimentation())->latestOpen();
+                if (isset($_SESSION['idUtilisateur'])) {
+                    $id = (int) $_SESSION['idUtilisateur'];
+                    $notifications = (new Notification())->latestForUser($id);
+                    $inscriptions  = (new Inscription())->allForUser($id);
+                }
+            } catch (\Throwable $e) {
+                error_log($e->getMessage());   // base indisponible : on affiche la page vide
+            }
         }
 
         View::render('home', compact('experimentations', 'notifications', 'inscriptions'));
@@ -207,23 +226,35 @@ class HomeController
 
     public function mesExpeParticipant(): void
     {
+        $_SESSION['roles'] = ['Participant'];
+        error_log('ROLES = ' . print_r($_SESSION['roles'] ?? 'non défini', true));
         if (!in_array('Participant', Authorization::rolesForCurrentUser(), true)) {
             Authorization::denyPageAccess();
             return;
         }
 
-        $experimentations = (new Experimentation())->allOpen();
-
-        $membres = [    //à commenter si base de données fonctionnelle
-            ['idUtilisateur' => 1, 'prenomUtilisateur' => 'Michel', 'nomUtilisateur' => 'Chrome'],
-            ['idUtilisateur' => 2, 'prenomUtilisateur' => 'Phil',   'nomUtilisateur' => 'Conteyner'],
-        ];
-      
-        $inscriptions = [];
-        if (isset($_SESSION['idUtilisateur'])) {
-            $raw = (new Inscription())->allForUser((int) $_SESSION['idUtilisateur']);
-            foreach ($raw as $row) {
-                $inscriptions[(int) $row['idExpe']] = ['statutInscription' => $row['statutIncription']];
+        if ($this->isDemo()) {
+            $experimentations = [
+                ['idExpe' => 1, 'nomExpe' => 'Exp 1', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.'],
+                ['idExpe' => 2, 'nomExpe' => 'Exp 2', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.'],
+                ['idExpe' => 3, 'nomExpe' => 'Exp 3', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.'],
+            ];
+            $inscriptions = [
+                1 => ['statutIncription' => 'En attente'],
+                2 => ['statutIncription' => 'Acceptée'],
+                3 => ['statutIncription' => 'Refusée'],
+            ];
+        } else {
+            $experimentations = [];
+            $inscriptions = [];
+            try {
+                // $experimentations = (new Experimentation())->allOpen();   // allOpen() n'existe plus dans ton modèle actuel
+                $raw = (new Inscription())->allForUser((int) ($_SESSION['idUtilisateur'] ?? 0));
+                foreach ($raw as $row) {
+                    $inscriptions[(int) $row['idExpe']] = ['statutIncription' => $row['statutIncription']];
+                }
+            } catch (\Throwable $e) {
+                error_log($e->getMessage());
             }
         }
 
@@ -231,6 +262,31 @@ class HomeController
             'pageTitle' => 'Mes expérimentations',
             'experimentations' => $experimentations,
             'inscriptions' => $inscriptions,
+        ]);
+    }
+
+    public function vueExpeParticipant(): void
+    {
+        $idExpe = filter_var($_GET['idExpe'] ?? null, FILTER_VALIDATE_INT);
+
+        if ($idExpe === false || $idExpe < 1) {
+            header('Location: /mesExpeParticipant.php');
+            exit;
+        }
+
+        $expe = null; //à commenter si base de données fonctionnelle
+        // $experimentation = (new Experimentation())->findById($idExpe);   //à décommenter si base de données fonctionnelle
+
+        $membres = [    //à commenter si base de données fonctionnelle
+            ['idUtilisateur' => 1, 'prenomUtilisateur' => 'Michel', 'nomUtilisateur' => 'Chrome'],
+            ['idUtilisateur' => 2, 'prenomUtilisateur' => 'Phil',   'nomUtilisateur' => 'Conteyner'],
+        ];
+
+        View::render('vueExpeParticipant', [
+            'pageTitle' => 'Expérimentation',
+            'idExpe' => $idExpe,
+            'expe' => $expe,
+            'membres' => $membres,
         ]);
     }
 

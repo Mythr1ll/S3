@@ -15,7 +15,7 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
                         <p><?= htmlspecialchars($expe['descExpe']) ?></p>
                         <div class="card-media"></div>
                         <?php if ($isParticipant): ?>
-                            <a class="card-cta" href="/mesExpeParticipant.php">S'inscrire</a>
+                            <a class="btn btn-outline card-link" href="mesExpeParticipant.php?idExpe=<?= (int) $expe['idExpe'] ?>">S'inscrire</a>
                         <?php endif; ?>
                     </article>
                 <?php endforeach; ?>

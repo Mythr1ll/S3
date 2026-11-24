@@ -13,6 +13,34 @@ $panel: #B5838D;
 $title: #3A2D32;
 $pink-text: #E0829B;
 
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 6px;
+  background: $bg;
+  color: #121212;
+  font-size: 14px;
+  font-weight: bold;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  padding: 8px 18px;
+  font-size: 13px;
+  background: rgba(235, 111, 146, 0.15);
+  color: $bg;
+}
+
+.btn-outline:hover {
+  background: rgba(235, 111, 146, 0.28);
+  filter: none;
+}
+
 .home-page {
   display: grid;
   grid-template-columns: 1fr 300px;
