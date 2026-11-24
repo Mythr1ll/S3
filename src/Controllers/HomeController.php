@@ -13,9 +13,9 @@ class HomeController
 {
     public function index(): void
     {
-        $experimentations = []; //à suppr
+        $experimentations = []; //à commenter si base de données fonctionnelle
 
-        //$experimentations = (new Experimentation())->latestOpen();
+        //$experimentations = (new Experimentation())->latestOpen();    //à décommenter si base de données fonctionnelle
 
         $notifications = [];
         if (isset($_SESSION['idUtilisateur'])) {
@@ -202,10 +202,10 @@ class HomeController
 
     public function mesExpeParticipant(): void
     {
-        $experimentations = []; //à suppr
-        $inscriptions = []; //à suppr
+        $experimentations = []; //à commenter si base de données fonctionnelle
+        $inscriptions = [];
 
-        //$experimentations = (new Experimentation())->allOpen();
+        //$experimentations = (new Experimentation())->allOpen();   //à décommenter si base de données fonctionnelle
 
         View::render('mesExpeParticipant', [
             'pageTitle' => 'Mes expérimentations',
@@ -223,13 +223,13 @@ class HomeController
             exit;
         }
 
-        $expe = null; //à suppr
-        // $experimentation = (new Experimentation())->findById($idExpe);
+        $expe = null; //à commenter si base de données fonctionnelle
+        // $experimentation = (new Experimentation())->findById($idExpe);   //à décommenter si base de données fonctionnelle
 
-        $membres = [
-            ['idUtilisateur' => 1, 'prenomUtilisateur' => 'Michel', 'nomUtilisateur' => 'Chrome'],
-            ['idUtilisateur' => 2, 'prenomUtilisateur' => 'Phil',   'nomUtilisateur' => 'Conteyner'],
-        ];
+        $membres = [    //à commenter si base de données fonctionnelle
+            ['idUtilisateur' => 1, 'prenomUtilisateur' => 'Michel', 'nomUtilisateur' => 'Chrome'],  //à commenter si base de données fonctionnelle
+            ['idUtilisateur' => 2, 'prenomUtilisateur' => 'Phil',   'nomUtilisateur' => 'Conteyner'],   //à commenter si base de données fonctionnelle
+        ];  //à commenter si base de données fonctionnelle
 
         View::render('vueExpeParticipant', [
             'pageTitle' => 'Expérimentation',

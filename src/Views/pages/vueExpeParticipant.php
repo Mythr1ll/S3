@@ -1,10 +1,12 @@
 <?php
 /** @var int $idExpe */
 /** @var array|null $expe */
-/** @var array $membres  (optionnel : idUtilisateur, nomUtilisateur, prenomUtilisateur) */
+/** @var array $membres */
 
 if (!isset($membres))
     $membres = [];
+
+$currentPage = basename($_SERVER['PHP_SELF']);
 ?>
 
 <div class="expe-page">
@@ -13,16 +15,59 @@ if (!isset($membres))
             <section class="section-experimentations"> 
                 <h1><?= htmlspecialchars($expe['nomExpe']) ?></h1>
             </section>
+            <nav class="vueExpe-tabs" aria-label="Navigation expérimentation">
+                <a href="vueExpeParticipant.php?id=<?= (int) $idExpe ?>"
+                class="<?= $currentPage === 'vueExpeParticipant.php' ? 'active' : '' ?>">
+                    Vue globale
+                </a>
+                <a href="vueStatique.php?id=<?= (int) $idExpe ?>"
+                class="<?= $currentPage === 'vueStatique.php' ? 'active' : '' ?>">
+                    Vue Statistique
+                </a>
+                <a href="gestionExpe.php?id=<?= (int) $idExpe ?>"
+                class="<?= $currentPage === 'gestionExpe.php' ? 'active' : '' ?>">
+                    Gestion de l'expérimentation
+                </a>
+            </nav>
             <section class="vueExpe-description">
                 <h2>Description :</h2>
                 <p><?= htmlspecialchars($expe['descExpe']) ?></p>
-                <br>
                 <h3>Membres de l'expérimentation</h3>
+                <?php if ($membres): ?>
+                    <ul class="vueExpe-members">
+                        <?php foreach ($membres as $m): ?>
+                            <li class="vueExpe-member">
+                                <span>
+                                    <?= htmlspecialchars($m['prenomUtilisateur'] . ' ' . $m['nomUtilisateur']) ?>
+                                    <?php if (isset($_SESSION['idUtilisateur']) && (int) $m['idUtilisateur'] === (int) $_SESSION['idUtilisateur']): ?>
+                                        <a class="vueExpe-member-remove" href="#" aria-label="Me retirer">✕</a>
+                                    <?php endif; ?>
+                                </span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php else: ?>
+                    <p class="vueExpe-empty">Aucun membre pour le moment.</p>
+                <?php endif; ?>
             </section>
         <?php else: ?>
             <section class="section-experimentations">
                 <h1>Expérimentation n°<?= $idExpe ?></h1>
             </section>
+            <nav class="vueExpe-tabs" aria-label="Navigation expérimentation">
+                <a href="vueExpeParticipant.php?id=<?= (int) $idExpe ?>"
+                class="<?= $currentPage === 'vueExpeParticipant.php' ? 'active' : '' ?>">
+                    Vue globale
+                </a>
+                <a href="vueStatique.php?id=<?= (int) $idExpe ?>"
+                class="<?= $currentPage === 'vueStatique.php' ? 'active' : '' ?>">
+                    Vue Statistique
+                </a>
+                <a href="gestionExpe.php?id=<?= (int) $idExpe ?>"
+                class="<?= $currentPage === 'gestionExpe.php' ? 'active' : '' ?>">
+                    Gestion de l'expérimentation
+                </a>
+            </nav>
             <section class="vueExpe-description">
                 <h2>Description :</h2>
                 <p>Scratch at fleas, meow until belly rubs, hide behind curtain when vacuum cleaner is on scratch strangers and poo on owners food. My cat stared at me he was sipping his tea, too tickle
@@ -35,8 +80,23 @@ if (!isset($membres))
                     wakes up in a new dimension filled with kitty litter meow meow yummy there is a bunch of cats hanging around eating catnip . Eat plants, meow, and throw up because i ate plants stare
                     out cat door then go back inside and cat is love, cat is life so sleep on my human's head but run at 3am. Jump on human and sleep on her all night long be long in the bed, purr in the
                     morning and then give a bite to every human around for not waking up request food, purr loud scratch the walls, the floor, the windows, the humans.</p>
-                <br>
                 <h3>Membres de l'expérimentation</h3>
+                <?php if ($membres): ?>
+                    <ul class="vueExpe-members">
+                        <?php foreach ($membres as $m): ?>
+                            <li class="vueExpe-member">
+                                <span>
+                                    <?= htmlspecialchars($m['prenomUtilisateur'] . ' ' . $m['nomUtilisateur']) ?>
+                                    <?php if (isset($_SESSION['idUtilisateur']) && (int) $m['idUtilisateur'] === (int) $_SESSION['idUtilisateur']): ?>
+                                        <a class="vueExpe-member-remove" href="#" aria-label="Me retirer">✕</a>
+                                    <?php endif; ?>
+                                </span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php else: ?>
+                    <p class="vueExpe-empty">Aucun membre pour le moment.</p>
+                <?php endif; ?>
             </section>
         <?php endif; ?>
     </div>
