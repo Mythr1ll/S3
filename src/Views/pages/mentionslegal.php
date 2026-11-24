@@ -1,7 +1,6 @@
 
 <?php
 $pageTitle = "Mentions légales - LabExp";
-require_once __DIR__ . '/../layout/header.php'; 
 ?>
 
 <main class="legal-page">
@@ -93,7 +92,7 @@ require_once __DIR__ . '/../layout/header.php';
                 vous pouvez consulter notre page Contact.
             </p>
 
-            <a href="contact.php" class="legal-button">
+            <a href="/contact.php" class="legal-button">
                 Nous contacter
             </a>
         </article>
@@ -102,4 +101,3 @@ require_once __DIR__ . '/../layout/header.php';
 
 </main>
 
-<?php require_once __DIR__ . '/../layout/footer.php'; ?>
