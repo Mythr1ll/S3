@@ -71,6 +71,16 @@ class Experimentation
         return $statement->fetch();
     }
 
+    public function findById(int $idExpe): array|false
+    {
+        $statement = Database::getConnection()->prepare(
+            'SELECT idExpe, nomExpe, descExpe, statutExpe, dateDebutExpe, dateFinExpe
+            FROM EXPERIMENTATION WHERE idExpe = :idExpe'
+        );
+        $statement->execute(['idExpe' => $idExpe]);
+        return $statement->fetch();
+    }
+
     public function create(array $data, int $ownerId): int
     {
         $connection = Database::getConnection();

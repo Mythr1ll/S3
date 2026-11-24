@@ -1,0 +1,43 @@
+<?php
+/** @var int $idExpe */
+/** @var array|null $expe */
+/** @var array $membres  (optionnel : idUtilisateur, nomUtilisateur, prenomUtilisateur) */
+
+if (!isset($membres))
+    $membres = [];
+?>
+
+<div class="expe-page">
+    <div class="home-main">
+        <?php if ($expe): ?>
+            <section class="section-experimentations"> 
+                <h1><?= htmlspecialchars($expe['nomExpe']) ?></h1>
+            </section>
+            <section class="vueExpe-description">
+                <h2>Description :</h2>
+                <p><?= htmlspecialchars($expe['descExpe']) ?></p>
+                <br>
+                <h3>Membres de l'expérimentation</h3>
+            </section>
+        <?php else: ?>
+            <section class="section-experimentations">
+                <h1>Expérimentation n°<?= $idExpe ?></h1>
+            </section>
+            <section class="vueExpe-description">
+                <h2>Description :</h2>
+                <p>Scratch at fleas, meow until belly rubs, hide behind curtain when vacuum cleaner is on scratch strangers and poo on owners food. My cat stared at me he was sipping his tea, too tickle
+                    my belly at your own peril i will pester for food when you're in the kitchen even if it's salad   toy mouse squeak roll over  soft kitty warm kitty little ball of furr  my slave human didn't give
+                    me any food so i pooped on the floor. Steal the warm chair right after you get up kitten is playing with dead mouse  the dog smells bad. Kitty kitty mewl for food at 4am. Friends are not
+                    food where is it? i saw that bird i need to bring it home to mommy squirrel! . Lie on your belly and purr when you are asleep mew but attack dog, run away and pretend to be victim but
+                    steal mom's crouton while she is in the bathroom and lick face hiss at owner, pee a lot, and meow repeatedly scratch at fence purrrrrr eat muffins and poutine until owner comes back
+                    catch eat throw up catch eat throw up bad birds. Cough furball into food bowl then scratch owner for a new one white cat sleeps on a black shirt  make it to the carpet before i vomit
+                    mmmmmm, but so you're just gonna scroll by without saying meowdy? yet present belly, scratch hand when stroked for poop on couch for cat jumps and falls onto the couch purrs and
+                    wakes up in a new dimension filled with kitty litter meow meow yummy there is a bunch of cats hanging around eating catnip . Eat plants, meow, and throw up because i ate plants stare
+                    out cat door then go back inside and cat is love, cat is life so sleep on my human's head but run at 3am. Jump on human and sleep on her all night long be long in the bed, purr in the
+                    morning and then give a bite to every human around for not waking up request food, purr loud scratch the walls, the floor, the windows, the humans.</p>
+                <br>
+                <h3>Membres de l'expérimentation</h3>
+            </section>
+        <?php endif; ?>
+    </div>
+</div>

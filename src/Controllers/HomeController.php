@@ -13,7 +13,9 @@ class HomeController
 {
     public function index(): void
     {
-        $experimentations = (new Experimentation())->latestOpen();
+        $experimentations = []; //à suppr
+
+        //$experimentations = (new Experimentation())->latestOpen();
 
         $notifications = [];
         if (isset($_SESSION['idUtilisateur'])) {
@@ -200,11 +202,40 @@ class HomeController
 
     public function mesExpeParticipant(): void
     {
-        $experimentations = (new Experimentation())->allOpen();
+        $experimentations = []; //à suppr
+        $inscriptions = []; //à suppr
+
+        //$experimentations = (new Experimentation())->allOpen();
 
         View::render('mesExpeParticipant', [
             'pageTitle' => 'Mes expérimentations',
             'experimentations' => $experimentations,
+            'inscriptions' => $inscriptions,
+        ]);
+    }
+
+    public function vueExpeParticipant(): void
+    {
+        $idExpe = filter_var($_GET['idExpe'] ?? null, FILTER_VALIDATE_INT);
+
+        if ($idExpe === false || $idExpe < 1) {
+            header('Location: /mesExpeParticipant.php');
+            exit;
+        }
+
+        $expe = null; //à suppr
+        // $experimentation = (new Experimentation())->findById($idExpe);
+
+        $membres = [
+            ['idUtilisateur' => 1, 'prenomUtilisateur' => 'Michel', 'nomUtilisateur' => 'Chrome'],
+            ['idUtilisateur' => 2, 'prenomUtilisateur' => 'Phil',   'nomUtilisateur' => 'Conteyner'],
+        ];
+
+        View::render('vueExpeParticipant', [
+            'pageTitle' => 'Expérimentation',
+            'idExpe' => $idExpe,
+            'expe' => $expe,
+            'membres' => $membres,
         ]);
     }
 }
