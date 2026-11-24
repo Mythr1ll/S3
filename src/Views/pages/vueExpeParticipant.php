@@ -16,15 +16,15 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 <h1><?= htmlspecialchars($expe['nomExpe']) ?></h1>
             </section>
             <nav class="vueExpe-tabs" aria-label="Navigation expérimentation">
-                <a href="vueExpeParticipant.php?id=<?= (int) $idExpe ?>"
+                <a href="vueExpeParticipant.php?idExpe=<?= (int) $idExpe ?>"
                 class="<?= $currentPage === 'vueExpeParticipant.php' ? 'active' : '' ?>">
                     Vue globale
                 </a>
-                <a href="vueStatique.php?id=<?= (int) $idExpe ?>"
-                class="<?= $currentPage === 'vueStatique.php' ? 'active' : '' ?>">
+                <a href="vueStatsParticipant.php?idExpe=<?= (int) $idExpe ?>"
+                class="<?= $currentPage === 'vueStatsParticipant.php' ? 'active' : '' ?>">
                     Vue Statistique
                 </a>
-                <a href="gestionExpe.php?id=<?= (int) $idExpe ?>"
+                <a href="gestionExpe.php?idExpe=<?= (int) $idExpe ?>"
                 class="<?= $currentPage === 'gestionExpe.php' ? 'active' : '' ?>">
                     Gestion de l'expérimentation
                 </a>
@@ -55,15 +55,15 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 <h1>Expérimentation n°<?= $idExpe ?></h1>
             </section>
             <nav class="vueExpe-tabs" aria-label="Navigation expérimentation">
-                <a href="vueExpeParticipant.php?id=<?= (int) $idExpe ?>"
+                <a href="vueExpeParticipant.php?idExpe=<?= (int) $idExpe ?>"
                 class="<?= $currentPage === 'vueExpeParticipant.php' ? 'active' : '' ?>">
                     Vue globale
                 </a>
-                <a href="vueStatique.php?id=<?= (int) $idExpe ?>"
-                class="<?= $currentPage === 'vueStatique.php' ? 'active' : '' ?>">
+                <a href="vueStatsParticipant.php?idExpe=<?= (int) $idExpe ?>"
+                class="<?= $currentPage === 'vueStatsParticipant.php' ? 'active' : '' ?>">
                     Vue Statistique
                 </a>
-                <a href="gestionExpe.php?id=<?= (int) $idExpe ?>"
+                <a href="gestionExpe.php?idExpe=<?= (int) $idExpe ?>"
                 class="<?= $currentPage === 'gestionExpe.php' ? 'active' : '' ?>">
                     Gestion de l'expérimentation
                 </a>

@@ -1,0 +1,27 @@
+.vueStats-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+
+.vueStats-chart {
+  position: relative;
+  min-width: 0;
+  height: 220px;
+}
+
+.vueStats-figure {
+  margin: 0;
+  min-width: 0;
+}
+.vueStats-figure figcaption {
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  color: #777777;
+}
+
+@media (max-width: 800px) {
+  .vueStats-charts {
+    grid-template-columns: 1fr;
+  }
+}/*# sourceMappingURL=vueStats.css.map */
