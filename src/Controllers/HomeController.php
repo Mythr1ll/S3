@@ -241,7 +241,7 @@ class HomeController
 
     public function vueStatsParticipant(): void
     {
-       $idExpe = filter_var($_GET['idExpe'] ?? null, FILTER_VALIDATE_INT);
+        $idExpe = filter_var($_GET['idExpe'] ?? null, FILTER_VALIDATE_INT);
 
         if ($idExpe === false || $idExpe < 1) {
             header('Location: /mesExpeParticipant.php');
@@ -249,51 +249,134 @@ class HomeController
         }
 
         $expe = null; //à commenter si base de données fonctionnelle
-        // $experimentation = (new Experimentation())->findById($idExpe);   //à décommenter si base de données fonctionnelle
-
-        $stats = [  //à commenter si base de données fonctionnelle
-            // inscriptions par jour (du 25/09 au 03/10)
-            'jours'                => ['25/09', '26/09', '28/09', '29/09', '01/10', '03/10'],
-            'inscriptionsCumulees' => [1, 3, 5, 6, 8, 9],
-            'accepteesCumulees'    => [1, 2, 3, 3, 5, 5],
-            'pctAcceptees'         => [100, 66.7, 60, 50, 62.5, 55.6],
-            'pctEnAttente'         => [0, 33.3, 20, 33.3, 25, 22.2],
-
-            // rétribution de chaque inscription (total : 130 €)
-            'retributionLabels'    => ['#1', '#2', '#3', '#4', '#5', '#6', '#7', '#8', '#9'],
-            'retributions'         => [15, 20, 0, 10, 15, 25, 10, 20, 15],
-
-            // inscrits / places max de chaque créneau, en %
-            'creneauxLabels'       => ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10'],
-            'remplissage'          => [10, 10, 8.3, 12.5, 16.7, 6.7, 10, 10, 12.5, 0],
-        ];
-
-        /*$stats = [    // à décommenter si base de données fonctionnelle
-            -- Inscriptions par jour
-            SELECT CAST(i.dateInscription AS DATE) AS jour, COUNT(*) AS nb
+        // $expe = (new Experimentation())->findById($idExpe);   //à décommenter si base de données fonctionnelle
+  
+        /*  -- $inscriptions    //à décommenter si base de données fonctionnelle
+            SELECT c.idExpe, i.idInscription, i.idCreneau,
+                   CAST(i.dateInscription AS DATE) AS dateInscription,
+                   i.statutIncription AS statut,
+                   COALESCE(r.valeurRetribution, 0) AS retribution
             FROM INSCRIPTION i
             JOIN CRENEAU c ON c.idCreneau = i.idCreneau
-            GROUP BY CAST(i.dateInscription AS DATE)
-            ORDER BY jour;
+            LEFT JOIN RETRIBUTION r ON r.idInscription = i.idInscription
+            WHERE c.idExpe = :idExpe;
+        
+            -- $creneaux
+            SELECT idCreneau, idExpe, maxParticipantCreneau AS max
+            FROM CRENEAU
+            WHERE idExpe = :idExpe;*/
 
-            -- Rétribution de chaque inscription
-            SELECT i.idInscription, r.valeurRetribution
-            FROM INSCRIPTION i
-            JOIN RETRIBUTION r ON r.idInscription = i.idInscription;
+        $inscriptions = [   //à commenter si base de données fonctionnelle
+            ['idInscription' => 1, 'idExpe' => 1, 'idCreneau' => 1, 'dateInscription' => '2026-09-25', 'statut' => 'Acceptée',   'retribution' => 15],
+            ['idInscription' => 2, 'idExpe' => 2, 'idCreneau' => 2, 'dateInscription' => '2026-09-26', 'statut' => 'Acceptée',   'retribution' => 20],
+            ['idInscription' => 3, 'idExpe' => 3, 'idCreneau' => 3, 'dateInscription' => '2026-09-26', 'statut' => 'En attente', 'retribution' => 0],
+            ['idInscription' => 4, 'idExpe' => 4, 'idCreneau' => 4, 'dateInscription' => '2026-09-28', 'statut' => 'Refusée',    'retribution' => 10],
+            ['idInscription' => 5, 'idExpe' => 5, 'idCreneau' => 5, 'dateInscription' => '2026-09-28', 'statut' => 'Acceptée',   'retribution' => 15],
+            ['idInscription' => 6, 'idExpe' => 6, 'idCreneau' => 6, 'dateInscription' => '2026-09-29', 'statut' => 'En attente', 'retribution' => 25],
+            ['idInscription' => 7, 'idExpe' => 7, 'idCreneau' => 7, 'dateInscription' => '2026-10-01', 'statut' => 'Acceptée',   'retribution' => 10],
+            ['idInscription' => 8, 'idExpe' => 8, 'idCreneau' => 8, 'dateInscription' => '2026-10-01', 'statut' => 'Acceptée',   'retribution' => 20],
+            ['idInscription' => 9, 'idExpe' => 9, 'idCreneau' => 9, 'dateInscription' => '2026-10-03', 'statut' => 'Refusée',    'retribution' => 15],
+        ];
 
-            -- Taux de remplissage par créneau
-            SELECT c.idCreneau,
-                COUNT(i.idInscription) * 100.0 / c.maxParticipantCreneau AS taux
-            FROM CRENEAU c
-            LEFT JOIN INSCRIPTION i ON i.idCreneau = c.idCreneau
-            GROUP BY c.idCreneau, c.maxParticipantCreneau;
-        ]*/
+        $creneaux = [   //à commenter si base de données fonctionnelle
+            ['idCreneau' => 1,  'idExpe' => 1,  'max' => 10],
+            ['idCreneau' => 2,  'idExpe' => 2,  'max' => 10],
+            ['idCreneau' => 3,  'idExpe' => 3,  'max' => 12],
+            ['idCreneau' => 4,  'idExpe' => 4,  'max' => 8],
+            ['idCreneau' => 5,  'idExpe' => 5,  'max' => 6],
+            ['idCreneau' => 6,  'idExpe' => 6,  'max' => 15],
+            ['idCreneau' => 7,  'idExpe' => 7,  'max' => 10],
+            ['idCreneau' => 8,  'idExpe' => 8,  'max' => 10],
+            ['idCreneau' => 9,  'idExpe' => 9,  'max' => 8],
+            ['idCreneau' => 10, 'idExpe' => 10, 'max' => 12],
+        ];
 
         View::render('vueStatsParticipant', [
             'pageTitle' => 'Statistiques expérimentation',
             'idExpe'    => $idExpe,
             'expe'      => $expe,
-            'stats'     => $stats,
+            'stats'     => $this->buildStats($idExpe, $inscriptions, $creneaux),
         ]);
+    }
+
+    /**
+     * Calcule les statistiques d'UNE expérimentation à partir de lignes brutes.
+     *
+     * @param int   $idExpe        expérimentation affichée
+     * @param array $inscriptions  toutes les inscriptions (on garde seulement celles de $idExpe)
+     * @param array $creneaux      tous les créneaux (on garde seulement ceux de $idExpe)
+     * @return array               tableau lu par la vue (JSON envoyé à Chart.js)
+     */
+    private function buildStats(int $idExpe, array $inscriptions, array $creneaux): array
+    {
+        $lignes = array_values(array_filter(
+            $inscriptions,
+            fn (array $i): bool => (int) $i['idExpe'] === $idExpe
+        ));
+        usort($lignes, fn (array $a, array $b): int => strcmp($a['dateInscription'], $b['dateInscription']));
+
+        $stats = [
+            'jours'                => [],
+            'inscriptionsCumulees' => [],   // graphique 1
+            'accepteesCumulees'    => [],   // graphique 1
+            'pctAcceptees'         => [],   // graphique 4
+            'pctEnAttente'         => [],   // graphique 4
+            'retributionLabels'    => [],   // graphique 2
+            'retributions'         => [],   // graphique 2
+            'creneauxLabels'       => [],   // graphique 3
+            'remplissage'          => [],   // graphique 3
+        ];
+
+        // Graphiques 1 et 4 :
+        $parJour = [];
+        foreach ($lignes as $ligne) {
+            $parJour[$ligne['dateInscription']][] = $ligne['statut'];
+        }
+        ksort($parJour);
+
+        $total = 0;
+        $acceptees = 0;
+        $enAttente = 0;
+
+        foreach ($parJour as $jour => $statuts) {
+            foreach ($statuts as $statut) {
+                $total++;
+                if ($statut === 'Acceptée') {
+                    $acceptees++;
+                } elseif ($statut === 'En attente') {
+                    $enAttente++;
+                }
+            }
+
+            $stats['jours'][]                = date('d/m', strtotime($jour));
+            $stats['inscriptionsCumulees'][] = $total;
+            $stats['accepteesCumulees'][]    = $acceptees;
+
+            $stats['pctAcceptees'][]         = round($acceptees * 100 / $total, 1);
+            $stats['pctEnAttente'][]         = round($enAttente * 100 / $total, 1);
+        }
+
+        // Graphique 2 :
+        foreach ($lignes as $ligne) {
+            $stats['retributionLabels'][] = '#' . $ligne['idInscription'];
+            $stats['retributions'][]      = $ligne['retribution'];
+        }
+
+        // Graphique 3 :
+        foreach ($creneaux as $creneau) {
+            if ((int) $creneau['idExpe'] !== $idExpe) {
+                continue;   // créneau d'une autre expérimentation : on l'ignore
+            }
+
+            $inscrits = count(array_filter(
+                $lignes,
+                fn (array $l): bool => (int) $l['idCreneau'] === (int) $creneau['idCreneau']
+            ));
+
+            $stats['creneauxLabels'][] = 'C' . $creneau['idCreneau'];
+            $stats['remplissage'][]    = round($inscrits * 100 / $creneau['max'], 1);
+        }
+
+        return $stats;
     }
 }
