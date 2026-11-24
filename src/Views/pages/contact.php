@@ -1,7 +1,6 @@
-<php?>
-    $pageTitle = "Contact - LabExp";
-    require_once __DIR__ . '/../layout/header.php'; 
-</php>
+<?php
+$pageTitle = "Contact - LabExp";
+?>
 
 <main class="contact-main">
 
@@ -24,11 +23,11 @@
                 </p>
             </div>
 
-            <form class="contact-form" method="POST" action="contact.php">
+            <form class="contact-form" method="POST" action="/contact.php">
 
                 <div class="form-group">
                     <label for="name">Nom complet</label>
-                    <input type="texte" id="name" name="name"
+                    <input type="text" id="name" name="name"
                            placeholder="Votre nom" required>
                 </div>
 
@@ -66,8 +65,5 @@
     </section>
 
 </main>
-<php?>
-<?php require_once __DIR__ . '/../layout/footer.php'; ?>
-</php>
 
 

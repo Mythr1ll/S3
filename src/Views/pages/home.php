@@ -1,6 +1,8 @@
 <?php
 /** @var array $experimentations */
 /** @var array $notifications */
+/** @var array $inscriptions */
+$isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
 ?>
 <div class="home-page">
     <div class="home-main">
@@ -12,6 +14,9 @@
                         <h2><?= htmlspecialchars($expe['nomExpe']) ?></h2>
                         <p><?= htmlspecialchars($expe['descExpe']) ?></p>
                         <div class="card-media"></div>
+                        <?php if ($isParticipant): ?>
+                            <a class="card-cta" href="/mesExpeParticipant.php">S'inscrire</a>
+                        <?php endif; ?>
                     </article>
                 <?php endforeach; ?>
 

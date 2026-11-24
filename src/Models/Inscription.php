@@ -19,8 +19,9 @@ class Inscription
     private function findForUser(int $idUtilisateur, ?int $limit = null): array
     {
         $sql = "
-            SELECT INSCRIPTION.statutIncription
+            SELECT INSCRIPTION.statutIncription, CRENEAU.idExpe
             FROM INSCRIPTION
+            JOIN CRENEAU ON CRENEAU.idCreneau = INSCRIPTION.idCreneau
             WHERE INSCRIPTION.idUtilisateur = :idUtilisateur
             ORDER BY INSCRIPTION.dateInscription DESC";
 
