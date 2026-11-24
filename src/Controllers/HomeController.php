@@ -147,7 +147,7 @@ class HomeController
         $notice = isset($_GET['saved']) ? 'Expérimentation enregistrée.' : (isset($_GET['deleted']) ? 'Expérimentation supprimée.' : '');
         View::render('experimentations', compact(
             'experimentations', 'selected', 'selectedId', 'creating', 'formValues', 'error', 'notice', 'search', 'ownerId', 'csrfToken', 'statuses'
-        ), false);
+        ));
     }
 
     private function parseExperimentDate(string $value): ?string
@@ -200,42 +200,32 @@ class HomeController
         View::render('contact', ['pageTitle' => 'Contact', 'success' => $success]);
     }
 
+    public function mentionsLegal(): void
+    {
+        View::render('mentionslegal', ['pageTitle' => 'Mentions légales']);
+    }
+
     public function mesExpeParticipant(): void
     {
-        $experimentations = []; //à commenter si base de données fonctionnelle
-        $inscriptions = [];
+        if (!in_array('Participant', Authorization::rolesForCurrentUser(), true)) {
+            Authorization::denyPageAccess();
+            return;
+        }
 
-        //$experimentations = (new Experimentation())->allOpen();   //à décommenter si base de données fonctionnelle
+        $experimentations = (new Experimentation())->allOpen();
+
+        $inscriptions = [];
+        if (isset($_SESSION['idUtilisateur'])) {
+            $raw = (new Inscription())->allForUser((int) $_SESSION['idUtilisateur']);
+            foreach ($raw as $row) {
+                $inscriptions[(int) $row['idExpe']] = ['statutInscription' => $row['statutIncription']];
+            }
+        }
 
         View::render('mesExpeParticipant', [
             'pageTitle' => 'Mes expérimentations',
             'experimentations' => $experimentations,
             'inscriptions' => $inscriptions,
-        ]);
-    }
-
-    public function vueExpeParticipant(): void
-    {
-        $idExpe = filter_var($_GET['idExpe'] ?? null, FILTER_VALIDATE_INT);
-
-        if ($idExpe === false || $idExpe < 1) {
-            header('Location: /mesExpeParticipant.php');
-            exit;
-        }
-
-        $expe = null; //à commenter si base de données fonctionnelle
-        // $experimentation = (new Experimentation())->findById($idExpe);   //à décommenter si base de données fonctionnelle
-
-        $membres = [    //à commenter si base de données fonctionnelle
-            ['idUtilisateur' => 1, 'prenomUtilisateur' => 'Michel', 'nomUtilisateur' => 'Chrome'],  //à commenter si base de données fonctionnelle
-            ['idUtilisateur' => 2, 'prenomUtilisateur' => 'Phil',   'nomUtilisateur' => 'Conteyner'],   //à commenter si base de données fonctionnelle
-        ];  //à commenter si base de données fonctionnelle
-
-        View::render('vueExpeParticipant', [
-            'pageTitle' => 'Expérimentation',
-            'idExpe' => $idExpe,
-            'expe' => $expe,
-            'membres' => $membres,
         ]);
     }
 }

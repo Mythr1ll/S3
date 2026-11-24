@@ -15,16 +15,15 @@
             <h3>Navigation</h3>
             <ul>
                 <li><a href="/">Accueil</a></li>
-                <li><a href="àpropos.php">À propos</a></li>
-                <li><a href="contact.php">Contact</a></li>
+                <li><a href="/àpropos.php">À propos</a></li>
+                <li><a href="/contact.php">Contact</a></li>
             </ul>
         </div>
 
         <div class="footer-legal">
             <h3>Informations légales</h3>
             <ul>
-                <li><a href="mentions-legales.php">Mentions légales</a></li>
-                <li><a href="cgu.php">Conditions générales d'utilisation</a></li>
+                <li><a href="/mentionslegal.php">Mentions légales</a></li>
             </ul>
         </div>
 
