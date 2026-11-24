@@ -4,6 +4,12 @@
   background-color: #6B5262;
 }
 
+.card-link {
+  text-decoration: none;
+  display: block;
+  color: inherit;
+}
+
 .expe-top {
   display: flex;
   align-items: center;

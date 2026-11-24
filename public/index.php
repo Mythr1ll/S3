@@ -1,10 +1,10 @@
 <?php
 
 if (PHP_SAPI === 'cli-server') {
-    $requestedPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-    $requestedFile = __DIR__ . $requestedPath;
-    if ($requestedPath !== '/' && is_file($requestedFile)) {
-        return false;
+    $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    $file = __DIR__ . $path;
+    if ($path !== '/' && is_file($file) && pathinfo($file, PATHINFO_EXTENSION) !== 'php') {
+        return false; // le serveur intégré sert lui-même le fichier (CSS, images…)
     }
 }
 

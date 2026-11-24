@@ -95,6 +95,10 @@ body {
   font-size: 13px;
 }
 
+.field input::-moz-placeholder {
+  color: #765c64;
+}
+
 .field input::placeholder {
   color: #765c64;
 }
@@ -187,6 +191,4 @@ body {
   .buttons button {
     font-size: 11px;
   }
-}
-
-/*# sourceMappingURL=signup.css.map */
+}/*# sourceMappingURL=signup.css.map */

@@ -1,4 +1,3 @@
-
 <?php
 $currentPage = basename($_SERVER["PHP_SELF"]);
 ?>
@@ -22,13 +21,6 @@ $currentPage = basename($_SERVER["PHP_SELF"]);
     <?php endforeach; ?>
 </head>
 <body>
-<?php
-$roles = $_SESSION['roles'] ?? [];
-$canManageExperiments = in_array('Enseignant-chercheur', $roles, true);
-$canManageUsers = in_array('Administrateur', $roles, true);
-$isAdmin = in_array('Administrateur', $roles, true);
-$isParticipant = in_array('Participant', $roles, true);
-?>
 
 <header class="site-header">
     <div class="header-inner">

@@ -15,6 +15,12 @@ $status-red: #DC2626;
   background-color: $expe-bg;
 }
 
+.card-link{
+  text-decoration: none;
+  display: block;
+  color: inherit;
+}
+
 .expe-top {
   display: flex;
   align-items: center;

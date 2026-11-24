@@ -1,0 +1,117 @@
+$vueExpe-bg: #6B5262;
+$vueExpe-title: #000000;
+$vueExpe-pink: #B5838D;
+$vueExpe-text: #1a1a1a;
+$vueExpe-dark: #1a1a1a;
+$vueExpe-red: #DC2626;
+$vueExpe-grey: #F4F4F4;
+
+.expe-page {
+  padding: 16px 20px;
+}
+
+.home-main {
+  padding: 20px 24px;
+
+  .section-experimentations {
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+}
+
+.vueExpe-description {
+  background-color: #ffffff;
+  border-radius: 12px;
+  margin: 0;
+  padding: 20px 24px 32px;
+
+  h2 {
+    color: $vueExpe-pink;
+    text-decoration: underline;
+    text-decoration-color: $vueExpe-pink;
+    margin: 0 0 14px;
+    padding: 0;
+  }
+
+  p {
+    color: $vueExpe-text;
+    margin: 0 0 24px;
+    padding: 0;
+  }
+
+  h3 {
+    color: $vueExpe-dark;
+    margin: 16px 0 0;
+    padding: 8px 0 0;
+  }
+}
+
+.vueExpe-members {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 14px 0 0;
+  padding: 4px 0 0;
+  list-style: none;
+}
+
+.vueExpe-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 24px 8px 0;
+  padding: 2px 4px;
+  font-size: 0.75rem;
+}
+
+.vueExpe-member-remove {
+  margin-left: 6px;
+  padding: 0 2px;
+  color: $vueExpe-red;
+  text-decoration: none;
+}
+
+.vueExpe-empty {
+  margin: 12px 0 0;
+  padding: 4px 0;
+  font-size: 0.8rem;
+  color: #777777;
+}
+
+.vueExpe-tabs {
+  display: inline-flex;
+  gap: 2px;
+  margin: 0 0 14px;
+  padding: 4px;
+  background-color: #F3F3F3;
+  border-radius: 12px;
+
+  a {
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: $vueExpe-text;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.7);
+    }
+
+    &.active {
+      background-color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .expe-page {
+    margin: 6px;
+    padding: 6px;
+  }
+
+  .vueExpe-member {
+    margin: 0 14px 8px 0;
+    padding: 2px;
+  }
+}

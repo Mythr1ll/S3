@@ -13,7 +13,9 @@ class HomeController
 {
     public function index(): void
     {
-        $experimentations = (new Experimentation())->latestOpen();
+        $experimentations = []; //à commenter si base de données fonctionnelle
+
+        //$experimentations = (new Experimentation())->latestOpen();    //à décommenter si base de données fonctionnelle
 
         $notifications = [];
         if (isset($_SESSION['idUtilisateur'])) {
