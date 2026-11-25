@@ -5,9 +5,9 @@
 if (!function_exists('badgeStatut')) {
     function badgeStatut(?string $statut): array {
         return match ($statut) {
-            'valide', 'validée' => ['badge--valide', '✓ Participation validée'],
-            'annule', 'annulée' => ['badge--annule', '✕ Expérimentation annulée'],
-            default             => ['badge--attente', '◷ En attente de réponse'],
+            'Acceptée', 'valide', 'validée' => ['status--valide', '✓ Participation validée'],
+            'Refusée', 'annule', 'annulée'  => ['status--annule', '✕ Expérimentation annulée'],
+            default                         => ['status--attente', '◷ En attente de réponse'],
         };
     }
 }
@@ -22,7 +22,7 @@ if (!function_exists('badgeStatut')) {
 
     <div class="expe-list">
         <?php foreach ($experimentations as $expe):
-            $statut = $inscriptions[$expe['idExpe']]['statutInscription'] ?? null;
+            $statut = $inscriptions[$expe['idExpe']]['statutIncription'] ?? null;
             [$classe, $libelle] = badgeStatut($statut); ?>
             <a class="card-link" href="vueExpeParticipant.php?idExpe=<?= (int) $expe['idExpe'] ?>">
                 <article class="expe-card">
