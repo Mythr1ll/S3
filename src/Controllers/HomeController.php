@@ -247,12 +247,15 @@ class HomeController
 
     public function vueExpeParticipant(): void
     {
-        $idExpe = filter_var($_GET['idExpe'] ?? null, FILTER_VALIDATE_INT);
+        $rawId = $_POST['idExpe'] ?? $_SESSION['idExpeCourante'] ?? null;
+        $idExpe = filter_var($rawId, FILTER_VALIDATE_INT);
 
         if ($idExpe === false || $idExpe < 1) {
             header('Location: /mesExpeParticipant.php');
             exit;
         }
+
+        $_SESSION['idExpeCourante'] = $idExpe;
 
         $expe = null;
         $membres = [];
@@ -271,20 +274,23 @@ class HomeController
 
         View::render('vueExpeParticipant', [
             'pageTitle' => 'Expérimentation',
-            'idExpe' => $idExpe,
-            'expe' => $expe,
-            'membres' => $membres,
+            'idExpe'    => $idExpe,
+            'expe'      => $expe,
+            'membres'   => $membres,
         ]);
     }
 
     public function vueStatsParticipant(): void
     {
-        $idExpe = filter_var($_GET['idExpe'] ?? null, FILTER_VALIDATE_INT);
+        $rawId = $_POST['idExpe'] ?? $_SESSION['idExpeCourante'] ?? null;
+        $idExpe = filter_var($rawId, FILTER_VALIDATE_INT);
 
         if ($idExpe === false || $idExpe < 1) {
             header('Location: /mesExpeParticipant.php');
             exit;
         }
+
+        $_SESSION['idExpeCourante'] = $idExpe;
 
         $expe = null;
         $inscriptions = [];
@@ -292,7 +298,6 @@ class HomeController
 
         try {
             $expe = (new Experimentation())->findById($idExpe);
-            // Compléter avec vos requêtes réelles :
             // $inscriptions = (new Inscription())->allForStats($idExpe);
             // $creneaux = (new Creneau())->allForExpe($idExpe);
         } catch (\Throwable $e) {
@@ -399,7 +404,7 @@ class HomeController
         $user = null;
 
         try {
-            $user = (new User())->findById($idUtilisateur);
+            $user = (new \App\Models\User())->findById($idUtilisateur);
         } catch (\Throwable $e) {
             error_log($e->getMessage());
         }
@@ -411,7 +416,7 @@ class HomeController
                 'prenomUtilisateur' => $_SESSION['prenomUtilisateur'] ?? 'Michel',
                 'dateNaissance'     => $_SESSION['dateNaissance'] ?? '2005-08-20',
                 'genreUtilisateur'  => $_SESSION['genreUtilisateur'] ?? 'Homme',
-                'languePrincipale'=> $_SESSION['languePrincipale'] ?? 'Français',
+                'languePrincipale'  => $_SESSION['languePrincipale'] ?? 'Français',
                 'emailUtilisateur'  => $_SESSION['emailUtilisateur'] ?? 'michel.chrome@labo-lemans.fr',
                 'roles'             => $_SESSION['roles'] ?? ['Participant'],
             ];
@@ -425,9 +430,9 @@ class HomeController
         $age = $this->calculerAge($user['dateNaissance'] ?? null);
 
         $rolesUtilisateur = [];
-        
+
         try {
-            $rolesUtilisateur = (new User())->getRoles($idUtilisateur);
+            $rolesUtilisateur = (new \App\Models\User())->getRoles($idUtilisateur);
         } catch (\Throwable $e) {
             error_log($e->getMessage());
         }

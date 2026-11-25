@@ -431,6 +431,15 @@ body {
     padding: 35px 20px 0;
   }
 }
+.card-link--full {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
 .expe-page {
   min-height: 70vh;
   padding: 20px 24px;
@@ -899,6 +908,10 @@ body {
     overflow-wrap: anywhere;
   }
 }
+.inline-form {
+  display: inline-block;
+}
+
 .expe-page {
   padding: 16px 20px;
 }

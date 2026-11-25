@@ -9,7 +9,7 @@
             </div>
             <section class="vueExpe-description">
                 <h2>Informations détaillées :</h2>
-                <a href="/editerProfil.php?idUtilisateur=<?= (int) $idUtilisateur ?>" class="btn-edit-profil">
+                <a href="/editerProfil.php" class="btn-edit-profil">
                     <img src="/icons/pencil.png" alt="crayon">
                     <span>Modifier le profil</span>
                 </a>

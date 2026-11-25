@@ -98,7 +98,7 @@ $isAdmin = $isAdmin ?? in_array('Administrateur', $roles, true);
                 <img src="/icons/calendar4-week.svg" alt="calendrier">
             </button>
 
-            <a class="card-link" href="profilUtilisateur.php?idUtilisateur=<?= (int) $_SESSION['idUtilisateur'] ?>">
+            <a class="card-link" href="/profilUtilisateur.php">
                 <span class="header-username"><?= htmlspecialchars($_SESSION['prenomUtilisateur'] ?? 'Utilisateur') ?> <?= htmlspecialchars($_SESSION['nomUtilisateur'] ?? '') ?></span>
             </a>
             <div class="header-avatar" aria-label="Profil utilisateur">
