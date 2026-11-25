@@ -44,6 +44,8 @@ $router->get('/vueStatsParticipant.php', [HomeController::class, 'vueStatsPartic
 $router->post('/vueStatsParticipant.php', [HomeController::class, 'vueStatsParticipant']);
 $router->get('/experimentations.php', [HomeController::class,'experimentations']);
 $router->get('/profilUtilisateur.php', [HomeController::class,'profilUtilisateur']);
+$router->get('/editerProfil.php', [HomeController::class, 'editerProfil']);
+$router->post('/editerProfil.php', [HomeController::class, 'editerProfil']);
 $router->get('/àpropos.php', [HomeController::class, 'about']);
 $router->get('/contact.php', [HomeController::class, 'contact']);
 $router->post('/contact.php', [HomeController::class, 'contact']);

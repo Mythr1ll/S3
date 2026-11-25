@@ -1241,6 +1241,57 @@ body {
   background-color: #eb898c;
 }
 
+.form-profil {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 600px;
+  margin-top: 1rem;
+}
+.form-profil .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.form-profil .form-group label {
+  font-weight: 600;
+  color: #333;
+}
+.form-profil .form-group input, .form-profil .form-group select {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+.form-profil .form-group input:focus, .form-profil .form-group select:focus {
+  border-color: #8f4d5b;
+  outline: none;
+}
+.form-profil .form-actions {
+  margin-top: 1rem;
+}
+.form-profil .form-actions .btn-submit {
+  background-color: #8f4d5b;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.form-profil .form-actions .btn-submit:hover {
+  background-color: #733c48;
+}
+
+.alert-danger {
+  background-color: #fde8e8;
+  color: #9b1c1c;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
 .btn {
   display: inline-block;
   padding: 12px 24px;

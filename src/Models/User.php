@@ -22,6 +22,19 @@ class User
         return $statement->fetchAll();
     }
 
+    public function findById(int $id): array|false
+    {
+        $statement = Database::getConnection()->prepare(
+            'SELECT idUtilisateur, nomUtilisateur, prenomUtilisateur, emailUtilisateur,
+                    dateNaissance, dateCompte, statutCompte, genreUtilisateur,
+                    languePrincipale, specificite, idEquipe
+             FROM UTILISATEUR
+             WHERE idUtilisateur = :id'
+        );
+        $statement->execute(['id' => $id]);
+        return $statement->fetch();
+    }
+
     public function findByEmail(string $email): array|false
     {
         $statement = Database::getConnection()->prepare(
