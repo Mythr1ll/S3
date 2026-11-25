@@ -381,4 +381,88 @@ class HomeController
 
         return $stats;
     }
+
+    public function profilUtilisateur(): void
+    {
+        if (!Authorization::isAuthenticated()) {
+            header('Location: /signin.php');
+            exit;
+        }
+
+        $idUtilisateur = filter_var($_SESSION['idUtilisateur'] ?? null, FILTER_VALIDATE_INT);
+
+        if ($idUtilisateur === false || $idUtilisateur < 1) {
+            header('Location: /');
+            exit;
+        }
+
+        $user = null;
+
+        try {
+            $user = (new User())->findById($idUtilisateur);
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+        }
+
+        if (Demo::enabled() && !$user) {
+            $user = [
+                'idUtilisateur'     => $idUtilisateur,
+                'nomUtilisateur'    => $_SESSION['nomUtilisateur'] ?? 'Chrome',
+                'prenomUtilisateur' => $_SESSION['prenomUtilisateur'] ?? 'Michel',
+                'dateNaissance'     => $_SESSION['dateNaissance'] ?? '2005-08-20',
+                'genreUtilisateur'  => $_SESSION['genreUtilisateur'] ?? 'Homme',
+                'languePrincipale'=> $_SESSION['languePrincipale'] ?? 'Français',
+                'emailUtilisateur'  => $_SESSION['emailUtilisateur'] ?? 'michel.chrome@labo-lemans.fr',
+                'roles'             => $_SESSION['roles'] ?? ['Participant'],
+            ];
+        }
+
+        if (!$user) {
+            header('Location: /');
+            exit;
+        }
+
+        $age = $this->calculerAge($user['dateNaissance'] ?? null);
+
+        $rolesUtilisateur = [];
+        
+        try {
+            $rolesUtilisateur = (new User())->getRoles($idUtilisateur);
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+        }
+
+        if (Demo::enabled() && $rolesUtilisateur === [] && (int) $idUtilisateur === (int) ($_SESSION['idUtilisateur'] ?? 0)) {
+            $rolesUtilisateur = $_SESSION['roles'] ?? ['Participant'];
+        }
+
+        View::render('profilUtilisateur', [
+            'pageTitle'     => 'Profil utilisateur',
+            'idUtilisateur' => $idUtilisateur,
+            'user'          => $user,
+            'age'           => $age,
+            'roles'         => $rolesUtilisateur,
+            'pageCss'       => 'profil.css',
+        ]);
+    }
+
+    private function calculerAge(?string $dateNaissance): ?int
+    {
+        if (empty($dateNaissance)) {
+            return null;
+        }
+
+        try {
+            $naissance = new \DateTimeImmutable($dateNaissance);
+            $aujourdhui = new \DateTimeImmutable('today');
+
+            if ($naissance > $aujourdhui) {
+                return null;
+            }
+
+            return $naissance->diff($aujourdhui)->y;
+        } catch (\Exception) {
+            return null;
+        }
+    }
 }

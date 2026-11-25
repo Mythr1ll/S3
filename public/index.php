@@ -40,6 +40,7 @@ $router->get('/mesExpeParticipant.php', [HomeController::class, 'mesExpeParticip
 $router->get('/vueExpeParticipant.php', [HomeController::class,'vueExpeParticipant']);
 $router->get('/vueStatsParticipant.php', [HomeController::class,'vueStatsParticipant']);
 $router->get('/experimentations.php', [HomeController::class,'experimentations']);
+$router->get('/profilUtilisateur.php', [HomeController::class,'profilUtilisateur']);
 $router->get('/àpropos.php', [HomeController::class, 'about']);
 $router->get('/contact.php', [HomeController::class, 'contact']);
 $router->post('/contact.php', [HomeController::class, 'contact']);
