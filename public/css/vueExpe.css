@@ -1,3 +1,7 @@
+.inline-form {
+  display: inline-block;
+}
+
 .expe-page {
   padding: 16px 20px;
 }
