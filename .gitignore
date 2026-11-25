@@ -1,4 +1,5 @@
 .env
+.demo
 .vscode/
 *.log
 /vendor/

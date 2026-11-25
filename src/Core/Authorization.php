@@ -12,6 +12,11 @@ class Authorization
             session_start();
         }
 
+        // Mode démo : rôles simulés en session, sans base de données
+        if (Demo::enabled() && isset($_SESSION['roles'])) {
+            return $_SESSION['roles'];
+        }
+
         $userId = (int) ($_SESSION['idUtilisateur'] ?? 0);
         if ($userId < 1) {
             $_SESSION['roles'] = [];

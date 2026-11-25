@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Core\View;
 use App\Core\Authorization;
+use App\Core\Demo;
 use App\Models\Experimentation;
 use App\Models\Notification;
 use App\Models\Inscription;
@@ -26,6 +27,11 @@ class HomeController
             }
         } catch (\Throwable $e) {
             error_log($e->getMessage());
+        }
+
+        if (Demo::enabled() && $experimentations === []) {
+            $experimentations = Demo::experimentations();
+            $notifications = Demo::notifications();
         }
 
         View::render('home', compact('experimentations', 'notifications', 'inscriptions'));
@@ -227,6 +233,11 @@ class HomeController
             error_log($e->getMessage());
         }
 
+        if (Demo::enabled() && $experimentations === []) {
+            $experimentations = Demo::experimentations();
+            $inscriptions = Demo::inscriptionsParExpe();
+        }
+
         View::render('mesExpeParticipant', [
             'pageTitle' => 'Mes expérimentations',
             'experimentations' => $experimentations,
@@ -251,6 +262,11 @@ class HomeController
             // $membres = (new Experimentation())->findMembersByExpe($idExpe);
         } catch (\Throwable $e) {
             error_log($e->getMessage());
+        }
+
+        if (Demo::enabled() && !$expe) {
+            $expe = Demo::experimentation($idExpe);
+            $membres = Demo::membres();
         }
 
         View::render('vueExpeParticipant', [
@@ -281,6 +297,12 @@ class HomeController
             // $creneaux = (new Creneau())->allForExpe($idExpe);
         } catch (\Throwable $e) {
             error_log($e->getMessage());
+        }
+
+        if (Demo::enabled() && $inscriptions === []) {
+            $expe = $expe ?: Demo::experimentation($idExpe);
+            $inscriptions = Demo::inscriptionsStats();
+            $creneaux = Demo::creneaux();
         }
 
         View::render('vueStatsParticipant', [

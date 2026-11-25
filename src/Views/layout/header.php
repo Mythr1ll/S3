@@ -91,18 +91,22 @@ $isAdmin = $isAdmin ?? in_array('Administrateur', $roles, true);
         <div class="header-actions">
 
             <button type="button" class="header-icon" aria-label="Notifications">
+                <img src="/icons/bell.svg" alt="cloche de notification">
             </button>
 
             <button type="button" class="header-icon" aria-label="Calendrier">
+                <img src="/icons/calendar4-week.svg" alt="calendrier">
             </button>
 
-            <span class="header-username"><?= htmlspecialchars($_SESSION['prenomUtilisateur'] ?? 'Utilisateur') ?> <?= htmlspecialchars($_SESSION['nomUtilisateur'] ?? '') ?></span>
-
+            <a class="card-link" href="profilUtilisateur.php?idUtilisateur=<?= (int) $_SESSION['idUtilisateur'] ?>">
+                <span class="header-username"><?= htmlspecialchars($_SESSION['prenomUtilisateur'] ?? 'Utilisateur') ?> <?= htmlspecialchars($_SESSION['nomUtilisateur'] ?? '') ?></span>
+            </a>
             <div class="header-avatar" aria-label="Profil utilisateur">
                 <?= strtoupper(substr($_SESSION['prenomUtilisateur'] ?? 'U', 0, 1) . (substr($_SESSION['nomUtilisateur'] ?? '', 0, 1))) ?>
             </div>
 
             <button type="button" class="header-icon" aria-label="Paramètres">
+                <img src="/icons/gear.svg" alt="roue crantée">
             </button>
 
         </div>

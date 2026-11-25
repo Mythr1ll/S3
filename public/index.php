@@ -29,6 +29,9 @@ if (parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) !== '/adminer.php') {
     session_start();
 }
 
+// Mode démo local (actif seulement si le fichier ".demo" existe à la racine) : voir src/Core/Demo.php
+\App\Core\Demo::boot();
+
 $router = new Router();
 
 $router->get('/', [HomeController::class, 'index']);
