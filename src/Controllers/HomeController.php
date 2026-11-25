@@ -14,6 +14,11 @@ class HomeController
 {
     public function index(): void
     {
+        if (!Authorization::isAuthenticated()) {
+            header('Location: /signin.php');
+            exit;
+        }
+
         $inscriptions = [];
         $experimentations = [];
         $notifications = [];
