@@ -14,26 +14,21 @@ class HomeController
 {
     public function index(): void
     {
-        if (!Authorization::isAuthenticated()) {
-            header('Location: /signin.php');
-            exit;
-        }
-
         $inscriptions = [];
         $experimentations = [];
         $notifications = [];
+        $roles = [];
+        $id = (int) ($_SESSION['idUtilisateur'] ?? 0);
 
         try {
             $roles = Authorization::rolesForCurrentUser();
-            $id = (int) ($_SESSION['idUtilisateur'] ?? 0);
 
             if ($id > 0) {
                 $notifications = (new Notification())->latestForUser($id);
 
-                // Les inscriptions n'appartiennent qu'aux participants,
-                // les expérimentations qu'aux enseignants-chercheurs.
                 if (in_array('Participant', $roles, true)) {
                     $inscriptions = (new Inscription())->allForUser($id);
+                    $experimentations = (new Experimentation())->allOpen();
                 }
                 if (in_array('Enseignant-chercheur', $roles, true)) {
                     $experimentations = (new Experimentation())->allForOwner($id);
@@ -43,12 +38,48 @@ class HomeController
             error_log($e->getMessage());
         }
 
-        if (Demo::enabled() && $experimentations === [] && in_array('Enseignant-chercheur', $roles, true)) {
-            $experimentations = Demo::experimentations();
-            $notifications = Demo::notifications();
+        // Mode démo : données de test quel que soit le rôle
+        if (Demo::enabled()) {
+            if ($experimentations === []) {
+                $experimentations = Demo::experimentations();
+                $inscriptions = [];
+                foreach (Demo::inscriptionsParExpe() as $idExpe => $ins) {
+                    $inscriptions[] = ['idExpe' => $idExpe, 'statutIncription' => $ins['statutIncription']];
+                }
+            }
+            if ($notifications === []) {
+                $notifications = Demo::notifications();
+            }
+        }
+
+        // Participant : uniquement les expés où il est inscrit, ou qui ont encore des places
+        if (in_array('Participant', $roles, true) && !in_array('Enseignant-chercheur', $roles, true)) {
+            $experimentations = $this->filtrerPourParticipant($experimentations, $inscriptions);
         }
 
         View::render('home', compact('experimentations', 'notifications', 'inscriptions'));
+    }
+
+    /**
+     * Garde une expérimentation si le participant y est inscrit (inscription non refusée)
+     * ou s'il reste des places. Limite à 3 pour l'accueil.
+     */
+    private function filtrerPourParticipant(array $experimentations, array $inscriptions, int $limite = 3): array
+    {
+        $expesInscrit = [];
+        foreach ($inscriptions as $ins) {
+            if ($ins['statutIncription'] !== 'Refusée') {
+                $expesInscrit[(int) $ins['idExpe']] = true;
+            }
+        }
+
+        $resultat = array_filter(
+            $experimentations,
+            static fn (array $expe): bool => isset($expesInscrit[(int) $expe['idExpe']])
+                || (int) ($expe['placesRestantes'] ?? 0) > 0
+        );
+
+        return array_slice(array_values($resultat), 0, $limite);
     }
 
     public function experimentations(): void

@@ -7,12 +7,12 @@ $white: #FFFFFF;
 $light-pink: #FECACA;
 
 .contact-page {
-    color: $text;
+    color: var(--s3-page-text);
     font-family: Arial, sans-serif;
 }
 
 .contact-hero {
-    background: $light-pink;
+    background: var(--s3-footer-bg);
     text-align: center;
     padding: 70px 20px;
 
@@ -29,14 +29,15 @@ $light-pink: #FECACA;
 }
 
 .contact-section {
-    background: $background;
+    background: var(--s3-soft-bg);
     padding: 60px 20px;
 }
 
 .contact-container {
     max-width: 700px;
     margin: auto;
-    background: $white;
+    background: var(--s3-surface);
+    color: var(--s3-page-text);
     padding: 40px;
     border-radius: 12px;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
@@ -47,7 +48,7 @@ $light-pink: #FECACA;
     margin-bottom: 30px;
 
     h2 {
-        color: $primary;
+        color: var(--s3-accent);
         margin-bottom: 12px;
     }
 
@@ -75,14 +76,16 @@ $light-pink: #FECACA;
     textarea {
         width: 100%;
         padding: 13px;
-        border: 1px solid #E5C8CC;
+        border: 1px solid var(--s3-border);
+        background: var(--s3-bg);
+        color: var(--s3-text);
         border-radius: 7px;
         font: inherit;
         box-sizing: border-box;
 
         &:focus {
-            outline: 2px solid $primary;
-            border-color: $primary;
+            outline: 2px solid var(--s3-accent);
+            border-color: var(--s3-accent);
         }
     }
 
@@ -92,8 +95,8 @@ $light-pink: #FECACA;
 }
 
 .contact-button {
-    background: $primary;
-    color: $white;
+    background: var(--s3-accent);
+    color: var(--s3-on-accent);
     border: none;
     border-radius: 7px;
     padding: 14px;
@@ -103,7 +106,7 @@ $light-pink: #FECACA;
     transition: background 0.3s;
 
     &:hover {
-        background: darken($primary, 12%);
+        background: var(--s3-accent-hover);
     }
 }
 
@@ -115,13 +118,13 @@ $light-pink: #FECACA;
 }
 
 .form-errors {
-    background: #FEE2E2;
-    color: #991B1B;
+    background: var(--s3-danger-bg);
+    color: var(--s3-danger-text);
 }
 
 .form-success {
-    background: #F0FDF4;
-    color: #166534;
+    background: var(--s3-success-bg);
+    color: var(--s3-success-text);
 }
 
 @media (max-width: 600px) {

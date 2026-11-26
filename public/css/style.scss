@@ -9,19 +9,266 @@
 @use "Messagerie";
 @use "vueStats";
 @use "profil";
-@use "signup";
-@use "signin";
 
 $bg: #6B5262;
-$panel: #B5838D;
-$title: #3A2D32;
-$pink-text: #E0829B;
+
+// ---------------------------------------------------------------
+// Thèmes (choisis dans /parametres.php, classe theme-xxx sur <body>)
+// Le thème clair reprend le rose d'origine (panneaux #B5838D).
+// ---------------------------------------------------------------
+:root {
+  --s3-bg: #FFFFFF;
+  --s3-text: #292929;
+  --s3-header-bg: #FFFFFF;
+  --s3-footer-bg: #FECACA;
+  --s3-footer-text: #49383D;
+  --s3-page-bg: #B5838D;          // panneaux de l'accueil
+  --s3-page-text: #4A363B;
+  --s3-accent: #B5838D;
+  --s3-accent-hover: #8F626D;
+  --s3-dark-bg: #49343F;
+  --s3-card: #FFFFFF;
+  --s3-border: #E5C8CC;
+
+  --s3-grad-from: #6B5262;        // fond dégradé de l'accueil
+  --s3-grad-to: #6B5566;
+  --s3-heading: #3A2D32;
+  --s3-muted: rgba(58, 45, 50, 0.55);
+  --s3-line: #C48B9F;
+  --s3-nav-hover: #F3F3F3;
+  --s3-surface: #FFFFFF;          // cartes dans les panneaux
+  --s3-surface-text: #292929;
+  --s3-news-title: #E0829B;
+  --s3-card-media: #F2F2F2;
+  --s3-empty-bg: rgba(255, 255, 255, 0.35);
+  --s3-cal-btn: #FFFFFF;          // flèches du calendrier
+  --s3-day-bg: #FFFFFF;
+  --s3-day-text: #292929;
+  --s3-day-other: rgba(255, 255, 255, 0.35);
+  --s3-day-other-text: rgba(41, 41, 41, 0.5);
+  --s3-today-bg: #3A2D32;
+  --s3-today-text: #FFFFFF;
+  --s3-outline-bg: rgba(235, 111, 146, 0.15);
+  --s3-outline-bg-hover: rgba(235, 111, 146, 0.28);
+  --s3-outline-text: #6B5262;
+  --s3-unread-bg: #FBF7F8;
+  // --- couleurs ajoutées pour les autres pages (clair = valeurs d'origine) ---
+  --s3-on-accent: #FFFFFF;        // texte sur fond --s3-accent
+  --s3-on-dark: #FFFFFF;          // texte sur le fond de page (--s3-dark-bg)
+  --s3-action: #E88D97;           // boutons roses secondaires
+  --s3-edit-text: #000000;        // texte du bouton « Modifier le profil »
+  --s3-title: #8F626D;            // titres d'accent
+  --s3-strong: #8F4D5B;           // bouton principal des formulaires
+  --s3-inverse-bg: #171717;       // pastilles / boutons « inversés »
+  --s3-inverse-text: #FFFFFF;
+  --s3-soft-bg: #FFF1F2;          // fond des sections des pages publiques
+  --s3-item-bg: #FECACA;          // lignes de liste (messagerie, admin)
+  --s3-item-border: #D6A9AE;
+  --s3-item-hover: #F9BFC5;
+  --s3-item-active: #FBD5D8;
+  --s3-tab-hover: #FCE4E7;
+  --s3-container: #8F626D;        // conteneur du planning
+  --s3-col-bg: #C9A5AD;           // colonnes du planning
+  --s3-hero-from: #FECACA;        // bandeau « À propos »
+  --s3-hero-to: #4A363B;
+  --s3-hero-text: #FFFFFF;
+  --s3-danger-bg: #FEE2E2;
+  --s3-danger-text: #991B1B;
+  --s3-success-bg: #F0FDF4;
+  --s3-success-text: #166534;
+}
+
+body.theme-catppuccin {
+  --s3-bg: #1E1E2E;
+  --s3-text: #CDD6F4;
+  --s3-header-bg: #1E1E2E;
+  --s3-footer-bg: #313244;
+  --s3-footer-text: #A6ADC8;
+  --s3-page-bg: #1E1E2E;
+  --s3-page-text: #CDD6F4;
+  --s3-accent: #89B4FA;
+  --s3-accent-hover: #B4BEFE;
+  --s3-dark-bg: #181825;
+  --s3-card: #313244;
+  --s3-border: #45475A;
+
+  --s3-grad-from: #181825;
+  --s3-grad-to: #89B4FA;
+  --s3-heading: #CDD6F4;
+  --s3-muted: #A6ADC8;
+  --s3-line: #45475A;
+  --s3-nav-hover: #313244;
+  --s3-surface: #313244;
+  --s3-surface-text: #CDD6F4;
+  --s3-news-title: #89B4FA;
+  --s3-card-media: #45475A;
+  --s3-empty-bg: #313244;
+  --s3-cal-btn: #CDD6F4;
+  --s3-day-bg: #313244;
+  --s3-day-text: #CDD6F4;
+  --s3-day-other: #262637;
+  --s3-day-other-text: #A6ADC8;
+  --s3-today-bg: #89B4FA;
+  --s3-today-text: #1E1E2E;
+  --s3-outline-bg: rgba(137, 180, 250, 0.18);
+  --s3-outline-bg-hover: rgba(137, 180, 250, 0.32);
+  --s3-outline-text: #89B4FA;
+  --s3-unread-bg: #3B3C52;
+
+  --s3-on-accent: #1E1E2E;
+  --s3-on-dark: #CDD6F4;
+  --s3-action: #89B4FA;
+  --s3-edit-text: #1E1E2E;
+  --s3-title: #89B4FA;
+  --s3-strong: #89B4FA;
+  --s3-inverse-bg: #CDD6F4;
+  --s3-inverse-text: #1E1E2E;
+  --s3-soft-bg: #1E1E2E;
+  --s3-item-bg: #3A3B50;
+  --s3-item-border: #4A4C63;
+  --s3-item-hover: #444660;
+  --s3-item-active: #4F5270;
+  --s3-tab-hover: #3A3B50;
+  --s3-container: #1E1E2E;
+  --s3-col-bg: #262637;
+  --s3-hero-from: #181825;
+  --s3-hero-to: #45475A;
+  --s3-hero-text: #CDD6F4;
+  --s3-danger-bg: rgba(243, 139, 168, 0.15);
+  --s3-danger-text: #F38BA8;
+  --s3-success-bg: rgba(166, 227, 161, 0.15);
+  --s3-success-text: #A6E3A1;
+}
+
+body.theme-gruvbox {
+  --s3-bg: #282828;
+  --s3-text: #EBDBB2;
+  --s3-header-bg: #282828;
+  --s3-footer-bg: #32302f;
+  --s3-footer-text: #D5C4A1;
+  --s3-page-bg: #32302f;
+  --s3-page-text: #EBDBB2;
+  --s3-accent: #8EC07C;
+  --s3-accent-hover: #A89984;
+  --s3-dark-bg: #282828;
+  --s3-card: #3C3836;
+  --s3-border: #504945;
+
+  --s3-grad-from: #282828;
+  --s3-grad-to: #8EC07C;
+  --s3-heading: #EBDBB2;
+  --s3-muted: #A89984;
+  --s3-line: #504945;
+  --s3-nav-hover: #3C3836;
+  --s3-surface: #3C3836;
+  --s3-surface-text: #EBDBB2;
+  --s3-news-title: #8EC07C;
+  --s3-card-media: #504945;
+  --s3-empty-bg: #3C3836;
+  --s3-cal-btn: #EBDBB2;
+  --s3-day-bg: #3C3836;
+  --s3-day-text: #EBDBB2;
+  --s3-day-other: #2F2D2C;
+  --s3-day-other-text: #A89984;
+  --s3-today-bg: #8EC07C;
+  --s3-today-text: #282828;
+  --s3-outline-bg: rgba(142, 192, 124, 0.18);
+  --s3-outline-bg-hover: rgba(142, 192, 124, 0.32);
+  --s3-outline-text: #8EC07C;
+  --s3-unread-bg: #45403D;
+
+  --s3-on-accent: #282828;
+  --s3-on-dark: #EBDBB2;
+  --s3-action: #8EC07C;
+  --s3-edit-text: #282828;
+  --s3-title: #8EC07C;
+  --s3-strong: #8EC07C;
+  --s3-inverse-bg: #EBDBB2;
+  --s3-inverse-text: #282828;
+  --s3-soft-bg: #282828;
+  --s3-item-bg: #46423F;
+  --s3-item-border: #5A524D;
+  --s3-item-hover: #504A46;
+  --s3-item-active: #5A534E;
+  --s3-tab-hover: #46423F;
+  --s3-container: #32302F;
+  --s3-col-bg: #2F2D2C;
+  --s3-hero-from: #282828;
+  --s3-hero-to: #504945;
+  --s3-hero-text: #EBDBB2;
+  --s3-danger-bg: rgba(251, 73, 52, 0.15);
+  --s3-danger-text: #FB4934;
+  --s3-success-bg: rgba(184, 187, 38, 0.15);
+  --s3-success-text: #B8BB26;
+}
+
+body.theme-dark {
+  --s3-bg: #121212;
+  --s3-text: #E0E0E0;
+  --s3-header-bg: #121212;
+  --s3-footer-bg: #1E1E1E;
+  --s3-footer-text: #B0B0B0;
+  --s3-page-bg: #1E1E1E;
+  --s3-page-text: #E0E0E0;
+  --s3-accent: #BB86FC;
+  --s3-accent-hover: #CF6679;
+  --s3-dark-bg: #121212;
+  --s3-card: #1E1E1E;
+  --s3-border: #333333;
+
+  --s3-grad-from: #121212;
+  --s3-grad-to: #BB86FC;
+  --s3-heading: #E0E0E0;
+  --s3-muted: #9E9E9E;
+  --s3-line: #333333;
+  --s3-nav-hover: #2A2A2A;
+  --s3-surface: #2A2A2A;
+  --s3-surface-text: #E0E0E0;
+  --s3-news-title: #BB86FC;
+  --s3-card-media: #333333;
+  --s3-empty-bg: #2A2A2A;
+  --s3-cal-btn: #E0E0E0;
+  --s3-day-bg: #2A2A2A;
+  --s3-day-text: #E0E0E0;
+  --s3-day-other: #202020;
+  --s3-day-other-text: #9E9E9E;
+  --s3-today-bg: #BB86FC;
+  --s3-today-text: #121212;
+  --s3-outline-bg: rgba(187, 134, 252, 0.18);
+  --s3-outline-bg-hover: rgba(187, 134, 252, 0.32);
+  --s3-outline-text: #BB86FC;
+  --s3-unread-bg: #333333;
+
+  --s3-on-accent: #121212;
+  --s3-on-dark: #E0E0E0;
+  --s3-action: #BB86FC;
+  --s3-edit-text: #121212;
+  --s3-title: #BB86FC;
+  --s3-strong: #BB86FC;
+  --s3-inverse-bg: #E0E0E0;
+  --s3-inverse-text: #121212;
+  --s3-soft-bg: #121212;
+  --s3-item-bg: #2A2A2A;
+  --s3-item-border: #333333;
+  --s3-item-hover: #333333;
+  --s3-item-active: #3D3D3D;
+  --s3-tab-hover: #333333;
+  --s3-container: #1E1E1E;
+  --s3-col-bg: #202020;
+  --s3-hero-from: #121212;
+  --s3-hero-to: #333333;
+  --s3-hero-text: #E0E0E0;
+  --s3-danger-bg: rgba(207, 102, 121, 0.18);
+  --s3-danger-text: #CF6679;
+  --s3-success-bg: rgba(129, 199, 132, 0.15);
+  --s3-success-text: #81C784;
+}
 
 .btn {
   display: inline-block;
   padding: 12px 24px;
   border-radius: 6px;
-  background: $bg;
+  background: var(--s3-accent);
   color: #121212;
   font-size: 14px;
   font-weight: bold;
@@ -36,12 +283,12 @@ $pink-text: #E0829B;
 .btn-outline {
   padding: 8px 18px;
   font-size: 13px;
-  background: rgba(235, 111, 146, 0.15);
-  color: $bg;
+  background: var(--s3-outline-bg);
+  color: var(--s3-outline-text);
 }
 
 .btn-outline:hover {
-  background: rgba(235, 111, 146, 0.28);
+  background: var(--s3-outline-bg-hover);
   filter: none;
 }
 
@@ -51,12 +298,12 @@ $pink-text: #E0829B;
   gap: 12px;
   padding: 12px;
   min-height: 70vh;
-  background: linear-gradient(135deg, $bg, #6B5566);
+  background: linear-gradient(135deg, var(--s3-grad-from), var(--s3-grad-to));
 }
 
 .home-main,
 .home-sidebar {
-  background-color: $panel;
+  background-color: var(--s3-page-bg);
   border-radius: 16px;
 }
 
@@ -72,10 +319,11 @@ $pink-text: #E0829B;
 }
 
 .sidebar-card {
-  background-color: #ffffff;
+  background-color: var(--s3-surface);
+  color: var(--s3-surface-text);
   border-radius: 12px;
   padding: 14px 16px;
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 
 .calendar-header {
@@ -86,20 +334,20 @@ $pink-text: #E0829B;
 }
 
 .calendar-title {
-  font-size: 0.9rem;
+  font-size: 14px;
   font-weight: 700;
-  color: $title;
+  color: var(--s3-heading);
 }
 
 .calendar-nav {
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--s3-cal-btn);
   border-radius: 50%;
   background: transparent;
-  color: #ffffff;
-  font-size: 0.9rem;
+  color: var(--s3-cal-btn);
+  font-size: 14px;
   cursor: pointer;
   transition: background 0.2s;
 
@@ -119,26 +367,26 @@ $pink-text: #E0829B;
   margin-bottom: 6px;
 
   span {
-    font-size: 0.7rem;
-    color: rgba($title, 0.55);
+    font-size: 11px;
+    color: var(--s3-muted);
   }
 }
 
 .calendar-day {
   padding: 7px 0;
-  background: #ffffff;
+  background: var(--s3-day-bg);
   border-radius: 6px;
-  font-size: 0.8rem;
-  color: #292929;
+  font-size: 13px;
+  color: var(--s3-day-text);
 
   &.is-other {
-    background: rgba(255, 255, 255, 0.35);
-    color: rgba(41, 41, 41, 0.5);
+    background: var(--s3-day-other);
+    color: var(--s3-day-other-text);
   }
 
   &.is-today {
-    background: $title;
-    color: #ffffff;
+    background: var(--s3-today-bg);
+    color: var(--s3-today-text);
     font-weight: 700;
   }
 }
@@ -146,15 +394,15 @@ $pink-text: #E0829B;
 .calendar-status {
   margin: 8px 0 0;
   text-align: center;
-  font-size: 0.85rem;
-  color: $title;
+  font-size: 14px;
+  color: var(--s3-heading);
 }
 
 .calendar-divider {
   width: 36px;
   margin: 4px auto;
   border: 0;
-  border-top: 2px solid rgba($title, 0.5);
+  border-top: 2px solid var(--s3-muted);
 }
 
 .section-experimentations {
@@ -162,15 +410,15 @@ $pink-text: #E0829B;
   flex-direction: column;
   gap: 20px;
   width: 100%;
-  border-bottom: 2px solid #c48b9f;
+  border-bottom: 2px solid var(--s3-line);
   padding-bottom: 32px;
   margin-bottom: 32px;
 
   h1 {
     margin: 0;
-    font-size: 2.25rem;
+    font-size: 36px;
     font-weight: 700;
-    color: $title;
+    color: var(--s3-heading);
   }
 
   .cards-grid {
@@ -180,7 +428,7 @@ $pink-text: #E0829B;
   }
 
   .card {
-    background-color: #ffffff;
+    background-color: var(--s3-surface);
     border-radius: 12px;
     padding: 18px;
     display: flex;
@@ -189,21 +437,21 @@ $pink-text: #E0829B;
 
     h2 {
       margin: 0;
-      font-size: 1rem;
+      font-size: 16px;
       font-weight: 600;
-      color: #292929;
+      color: var(--s3-surface-text);
     }
 
     p {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 14px;
       line-height: 1.5;
-      color: #292929;
+      color: var(--s3-surface-text);
     }
   }
 
   .card-media {
-    background-color: #f2f2f2;
+    background-color: var(--s3-card-media);
     border-radius: 10px;
     height: 140px;
     width: 100%;
@@ -218,13 +466,13 @@ $pink-text: #E0829B;
 
   h1 {
     margin: 0 0 6px;
-    font-size: 2rem;
+    font-size: 32px;
     font-weight: 700;
-    color: $title;
+    color: var(--s3-heading);
   }
 
   .carte-actualite {
-    background-color: #ffffff;
+    background-color: var(--s3-surface);
     border-radius: 12px;
     padding: 16px 20px;
     display: flex;
@@ -233,16 +481,16 @@ $pink-text: #E0829B;
 
     h3 {
       margin: 0;
-      font-size: 0.85rem;
+      font-size: 14px;
       font-weight: 400;
-      color: $pink-text;
+      color: var(--s3-news-title);
     }
 
     p {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 15px;
       line-height: 1.5;
-      color: #292929;
+      color: var(--s3-surface-text);
     }
   }
 }
@@ -252,9 +500,105 @@ $pink-text: #E0829B;
   margin: 0;
   padding: 16px;
   text-align: center;
-  color: $title;
-  background: rgba(255, 255, 255, 0.35);
+  color: var(--s3-heading);
+  background: var(--s3-empty-bg);
   border-radius: 12px;
+}
+
+// Notifications (panneau cloche, chargé sur toutes les pages avec layout)
+.notification-toggle {
+  position: relative;
+}
+
+.notification-badge {
+  position: absolute;
+  top: 2px;
+  right: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--s3-accent);
+  color: var(--s3-on-accent);
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.notifications-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 340px;
+  background: var(--s3-surface);
+  color: var(--s3-surface-text);
+  border: 1px solid var(--s3-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 12px;
+  z-index: 20;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:not([hidden]) {
+    display: block;
+  }
+}
+
+.notifications-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.notifications-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--s3-muted);
+}
+
+.notifications-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  border-bottom: 1px solid var(--s3-border);
+  padding: 8px 0;
+  font-size: 13px;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &.notification-unread {
+    font-weight: bold;
+    background: var(--s3-unread-bg);
+  }
+
+  strong {
+    display: block;
+    margin: 0 0 2px;
+    font-size: 13.5px;
+  }
+
+  p {
+    margin: 0 0 4px;
+    font-size: 12.5px;
+    color: var(--s3-surface-text);
+  }
+
+  time {
+    display: block;
+    font-size: 11px;
+    color: var(--s3-muted);
+  }
 }
 
 // Responsive

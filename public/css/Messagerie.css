@@ -3,7 +3,7 @@
   min-height: calc(100vh - 35px);
   display: grid;
   grid-template-columns: 35% 65%;
-  background-color: #49343F;
+  background-color: var(--s3-dark-bg);
   box-sizing: border-box;
   padding: 8px;
   gap: 0;
@@ -11,7 +11,7 @@
 }
 
 .users-sidebar {
-  background-color: #6B515F;
+  background-color: var(--s3-dark-bg);
   padding: 8px 10px;
   display: flex;
   flex-direction: column;
@@ -28,19 +28,19 @@
   gap: 12px;
   padding: 7px 9px;
   box-sizing: border-box;
-  background-color: #FECACA;
-  border: 1px solid #D6A9AE;
+  background-color: var(--s3-item-bg);
+  border: 1px solid var(--s3-item-border);
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 .user-item:hover {
-  background-color: #F9BFC5;
+  background-color: var(--s3-item-hover);
   transform: translateX(2px);
 }
 .user-item.active {
-  border: 2px solid #B5838D;
-  background-color: #FBD5D8;
+  border: 2px solid var(--s3-accent);
+  background-color: var(--s3-item-active);
 }
 
 .user-item-avatar {
@@ -48,8 +48,8 @@
   height: 34px;
   min-width: 34px;
   border-radius: 50%;
-  background-color: #D9D9D9;
-  border: 1px solid #BBBBBB;
+  background-color: var(--s3-card-media);
+  border: 1px solid var(--s3-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -63,18 +63,18 @@
 }
 .user-item-avatar span {
   font-size: 20px;
-  color: #FFFFFF;
+  color: var(--s3-card);
 }
 
 .user-item-name {
   font-size: 13px;
   font-weight: 500;
-  color: #171717;
+  color: var(--s3-surface-text);
   margin: 0;
 }
 
 .user-details {
-  background-color: #FFFFFF;
+  background-color: var(--s3-card);
   border-radius: 10px 0 0 10px;
   padding: 7px;
   min-width: 0;
@@ -83,14 +83,14 @@
 }
 
 .user-details-header {
-  border-bottom: 1px solid #D8D8D8;
+  border-bottom: 1px solid var(--s3-border);
   padding-bottom: 5px;
   margin-bottom: 7px;
 }
 .user-details-header h1 {
   font-size: 19px;
   font-weight: 500;
-  color: #8F626D;
+  color: var(--s3-title);
   margin: 0;
 }
 
@@ -109,12 +109,12 @@
 }
 .user-detail-row .detail-label {
   font-size: 9px;
-  color: #4A363B;
+  color: var(--s3-surface-text);
   margin: 0;
 }
 .user-detail-row .detail-value {
-  background-color: #171717;
-  color: #FFFFFF;
+  background-color: var(--s3-inverse-bg);
+  color: var(--s3-inverse-text);
   padding: 5px 12px;
   border-radius: 15px;
   font-size: 10px;

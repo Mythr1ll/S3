@@ -8,8 +8,8 @@ $light-pink: #FECACA;
 .legal-page {
     width: 100%;
     min-height: 100vh;
-    background-color: #FFF1F2;
-    color: #4A363B;
+    background-color: var(--s3-soft-bg);
+    color: var(--s3-page-text);
     padding-bottom: 70px;
     font-family: Arial, sans-serif;
     box-sizing: border-box;
@@ -18,7 +18,7 @@ $light-pink: #FECACA;
 .legal-hero {
     width: 100%;
     min-height: 220px;
-    background: linear-gradient(135deg, #B5838D, #8F626D);
+    background: linear-gradient(135deg, var(--s3-accent), var(--s3-accent-hover));
     display: flex;
     justify-content: center;
     align-items: center;
@@ -27,7 +27,7 @@ $light-pink: #FECACA;
     box-sizing: border-box;
 
     h1 {
-        color: #FFFFFF;
+        color: var(--s3-on-accent);
         font-size: 42px;
         font-weight: 700;
         margin: 0;
@@ -50,10 +50,10 @@ $light-pink: #FECACA;
 .legal-section-cookies,
 .legal-section-responsabilite,
 .legal-section-contact {
-    background-color: #FFFFFF;
+    background-color: var(--s3-surface);
     padding: 30px 35px;
     border-radius: 14px;
-    border-left: 5px solid #B5838D;
+    border-left: 5px solid var(--s3-accent);
     box-shadow: 0 4px 15px rgba(143, 98, 109, 0.10);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 
@@ -63,7 +63,7 @@ $light-pink: #FECACA;
     }
 
     h2 {
-        color: #8F626D;
+        color: var(--s3-title);
         font-size: 23px;
         margin: 0 0 20px;
         font-weight: 700;
@@ -73,21 +73,21 @@ $light-pink: #FECACA;
         font-size: 16px;
         line-height: 1.8;
         margin: 10px 0;
-        color: #4A363B;
+        color: var(--s3-page-text);
     }
 
     strong {
-        color: #8F626D;
+        color: var(--s3-title);
     }
 
     a {
-        color: #B5838D;
+        color: var(--s3-accent);
         font-weight: 600;
         text-decoration: none;
         transition: color 0.3s ease;
 
         &:hover {
-            color: #8F626D;
+            color: var(--s3-accent-hover);
             text-decoration: underline;
         }
     }
@@ -97,8 +97,8 @@ $light-pink: #FECACA;
     display: inline-block;
     margin-top: 15px;
     padding: 13px 25px;
-    background-color: #B5838D;
-    color: #FFFFFF !important;
+    background-color: var(--s3-accent);
+    color: var(--s3-on-accent) !important;
     border-radius: 8px;
     text-decoration: none;
     font-size: 15px;
@@ -106,7 +106,7 @@ $light-pink: #FECACA;
     transition: all 0.3s ease;
 
     &:hover {
-        background-color: #8F626D;
+        background-color: var(--s3-accent-hover);
         transform: translateY(-2px);
         text-decoration: none !important;
     }

@@ -1,6 +1,6 @@
 .calendar-page {
   min-height: calc(100vh - 35px);
-  background-color: #49343F;
+  background-color: var(--s3-dark-bg);
   padding: 10px 9px;
   box-sizing: border-box;
   font-family: Arial, sans-serif;
@@ -9,7 +9,7 @@
 .calendar-container {
   width: 100%;
   min-height: calc(100vh - 55px);
-  background-color: #8F626D;
+  background-color: var(--s3-container);
   border-radius: 14px;
   padding: 10px;
   box-sizing: border-box;
@@ -21,7 +21,7 @@
 .calendar-toolbar {
   width: 100%;
   min-height: 47px;
-  background-color: #B5838D;
+  background-color: var(--s3-accent);
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -33,17 +33,17 @@
 .calendar-date {
   width: 105px;
   height: 27px;
-  background-color: #FFFFFF;
+  background-color: var(--s3-surface);
   border: none;
   border-radius: 7px;
   padding: 4px 8px;
-  color: #4A363B;
+  color: var(--s3-surface-text);
   font-size: 11px;
   outline: none;
   cursor: pointer;
 }
 .calendar-date:focus {
-  box-shadow: 0 0 0 2px #8F626D;
+  box-shadow: 0 0 0 2px var(--s3-accent-hover);
 }
 
 .calendar-grid {
@@ -52,7 +52,7 @@
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 10px;
-  background-color: #FFFFFF;
+  background-color: var(--s3-surface);
   border-radius: 12px;
   padding: 5px;
   box-sizing: border-box;
@@ -61,7 +61,7 @@
 .calendar-day {
   min-width: 0;
   min-height: 400px;
-  background-color: #C9A5AD;
+  background-color: var(--s3-col-bg);
   border-radius: 9px;
   padding: 5px;
   box-sizing: border-box;
@@ -73,11 +73,11 @@
 
 .calendar-event {
   width: 100%;
-  background-color: #FFFFFF;
+  background-color: var(--s3-surface);
   border-radius: 7px;
   padding: 9px 7px;
   box-sizing: border-box;
-  color: #4A363B;
+  color: var(--s3-surface-text);
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -89,14 +89,14 @@
   font-size: 11px;
   font-weight: 500;
   margin: 0 0 3px;
-  color: #4A363B;
+  color: var(--s3-surface-text);
 }
 .calendar-event p {
   font-size: 10px;
   line-height: 1.4;
   margin: 0;
   overflow-wrap: break-word;
-  color: #4A363B;
+  color: var(--s3-surface-text);
 }
 
 @media screen and (max-width: 768px) {

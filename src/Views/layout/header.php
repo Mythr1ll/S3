@@ -97,8 +97,11 @@ if (isset($_SESSION['idUtilisateur'])) {
 
         <div class="header-actions">
 
+            <?php /* Chaque icône existe en 2 versions : .icon-light (foncée, thème clair) et
+                     .icon-dark (blanche, tous les autres thèmes). Le choix est fait en CSS (header.scss). */ ?>
             <button type="button" class="header-icon" aria-label="Notifications">
-                <img src="/icons/bell.svg" alt="cloche de notification">
+                <img class="icon-light" src="/icons/bell.svg" alt="cloche de notification">
+                <img class="icon-dark" src="/icons/bell-white.png" alt="cloche de notification">
             </button>
 
             <div id="notifications-panel" class="notifications-panel" hidden>
@@ -119,7 +122,8 @@ if (isset($_SESSION['idUtilisateur'])) {
             </div>
 
             <button type="button" class="header-icon" aria-label="Calendrier">
-                <img src="/icons/calendar4-week.svg" alt="calendrier">
+                <img class="icon-light" src="/icons/calendrier-noir.png" alt="calendrier">
+                <img class="icon-dark" src="/icons/calendrier-blanc.png" alt="calendrier">
             </button>
 
             <a class="card-link" href="/profilUtilisateur.php">
@@ -130,7 +134,8 @@ if (isset($_SESSION['idUtilisateur'])) {
             </div>
 
             <a href="/parametres.php" class="header-icon" aria-label="Paramètres">
-                <img src="/icons/gear.svg" alt="roue crantée">
+                <img class="icon-light" src="/icons/parametre-noir.svg" alt="roue crantée">
+                <img class="icon-dark" src="/icons/parametre-blanc.png" alt="roue crantée">
             </a>
 
         </div>

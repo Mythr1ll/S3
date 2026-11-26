@@ -8,31 +8,31 @@ $dark-background: #49343F;
 
 .settings-page {
     min-height: calc(100vh - 35px);
-    background-color: $dark-background;
+    background-color: var(--s3-dark-bg);
     padding: 22px 15px 15px;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
-    color: $text;
+    color: var(--s3-page-text);
 }
 
 .settings-card {
     width: 100%;
     min-height: calc(100vh - 92px);
-    background-color: $white;
+    background-color: var(--s3-card);
     border-radius: 12px;
     padding: 5px 7px 30px;
     box-sizing: border-box;
 }
 
 .settings-title {
-    color: $primary;
+    color: var(--s3-accent);
     font-size: 25px;
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 4px;
     margin: 0 0 15px;
     padding-bottom: 5px;
-    border-bottom: 1px solid #E8DADD;
+    border-bottom: 1px solid var(--s3-border);
 }
 
 .settings-theme {
@@ -44,7 +44,7 @@ $dark-background: #49343F;
 
     label {
         font-size: 13px;
-        color: $text;
+        color: var(--s3-page-text);
         font-weight: 500;
     }
 
@@ -52,21 +52,21 @@ $dark-background: #49343F;
         width: 197px;
         height: 23px;
         padding: 3px 7px;
-        border: 1px solid #E5E5E5;
+        border: 1px solid var(--s3-border);
         border-radius: 6px;
-        background-color: $white;
-        color: #777777;
+        background-color: var(--s3-card);
+        color: var(--s3-page-text);
         font-size: 11px;
         outline: none;
         cursor: pointer;
         transition: border-color 0.3s ease;
 
         &:focus {
-            border-color: $primary;
+            border-color: var(--s3-accent);
         }
 
         &:hover {
-            border-color: $primary;
+            border-color: var(--s3-accent);
         }
     }
 }
@@ -78,14 +78,14 @@ $dark-background: #49343F;
     gap: 9px;
 
     a {
-        color: #38205E;
+        color: var(--s3-accent);
         font-size: 13px;
         text-decoration: underline;
         font-weight: 400;
         transition: color 0.2s ease;
 
         &:hover {
-            color: $primary-dark;
+            color: var(--s3-accent-hover);
         }
     }
 }
