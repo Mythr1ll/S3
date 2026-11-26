@@ -29,7 +29,7 @@
 
         <div class="settings-links">
             <br>
-            <a href="profilUtilisateur" class="btn">Voir mes informations personnelles</a>
+            <a href="profilUtilisateur.php" class="btn">Voir mes informations personnelles</a>
             <a href="/logout.php" class="btn">Déconnexion</a>
         </div>
     </div>

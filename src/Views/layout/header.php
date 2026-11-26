@@ -99,9 +99,13 @@ if (isset($_SESSION['idUtilisateur'])) {
 
             <?php /* Chaque icône existe en 2 versions : .icon-light (foncée, thème clair) et
                      .icon-dark (blanche, tous les autres thèmes). Le choix est fait en CSS (header.scss). */ ?>
-            <button type="button" class="header-icon" aria-label="Notifications">
+            <button type="button" class="header-icon notification-toggle" aria-label="Notifications"
+                    aria-expanded="false" aria-controls="notifications-panel">
                 <img class="icon-light" src="/icons/bell.svg" alt="cloche de notification">
                 <img class="icon-dark" src="/icons/bell-white.png" alt="cloche de notification">
+                <?php if ($unreadCount > 0): ?>
+                    <span class="notification-badge"><?= (int) $unreadCount ?></span>
+                <?php endif; ?>
             </button>
 
             <div id="notifications-panel" class="notifications-panel" hidden>

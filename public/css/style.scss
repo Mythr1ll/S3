@@ -265,6 +265,13 @@ body.theme-dark {
   --s3-success-text: #81C784;
 }
 
+.page-content {
+  padding: 24px 20px;
+  background: var(--s3-page-bg);
+  color: var(--s3-page-text);
+  min-height: 70vh;
+}
+
 .btn {
   display: inline-block;
   padding: 12px 24px;
