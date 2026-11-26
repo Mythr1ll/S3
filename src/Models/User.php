@@ -57,42 +57,30 @@ class User
     public function create(array $data): int
     {
         $connection = Database::getConnection();
-        $lockName = 's3_user_id';
-        $lock = $connection->prepare('SELECT GET_LOCK(:name, 5)');
-        $lock->execute(['name' => $lockName]);
-
-        if ((int) $lock->fetchColumn() !== 1) {
-            throw new \RuntimeException('Impossible de réserver un identifiant. Réessayez.');
-        }
 
         try {
             $connection->beginTransaction();
-            $userId = (int) $connection->query(
-                'SELECT COALESCE(MAX(idUtilisateur), 0) + 1 FROM UTILISATEUR'
-            )->fetchColumn();
 
-            if ($userId > 32767) {
-                throw new \RuntimeException('La limite de comptes est atteinte.');
-            }
-
+            // Use AUTO_INCREMENT - don't specify idUtilisateur
             $statement = $connection->prepare(
                 "INSERT INTO UTILISATEUR
-                 (idUtilisateur, nomUtilisateur, prenomUtilisateur, emailUtilisateur, mdpUtilisateur,
+                 (nomUtilisateur, prenomUtilisateur, emailUtilisateur, mdpUtilisateur,
                   dateNaissance, dateCompte, statutCompte, genreUtilisateur, languePrincipale, specificite, idEquipe)
-                 VALUES (:id, :nom, :prenom, :email, :mdp, :naissance, NOW(), 'actif', :genre, :langue, :specificite, :equipe)"
+                 VALUES (:nom, :prenom, :email, :mdp, :naissance, NOW(), 'actif', :genre, :langue, :specificite, :equipe)"
             );
             $statement->execute([
-                'id' => $userId,
                 'nom' => $data['lastname'] ?? $data['nomUtilisateur'],
                 'prenom' => $data['firstname'] ?? $data['prenomUtilisateur'],
                 'email' => $data['email'] ?? $data['emailUtilisateur'],
                 'mdp' => $data['password_hash'],
                 'naissance' => $data['dateNaissance'] ?? $data['birth_date'] ?? null,
-                'genre' => $data['genreUtilisateur'] ?? $data['gender'] ?? null,
-                'langue' => $data['languePrincipale'] ?? $data['language'] ?? null,
+                // Schema requires NOT NULL for genre and langue
+                'genre' => $data['genreUtilisateur'] ?? $data['gender'] ?? 'Non spécifié',
+                'langue' => $data['languePrincipale'] ?? $data['language'] ?? 'Français',
                 'specificite' => $data['specificite'] ?? null,
-                'equipe' => $data['idEquipe'] ?? $data['team_id'] ?? null,
+                'equipe' => $data['idEquipe'] ?? $data['team_id'] ?? 1,
             ]);
+            $userId = (int) $connection->lastInsertId();
             $this->replaceRole($connection, $userId, $data['role'] ?? 'Enseignant-chercheur');
             $connection->commit();
 
@@ -102,9 +90,6 @@ class User
                 $connection->rollBack();
             }
             throw $exception;
-        } finally {
-            $release = $connection->prepare('SELECT RELEASE_LOCK(:name)');
-            $release->execute(['name' => $lockName]);
         }
     }
 
