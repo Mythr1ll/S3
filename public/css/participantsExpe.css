@@ -1,0 +1,73 @@
+.participants-expe {
+  margin-top: 16px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  overflow-x: auto;
+}
+
+.participants-expe h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  color: #000000;
+}
+
+.participants-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.participants-table th,
+.participants-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #E5C8CC;
+}
+
+.participants-table th {
+  background-color: #F3F3F3;
+  font-weight: 600;
+  color: #1a1a1a;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.participants-table tr:last-child td {
+  border-bottom: none;
+}
+
+.participant-name {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.participant-email {
+  color: #666666;
+}
+
+.participant-date,
+.participant-retribution {
+  color: #1a1a1a;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .expe-page {
+    margin: 6px;
+    padding: 6px;
+  }
+
+  .participants-expe {
+    padding: 12px 16px;
+  }
+}

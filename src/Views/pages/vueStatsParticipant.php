@@ -35,6 +35,13 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
                         Gestion de l'expérimentation
                     </button>
                 </form>
+
+                <form action="/participantsExpe.php" method="post" class="inline-form">
+                    <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
+                    <button type="submit" class="<?= $currentPage === 'participantsExpe.php' ? 'active' : '' ?>">
+                        Participants
+                    </button>
+                </form>
             <?php endif; ?>
         </nav>
 
