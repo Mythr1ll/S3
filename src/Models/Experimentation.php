@@ -84,31 +84,17 @@ class Experimentation
     public function create(array $data, int $ownerId): int
     {
         $connection = Database::getConnection();
-        $lockName = 's3_experimentation_id';
-        $lock = $connection->prepare('SELECT GET_LOCK(:name, 5)');
-        $lock->execute(['name' => $lockName]);
-
-        if ((int) $lock->fetchColumn() !== 1) {
-            throw new \RuntimeException('Impossible de réserver un identifiant. Réessayez.');
-        }
 
         try {
             $connection->beginTransaction();
-            $id = (int) $connection->query(
-                'SELECT COALESCE(MAX(idExpe), 0) + 1 FROM EXPERIMENTATION'
-            )->fetchColumn();
 
-            if ($id > 32767) {
-                throw new \RuntimeException('La limite d’identifiants d’expérimentation est atteinte.');
-            }
-
+            // Use AUTO_INCREMENT
             $statement = $connection->prepare(
                 'INSERT INTO EXPERIMENTATION
-                    (idExpe, nomExpe, descExpe, statutExpe, dateDebutExpe, dateFinExpe, idUtilisateur)
-                 VALUES (:id, :name, :description, :status, :start, :end, :owner)'
+                    (nomExpe, descExpe, statutExpe, dateDebutExpe, dateFinExpe, idUtilisateur)
+                 VALUES (:name, :description, :status, :start, :end, :owner)'
             );
             $statement->execute([
-                'id' => $id,
                 'name' => $data['name'],
                 'description' => $data['description'],
                 'status' => $data['status'],
@@ -116,6 +102,7 @@ class Experimentation
                 'end' => $data['end'],
                 'owner' => $ownerId,
             ]);
+            $id = (int) $connection->lastInsertId();
             $connection->commit();
             return $id;
         } catch (\Throwable $exception) {
@@ -123,9 +110,6 @@ class Experimentation
                 $connection->rollBack();
             }
             throw $exception;
-        } finally {
-            $release = $connection->prepare('SELECT RELEASE_LOCK(:name)');
-            $release->execute(['name' => $lockName]);
         }
     }
 
@@ -171,6 +155,7 @@ class Experimentation
                 'DELETE FROM CONSENTEMENT WHERE idExpe = :id',
                 'DELETE FROM UTILISER WHERE idExpe = :id',
                 'DELETE FROM REALISER WHERE idExpe = :id',
+                'DELETE FROM COMPOSER WHERE idExpe = :id',
                 'DELETE FROM NOTIFICATION WHERE idExpe = :id',
                 'DELETE FROM CRENEAU WHERE idExpe = :id',
                 'DELETE FROM EXPERIMENTATION WHERE idExpe = :id AND idUtilisateur = :owner',
