@@ -20,7 +20,7 @@ $currentPage = basename($_SERVER["PHP_SELF"]);
         <link rel="stylesheet" href="<?= htmlspecialchars($href) ?>">
     <?php endforeach; ?>
 </head>
-<body>
+<body class="theme-<?= htmlspecialchars($_SESSION['theme'] ?? 'light') ?>">
 
 <?php
 $roles = $_SESSION['roles'] ?? [];
@@ -83,12 +83,7 @@ if (isset($_SESSION['idUtilisateur'])) {
                 </a>
             <?php endif; ?>
 
-            <?php if (isset($_SESSION['idUtilisateur'])): ?>
-                <a href="/logout.php"
-                   class="<?= $currentPage === 'logout.php' ? 'active' : '' ?>">
-                    Déconnexion
-                </a>
-            <?php else: ?>
+            <?php if (!isset($_SESSION['idUtilisateur'])): ?>
                 <a href="/signin.php"
                    class="<?= $currentPage === 'signin.php' ? 'active' : '' ?>">
                     Connexion
@@ -134,9 +129,9 @@ if (isset($_SESSION['idUtilisateur'])) {
                 <?= strtoupper(substr($_SESSION['prenomUtilisateur'] ?? 'U', 0, 1) . (substr($_SESSION['nomUtilisateur'] ?? '', 0, 1))) ?>
             </div>
 
-            <button type="button" class="header-icon" aria-label="Paramètres">
+            <a href="/parametres.php" class="header-icon" aria-label="Paramètres">
                 <img src="/icons/gear.svg" alt="roue crantée">
-            </button>
+            </a>
 
         </div>
 
