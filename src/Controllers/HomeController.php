@@ -24,17 +24,26 @@ class HomeController
         $notifications = [];
 
         try {
-            $experimentations = (new Experimentation())->latestOpen();
-            if (isset($_SESSION['idUtilisateur'])) {
-                $id = (int) $_SESSION['idUtilisateur'];
+            $roles = Authorization::rolesForCurrentUser();
+            $id = (int) ($_SESSION['idUtilisateur'] ?? 0);
+
+            if ($id > 0) {
                 $notifications = (new Notification())->latestForUser($id);
-                $inscriptions  = (new Inscription())->allForUser($id);
+
+                // Les inscriptions n'appartiennent qu'aux participants,
+                // les expérimentations qu'aux enseignants-chercheurs.
+                if (in_array('Participant', $roles, true)) {
+                    $inscriptions = (new Inscription())->allForUser($id);
+                }
+                if (in_array('Enseignant-chercheur', $roles, true)) {
+                    $experimentations = (new Experimentation())->allForOwner($id);
+                }
             }
         } catch (\Throwable $e) {
             error_log($e->getMessage());
         }
 
-        if (Demo::enabled() && $experimentations === []) {
+        if (Demo::enabled() && $experimentations === [] && in_array('Enseignant-chercheur', $roles, true)) {
             $experimentations = Demo::experimentations();
             $notifications = Demo::notifications();
         }
@@ -556,6 +565,31 @@ class HomeController
             'user'      => $user,
             'error'     => $error,
             'pageCss'   => 'profil.css',
+        ]);
+    }
+
+    public function parametres(): void
+    {
+        if (!Authorization::isAuthenticated()) {
+            header('Location: /signin.php');
+            exit;
+        }
+
+        $themes = ['light', 'catppuccin', 'gruvbox', 'dark'];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $theme = $_POST['theme'] ?? '';
+            if (in_array($theme, $themes, true)) {
+                $_SESSION['theme'] = $theme;
+            }
+            header('Location: /parametres.php');
+            exit;
+        }
+
+        View::render('parametres', [
+            'pageTitle' => 'Paramètres',
+            'theme'     => $_SESSION['theme'] ?? 'light',
+            'themes'    => $themes,
         ]);
     }
 }

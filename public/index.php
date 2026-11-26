@@ -68,6 +68,8 @@ $router->get('/inscriptions.php', [HomeController::class, 'inscriptions']);
 $router->get('/utilisateurs.php', [HomeController::class, 'utilisateurs']);
 $router->get('/admin.php', [HomeController::class, 'admin']);
 $router->get('/logout.php', [AuthController::class, 'signout']);
+$router->get('/parametres.php', [HomeController::class, 'parametres']);
+$router->post('/parametres.php', [HomeController::class, 'parametres']);
 $router->get('/mentionslegal.php', [HomeController::class, 'mentionsLegal']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

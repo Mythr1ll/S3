@@ -1,23 +1,23 @@
 .settings-page {
   min-height: calc(100vh - 35px);
-  background-color: #49343F;
+  background-color: var(--s3-dark-bg);
   padding: 22px 15px 15px;
   box-sizing: border-box;
   font-family: Arial, sans-serif;
-  color: #4A363B;
+  color: var(--s3-page-text);
 }
 
 .settings-card {
   width: 100%;
   min-height: calc(100vh - 92px);
-  background-color: #FFFFFF;
+  background-color: var(--s3-card);
   border-radius: 12px;
   padding: 5px 7px 30px;
   box-sizing: border-box;
 }
 
 .settings-title {
-  color: #B5838D;
+  color: var(--s3-accent);
   font-size: 25px;
   font-weight: 600;
   text-decoration: underline;
@@ -43,10 +43,10 @@
   width: 197px;
   height: 23px;
   padding: 3px 7px;
-  border: 1px solid #E5E5E5;
+  border: 1px solid var(--s3-border);
   border-radius: 6px;
-  background-color: #FFFFFF;
-  color: #777777;
+  background-color: var(--s3-card);
+  color: var(--s3-page-text);
   font-size: 11px;
   outline: none;
   cursor: pointer;
@@ -66,14 +66,14 @@
   gap: 9px;
 }
 .settings-links a {
-  color: #38205E;
+  color: var(--s3-accent);
   font-size: 13px;
   text-decoration: underline;
   font-weight: 400;
   transition: color 0.2s ease;
 }
 .settings-links a:hover {
-  color: #8F626D;
+  color: var(--s3-accent-hover);
 }
 
 @media screen and (max-width: 768px) {
