@@ -1527,4 +1527,32 @@ body {
   .section-experimentations .cards-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Notifications (panneau cloche, chargé sur toutes les pages avec layout) */
+.notification-toggle { position: relative; }
+.notification-badge {
+    position: absolute; top: 2px; right: -6px;
+    width: 14px; height: 14px; border-radius: 50%; background: #B5838D;
+    color: #FFFFFF; font-size: 11px; font-weight: bold; display: flex;
+    align-items: center; justify-content: center; line-height: 1;
+}
+.notifications-panel {
+    position: absolute; top: calc(100% + 8px); right: 0;
+    width: 340px; background: #FFFFFF; border: 1px solid #DDDDDD;
+    border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    padding: 12px; z-index: 20;
+}
+.notifications-panel[hidden] { display: none; }
+.notifications-panel:not([hidden]) { display: block; }
+.notifications-title { margin: 0 0 10px; font-size: 15px; }
+.notifications-empty { margin: 0; font-size: 13px; color: #777777; }
+.notifications-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; }
+.notification-item { border-bottom: 1px solid #F0F0F0; padding: 8px 0; font-size: 13px; }
+.notification-item:last-child { border-bottom: none; }
+.notification-item.notification-unread { font-weight: bold; background: #FBF7F8; }
+.notification-item strong { display: block; margin: 0 0 2px; font-size: 13.5px; }
+.notification-item p { margin: 0 0 4px; font-size: 12.5px; color: #444444; }
+.notification-item time { display: block; font-size: 11px; color: #777777; }
+
 }/*# sourceMappingURL=style.css.map */

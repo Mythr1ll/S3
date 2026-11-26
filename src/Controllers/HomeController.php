@@ -232,8 +232,7 @@ class HomeController
             foreach ($raw as $row) {
                 $inscriptions[(int) $row['idExpe']] = ['statutIncription' => $row['statutIncription']];
             }
-            // Pour récuperer les expérimentations ouvertes du participant depuis le modèle :
-            // $experimentations = (new Experimentation())->latestOpen();
+            $experimentations = (new Experimentation())->latestOpen();
         } catch (\Throwable $e) {
             error_log($e->getMessage());
         }

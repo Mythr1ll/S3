@@ -5,6 +5,7 @@
 
 $currentPage = basename($_SERVER['PHP_SELF']);
 $titre = $expe ? $expe['nomExpe'] : 'Expérimentation n°' . (int) $idExpe;
+$isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
 ?>
 
 <div class="expe-page">
