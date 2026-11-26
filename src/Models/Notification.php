@@ -20,7 +20,8 @@ class Notification
     {
         $sql = "
             SELECT NOTIFICATION.idNotification, NOTIFICATION.sujetNotification,
-                   NOTIFICATION.contenuNotification, NOTIFICATION.dateEnvoi
+                   NOTIFICATION.contenuNotification, NOTIFICATION.dateEnvoi,
+                   NOTIFICATION.estLue
             FROM NOTIFICATION
             WHERE NOTIFICATION.idUtilisateur = :idUtilisateur
             ORDER BY NOTIFICATION.dateEnvoi DESC";

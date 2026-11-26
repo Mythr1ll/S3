@@ -33,7 +33,8 @@ class Router
             $path = '/';
         }
 
-        $handler = $this->routes[$method][$path] ?? null;
+        $handlers = $this->routes[$method] ?? [];
+        $handler = $handlers[$path] ?? null;
 
         if ($handler === null) {
             http_response_code(404);

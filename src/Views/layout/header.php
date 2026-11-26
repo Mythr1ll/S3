@@ -14,7 +14,7 @@ $currentPage = basename($_SERVER["PHP_SELF"]);
     // d'URLs (fichiers locaux ou CDN) pour les pages qui en ont besoin.
     $pageCss = $pageCss ?? (basename($currentPage, '.php') . '.css');
     foreach ((array) $pageCss as $cssFile):
-        $href = is_file(__DIR__ . '/../../public/css/' . $cssFile)
+        $href = is_file(__DIR__ . '/../../../public/css/' . $cssFile)
             ? '/css/' . $cssFile
             : $cssFile; ?>
         <link rel="stylesheet" href="<?= htmlspecialchars($href) ?>">
@@ -28,6 +28,18 @@ $isParticipant = in_array('Participant', $roles, true);
 $canManageExperiments = $canManageExperiments ?? in_array('Enseignant-chercheur', $roles, true);
 $canManageUsers = $canManageUsers ?? in_array('Administrateur', $roles, true);
 $isAdmin = $isAdmin ?? in_array('Administrateur', $roles, true);
+
+$notifications = [];
+$unreadCount = 0;
+if (isset($_SESSION['idUtilisateur'])) {
+    $id = (int) $_SESSION['idUtilisateur'];
+    try {
+        $notifications = (new \App\Models\Notification())->allForUser($id);
+        $unreadCount = count(array_filter($notifications, fn ($n) => (int) ($n['estLue'] ?? 1) === 0));
+    } catch (\Throwable $e) {
+        error_log($e->getMessage());
+    }
+}
 ?>
 
 <header class="site-header">
@@ -90,8 +102,32 @@ $isAdmin = $isAdmin ?? in_array('Administrateur', $roles, true);
 
         <div class="header-actions">
 
-            <button type="button" class="header-icon" aria-label="Notifications">
+            <button type="button" class="header-icon notification-toggle" aria-label="Notifications" aria-expanded="false" aria-controls="notifications-panel">
+                <?php if ($unreadCount > 0): ?>
+                    <span class="notification-badge" aria-hidden="true"><?= (int) $unreadCount ?></span>
+                <?php endif; ?>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 16a6 6 0 0 0-6-6c0-1.1-.9-2-2-2s-2 .9-2 2a6 6 0 0 0-6 6v1h24v-1Z" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 22V20" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
             </button>
+
+            <div id="notifications-panel" class="notifications-panel" hidden>
+                <h3 class="notifications-title">Notifications</h3>
+                <?php if (empty($notifications)): ?>
+                    <p class="notifications-empty">Aucune notification.</p>
+                <?php else: ?>
+                    <ul class="notifications-list">
+                        <?php foreach ($notifications as $notif): ?>
+                            <li class="notification-item<?= (int) $notif['estLue'] === 0 ? ' notification-unread' : '' ?>">
+                                <strong><?= htmlspecialchars($notif['sujetNotification']) ?></strong>
+                                <p><?= htmlspecialchars($notif['contenuNotification']) ?></p>
+                                <time><?= htmlspecialchars((new DateTime($notif['dateEnvoi']))->format('d/m/Y H:i')) ?></time>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+            </div>
 
             <button type="button" class="header-icon" aria-label="Calendrier">
             </button>
@@ -109,3 +145,33 @@ $isAdmin = $isAdmin ?? in_array('Administrateur', $roles, true);
 
     </div>
 </header>
+
+<script>
+    (function () {
+        var toggle = document.querySelector('.notification-toggle');
+        var panel = document.getElementById('notifications-panel');
+        if (!toggle || !panel) return;
+
+        function setOpen(open) {
+            toggle.setAttribute('aria-expanded', String(open));
+            if (open) {
+                panel.removeAttribute('hidden');
+            } else {
+                panel.setAttribute('hidden', '');
+            }
+        }
+
+        toggle.addEventListener('click', function (event) {
+            event.stopPropagation();
+            setOpen(!panel.hasAttribute('hidden'));
+        });
+
+        panel.addEventListener('click', function (event) {
+            event.stopPropagation();
+        });
+
+        document.addEventListener('click', function () {
+            setOpen(false);
+        });
+    })();
+</script>

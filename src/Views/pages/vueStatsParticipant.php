@@ -5,6 +5,7 @@
 
 $currentPage = basename($_SERVER['PHP_SELF']);
 $titre = $expe ? $expe['nomExpe'] : 'Expérimentation n°' . (int) $idExpe;
+$isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
 ?>
 
 <div class="expe-page">
@@ -22,12 +23,6 @@ $titre = $expe ? $expe['nomExpe'] : 'Expérimentation n°' . (int) $idExpe;
                class="<?= $currentPage === 'vueStatsParticipant.php' ? 'active' : '' ?>">
                 Vue Statistique
             </a>
-            <?php if (!$isParticipant): ?>
-                <a href="gestionExpe.php?idExpe=<?= (int) $idExpe ?>"
-                class="<?= $currentPage === 'gestionExpe.php' ? 'active' : '' ?>">
-                    Gestion de l'expérimentation
-                </a>
-            <?php endif; ?>
         </nav>
 
         <section class="vueExpe-description">
