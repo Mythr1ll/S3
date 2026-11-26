@@ -23,6 +23,12 @@
                 <?php else: ?>
                     <p>Non renseigné</p>
                 <?php endif; ?>
+                <h3>Genre :</h3>
+                <br>
+                <p><?= $user['genreUtilisateur'] ?? '' ?></p>
+                <h3>Langue Principale :</h3>
+                <br>
+                <p><?= $user['languePrincipale'] ?? '' ?></p>
                 <h3>Adresse mail :</h3>
                 <br>
                 <p><?= htmlspecialchars($user['emailUtilisateur'] ?? '') ?></p>
