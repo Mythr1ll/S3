@@ -15,7 +15,10 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
                         <p><?= htmlspecialchars($expe['descExpe']) ?></p>
                         <div class="card-media"></div>
                         <?php if ($isParticipant): ?>
-                            <a class="btn btn-outline card-link" href="mesExpeParticipant.php?idExpe=<?= (int) $expe['idExpe'] ?>">S'inscrire</a>
+                            <form action="/mesExpeParticipant.php" method="post" class="inline-form">
+                                <input type="hidden" name="idExpe" value="<?= (int) $expe['idExpe'] ?>">
+                                <button type="submit" class="btn btn-outline card-link">S'inscrire</button>
+                            </form>
                         <?php endif; ?>
                     </article>
                 <?php endforeach; ?>

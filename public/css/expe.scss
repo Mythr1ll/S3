@@ -9,6 +9,15 @@ $status-blue: #2563EB;
 $status-green: #16A34A;
 $status-red: #DC2626;
 
+.card-link--full {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
 .expe-page {
   min-height: 70vh;
   padding: 20px 24px;

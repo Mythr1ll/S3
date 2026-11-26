@@ -24,17 +24,20 @@ if (!function_exists('badgeStatut')) {
         <?php foreach ($experimentations as $expe):
             $statut = $inscriptions[$expe['idExpe']]['statutIncription'] ?? null;
             [$classe, $libelle] = badgeStatut($statut); ?>
-            <a class="card-link" href="vueExpeParticipant.php?idExpe=<?= (int) $expe['idExpe'] ?>">
-                <article class="expe-card">
-                    <div class="expe-card-text">
-                        <span class="expe-card-name"><?= htmlspecialchars($expe['nomExpe']) ?></span>
-                        <p><?= htmlspecialchars($expe['descExpe']) ?></p>
-                    </div>
-                    <div class="expe-card-side">
-                        <span class="status <?= $classe ?>"><?= $libelle ?></span>
-                    </div>
-                </article>
-            </a>
+            <form action="/vueExpeParticipant.php" method="post" class="card-form">
+                <input type="hidden" name="idExpe" value="<?= (int) $expe['idExpe'] ?>">
+                <button type="submit" class="card-link card-link--full">
+                    <article class="expe-card">
+                        <div class="expe-card-text">
+                            <span class="expe-card-name"><?= htmlspecialchars($expe['nomExpe']) ?></span>
+                            <p><?= htmlspecialchars($expe['descExpe']) ?></p>
+                        </div>
+                        <div class="expe-card-side">
+                            <span class="status <?= $classe ?>"><?= $libelle ?></span>
+                        </div>
+                    </article>
+                </button>
+            </form>
         <?php endforeach; ?>
 
         <?php if (empty($experimentations)): ?>

@@ -102,14 +102,8 @@ if (isset($_SESSION['idUtilisateur'])) {
 
         <div class="header-actions">
 
-            <button type="button" class="header-icon notification-toggle" aria-label="Notifications" aria-expanded="false" aria-controls="notifications-panel">
-                <?php if ($unreadCount > 0): ?>
-                    <span class="notification-badge" aria-hidden="true"><?= (int) $unreadCount ?></span>
-                <?php endif; ?>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M18 16a6 6 0 0 0-6-6c0-1.1-.9-2-2-2s-2 .9-2 2a6 6 0 0 0-6 6v1h24v-1Z" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M12 22V20" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+            <button type="button" class="header-icon" aria-label="Notifications">
+                <img src="/icons/bell.svg" alt="cloche de notification">
             </button>
 
             <div id="notifications-panel" class="notifications-panel" hidden>
@@ -130,15 +124,18 @@ if (isset($_SESSION['idUtilisateur'])) {
             </div>
 
             <button type="button" class="header-icon" aria-label="Calendrier">
+                <img src="/icons/calendar4-week.svg" alt="calendrier">
             </button>
 
-            <span class="header-username"><?= htmlspecialchars($_SESSION['prenomUtilisateur'] ?? 'Utilisateur') ?> <?= htmlspecialchars($_SESSION['nomUtilisateur'] ?? '') ?></span>
-
+            <a class="card-link" href="/profilUtilisateur.php">
+                <span class="header-username"><?= htmlspecialchars($_SESSION['prenomUtilisateur'] ?? 'Utilisateur') ?> <?= htmlspecialchars($_SESSION['nomUtilisateur'] ?? '') ?></span>
+            </a>
             <div class="header-avatar" aria-label="Profil utilisateur">
                 <?= strtoupper(substr($_SESSION['prenomUtilisateur'] ?? 'U', 0, 1) . (substr($_SESSION['nomUtilisateur'] ?? '', 0, 1))) ?>
             </div>
 
             <button type="button" class="header-icon" aria-label="Paramètres">
+                <img src="/icons/gear.svg" alt="roue crantée">
             </button>
 
         </div>

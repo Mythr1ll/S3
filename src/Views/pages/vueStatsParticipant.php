@@ -13,16 +13,29 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
         <section class="section-experimentations">
             <h1><?= htmlspecialchars($titre) ?></h1>
         </section>
-
         <nav class="vueExpe-tabs" aria-label="Navigation expérimentation">
-            <a href="vueExpeParticipant.php?idExpe=<?= (int) $idExpe ?>"
-               class="<?= $currentPage === 'vueExpeParticipant.php' ? 'active' : '' ?>">
-                Vue globale
-            </a>
-            <a href="vueStatsParticipant.php?idExpe=<?= (int) $idExpe ?>"
-               class="<?= $currentPage === 'vueStatsParticipant.php' ? 'active' : '' ?>">
-                Vue Statistique
-            </a>
+            <form action="/vueExpeParticipant.php" method="post" class="inline-form">
+                <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
+                <button type="submit" class="<?= $currentPage === 'vueExpeParticipant.php' ? 'active' : '' ?>">
+                    Vue globale
+                </button>
+            </form>
+
+            <form action="/vueStatsParticipant.php" method="post" class="inline-form">
+                <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
+                <button type="submit" class="<?= $currentPage === 'vueStatsParticipant.php' ? 'active' : '' ?>">
+                    Vue Statistique
+                </button>
+            </form>
+
+            <?php if (!$isParticipant): ?>
+                <form action="/gestionExpe.php" method="post" class="inline-form">
+                    <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
+                    <button type="submit" class="<?= $currentPage === 'gestionExpe.php' ? 'active' : '' ?>">
+                        Gestion de l'expérimentation
+                    </button>
+                </form>
+            <?php endif; ?>
         </nav>
 
         <section class="vueExpe-description">

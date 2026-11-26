@@ -29,14 +29,23 @@ if (parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) !== '/adminer.php') {
     session_start();
 }
 
+// Mode démo local (actif seulement si le fichier ".demo" existe à la racine) : voir src/Core/Demo.php
+\App\Core\Demo::boot();
+
 $router = new Router();
 
 $router->get('/', [HomeController::class, 'index']);
 $router->get('/index.php', [HomeController::class, 'index']);
 $router->get('/mesExpeParticipant.php', [HomeController::class, 'mesExpeParticipant']);
-$router->get('/vueExpeParticipant.php', [HomeController::class,'vueExpeParticipant']);
-$router->get('/vueStatsParticipant.php', [HomeController::class,'vueStatsParticipant']);
+$router->post('/mesExpeParticipant.php', [HomeController::class, 'mesExpeParticipant']);
+$router->get('/vueExpeParticipant.php', [HomeController::class, 'vueExpeParticipant']);
+$router->post('/vueExpeParticipant.php', [HomeController::class, 'vueExpeParticipant']);
+$router->get('/vueStatsParticipant.php', [HomeController::class, 'vueStatsParticipant']);
+$router->post('/vueStatsParticipant.php', [HomeController::class, 'vueStatsParticipant']);
 $router->get('/experimentations.php', [HomeController::class,'experimentations']);
+$router->get('/profilUtilisateur.php', [HomeController::class,'profilUtilisateur']);
+$router->get('/editerProfil.php', [HomeController::class, 'editerProfil']);
+$router->post('/editerProfil.php', [HomeController::class, 'editerProfil']);
 $router->get('/àpropos.php', [HomeController::class, 'about']);
 $router->get('/contact.php', [HomeController::class, 'contact']);
 $router->post('/contact.php', [HomeController::class, 'contact']);
