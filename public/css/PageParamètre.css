@@ -75,6 +75,13 @@
 .settings-links a:hover {
   color: var(--s3-accent-hover);
 }
+.settings-links a.btn {
+  color: var(--s3-on-accent);
+  text-decoration: none;
+}
+.settings-links a.btn:hover {
+  color: var(--s3-on-accent);
+}
 
 @media screen and (max-width: 768px) {
   .settings-page {
