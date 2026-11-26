@@ -115,7 +115,7 @@ if (isset($_SESSION['idUtilisateur'])) {
             <div id="notifications-panel" class="notifications-panel" hidden>
                 <h3 class="notifications-title">Notifications</h3>
                 <?php if (empty($notifications)): ?>
-                    <p class="notifications-empty">Aucune notification.</p>
+                    <p class="notifications-empty">rien a lire.</p>
                 <?php else: ?>
                     <ul class="notifications-list">
                         <?php foreach ($notifications as $notif): ?>
@@ -163,7 +163,7 @@ if (isset($_SESSION['idUtilisateur'])) {
 
         toggle.addEventListener('click', function (event) {
             event.stopPropagation();
-            setOpen(!panel.hasAttribute('hidden'));
+            setOpen(panel.hasAttribute('hidden'));
         });
 
         panel.addEventListener('click', function (event) {
