@@ -16,6 +16,24 @@ class Inscription
         return $this->findForUser($idUtilisateur);
     }
 
+    public function allForExpe(int $idExpe): array
+    {
+        $statement = Database::getConnection()->prepare("
+            SELECT INSCRIPTION.idInscription, INSCRIPTION.idUtilisateur, INSCRIPTION.idCreneau,
+                   INSCRIPTION.statutIncription, INSCRIPTION.dateInscription,
+                   RETRIBUTION.valeurRetribution,
+                   UTILISATEUR.nomUtilisateur, UTILISATEUR.prenomUtilisateur, UTILISATEUR.emailUtilisateur
+            FROM INSCRIPTION
+            JOIN CRENEAU ON CRENEAU.idCreneau = INSCRIPTION.idCreneau
+            JOIN UTILISATEUR ON UTILISATEUR.idUtilisateur = INSCRIPTION.idUtilisateur
+            LEFT JOIN RETRIBUTION ON RETRIBUTION.idInscription = INSCRIPTION.idInscription
+            WHERE CRENEAU.idExpe = :idExpe
+            ORDER BY INSCRIPTION.dateInscription DESC
+        ");
+        $statement->execute(['idExpe' => $idExpe]);
+        return $statement->fetchAll();
+    }
+
     private function findForUser(int $idUtilisateur, ?int $limit = null): array
     {
         $sql = "

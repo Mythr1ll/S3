@@ -1619,6 +1619,179 @@ body.theme-dark {
   --s3-dark-bg: #121212;
   --s3-card: #1E1E1E;
   --s3-border: #333333;
+
+
+.gestion-expe {
+  margin-top: 16px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.gestion-expe h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  color: #000000;
+}
+
+.gestion-expe-details {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.gestion-expe-detail-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  border-bottom: 1px solid #E5C8CC;
+  padding-bottom: 8px;
+}
+
+.gestion-expe-detail-row dt {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.gestion-expe-detail-row dd {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #1a1a1a;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label,
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.save-button {
+  padding: 10px 20px;
+  background-color: #B5838D;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.save-button:hover {
+  background-color: #8F626D;
+}
+
+.participants-expe {
+  margin-top: 16px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  overflow-x: auto;
+}
+
+.participants-expe h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  color: #000000;
+}
+
+.participants-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.participants-table th,
+.participants-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #E5C8CC;
+}
+
+.participants-table th {
+  background-color: #F3F3F3;
+  font-weight: 600;
+  color: #1a1a1a;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.participants-table tr:last-child td {
+  border-bottom: none;
+}
+
+.participant-name {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.participant-email {
+  color: #666666;
+}
+
+.participant-date,
+.participant-retribution {
+  color: #1a1a1a;
+}
+
+@media (max-width: 600px) {
+  .expe-page {
+    margin: 6px;
+    padding: 6px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gestion-expe-detail-row {
+    grid-template-columns: 120px 1fr;
+  }
+
+  .participants-expe {
+    padding: 12px 16px;
+  }
 }
 
 

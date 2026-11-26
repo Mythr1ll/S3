@@ -33,7 +33,7 @@
                     default => 'in-progress',
                 };
                 $isSelected = !$creating && (int) $experiment['idExpe'] === $selectedId; ?>
-                <a class="experiment-card<?= $isSelected ? ' selected' : '' ?>" href="/experimentations.php?id=<?= (int) $experiment['idExpe'] ?>" aria-current="<?= $isSelected ? 'page' : 'false' ?>">
+                <a class="experiment-card<?= $isSelected ? ' selected' : '' ?>" href="/gestionExpe.php?idExpe=<?= (int) $experiment['idExpe'] ?>" aria-current="<?= $isSelected ? 'page' : 'false' ?>">
                     <div class="experiment-info">
                         <h2 class="experiment-name"><?= htmlspecialchars($experiment['nomExpe'], ENT_QUOTES, 'UTF-8') ?></h2>
                         <p class="experiment-description"><?= htmlspecialchars($experiment['descExpe'] ?? 'Aucun résumé renseigné.', ENT_QUOTES, 'UTF-8') ?></p>
