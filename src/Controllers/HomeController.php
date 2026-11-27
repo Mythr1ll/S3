@@ -199,7 +199,7 @@ class HomeController
         $notice = isset($_GET['saved']) ? 'Expérimentation enregistrée.' : (isset($_GET['deleted']) ? 'Expérimentation supprimée.' : '');
         View::render('experimentations', compact(
             'experimentations', 'selected', 'selectedId', 'creating', 'formValues', 'error', 'notice', 'search', 'ownerId', 'csrfToken', 'statuses'
-        ));
+        ) + ['pageCss' => 'expe.css']);
     }
 
     private function parseExperimentDate(string $value): ?string
@@ -621,6 +621,128 @@ class HomeController
             'pageTitle' => 'Paramètres',
             'theme'     => $_SESSION['theme'] ?? 'light',
             'themes'    => $themes,
+        ]);
+    }
+
+    public function gestionExpe(): void
+    {
+        if (!in_array('Enseignant-chercheur', Authorization::rolesForCurrentUser(), true)) {
+            Authorization::denyPageAccess();
+            return;
+        }
+
+        $rawId = $_GET['idExpe'] ?? $_POST['idExpe'] ?? $_SESSION['idExpeCourante'] ?? null;
+        $idExpe = filter_var($rawId, FILTER_VALIDATE_INT);
+
+        if ($idExpe === false || $idExpe < 1) {
+            header('Location: /mesExpeParticipant.php');
+            exit;
+        }
+
+        $_SESSION['idExpeCourante'] = $idExpe;
+
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+        $csrfToken = $_SESSION['csrf_token'];
+
+        $model = new Experimentation();
+        $expe = null;
+        $error = '';
+        $notice = '';
+
+        try {
+            $expe = $model->findById($idExpe);
+            if (!$expe) {
+                $error = 'Expérimentation introuvable.';
+            }
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+            $error = 'Erreur lors du chargement de l’expérimentation.';
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $expe) {
+            $postedToken = $_POST['csrf_token'] ?? '';
+            if (!is_string($postedToken) || !hash_equals($csrfToken, $postedToken)) {
+                $error = 'Votre session a expiré. Rechargez la page et réessayez.';
+            } else {
+                $action = $_POST['action'] ?? '';
+                if ($action === 'update') {
+                    $nom = trim($_POST['nomExpe'] ?? '');
+                    $desc = trim($_POST['descExpe'] ?? '');
+                    $statut = $_POST['statutExpe'] ?? '';
+                    $start = $this->parseExperimentDate($_POST['dateDebutExpe'] ?? '');
+                    $end = $this->parseExperimentDate($_POST['dateFinExpe'] ?? '');
+
+                    $statuses = ['En cours', 'Terminée', 'Stoppée'];
+
+                    if ($nom === '' || mb_strlen($nom, 'UTF-8') > 100) {
+                        $error = 'Le nom est obligatoire et ne peut pas dépasser 100 caractères.';
+                    } elseif (!in_array($statut, $statuses, true)) {
+                        $error = 'Sélectionnez un statut valide.';
+                    } elseif ($start === null || $end === null || $end <= $start) {
+                        $error = 'Renseignez des dates valides et une fin postérieure au début.';
+                    } else {
+                        try {
+                            $model->updateForOwner($idExpe, (int) ($_SESSION['idUtilisateur'] ?? 0), [
+                                'name' => $nom,
+                                'description' => $desc === '' ? null : $desc,
+                                'status' => $statut,
+                                'start' => $start,
+                                'end' => $end,
+                            ]);
+                            $notice = 'Expérimentation enregistrée.';
+                            $expe = $model->findById($idExpe) ?: $expe;
+                        } catch (\Throwable $e) {
+                            error_log($e->getMessage());
+                            $error = 'L’enregistrement a échoué. Vérifiez les informations puis réessayez.';
+                        }
+                    }
+                }
+            }
+        }
+
+        View::render('gestionExpe', [
+            'pageTitle' => 'Gestion de l’expérimentation',
+            'idExpe'    => $idExpe,
+            'expe'      => $expe,
+            'error'     => $error,
+            'notice'    => $notice,
+        ]);
+    }
+
+    public function participantsExpe(): void
+    {
+        if (!in_array('Enseignant-chercheur', Authorization::rolesForCurrentUser(), true)) {
+            Authorization::denyPageAccess();
+            return;
+        }
+
+        $rawId = $_GET['idExpe'] ?? $_POST['idExpe'] ?? $_SESSION['idExpeCourante'] ?? null;
+        $idExpe = filter_var($rawId, FILTER_VALIDATE_INT);
+
+        if ($idExpe === false || $idExpe < 1) {
+            header('Location: /mesExpeParticipant.php');
+            exit;
+        }
+
+        $_SESSION['idExpeCourante'] = $idExpe;
+
+        $expe = null;
+        $participants = [];
+
+        try {
+            $expe = (new Experimentation())->findById($idExpe);
+            $participants = (new Inscription())->allForExpe($idExpe);
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+        }
+
+        View::render('participantsExpe', [
+            'pageTitle'   => 'Participants de l’expérimentation',
+            'idExpe'      => $idExpe,
+            'expe'        => $expe,
+            'participants' => $participants,
         ]);
     }
 }

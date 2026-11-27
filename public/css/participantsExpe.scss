@@ -1,0 +1,79 @@
+$participants-bg: #6B5262;
+$participants-title: #000000;
+$participants-text: #1a1a1a;
+$participants-card: #ffffff;
+$participants-border: #E5C8CC;
+
+.participants-expe {
+  margin-top: 16px;
+  background-color: $participants-card;
+  border-radius: 12px;
+  padding: 20px 24px;
+  overflow-x: auto;
+}
+
+.participants-expe h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  color: $participants-title;
+}
+
+.participants-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.participants-table th,
+.participants-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid $participants-border;
+}
+
+.participants-table th {
+  background-color: #F3F3F3;
+  font-weight: 600;
+  color: $participants-text;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.participants-table tr:last-child td {
+  border-bottom: none;
+}
+
+.participant-name {
+  font-weight: 600;
+  color: $participants-text;
+}
+
+.participant-email {
+  color: #666666;
+}
+
+.participant-date,
+.participant-retribution {
+  color: $participants-text;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .expe-page {
+    margin: 6px;
+    padding: 6px;
+  }
+
+  .participants-expe {
+    padding: 12px 16px;
+  }
+}

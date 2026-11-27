@@ -71,5 +71,9 @@ $router->get('/logout.php', [AuthController::class, 'signout']);
 $router->get('/parametres.php', [HomeController::class, 'parametres']);
 $router->post('/parametres.php', [HomeController::class, 'parametres']);
 $router->get('/mentionslegal.php', [HomeController::class, 'mentionsLegal']);
+$router->get('/gestionExpe.php', [HomeController::class, 'gestionExpe']);
+$router->post('/gestionExpe.php', [HomeController::class, 'gestionExpe']);
+$router->get('/participantsExpe.php', [HomeController::class, 'participantsExpe']);
+$router->post('/participantsExpe.php', [HomeController::class, 'participantsExpe']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
