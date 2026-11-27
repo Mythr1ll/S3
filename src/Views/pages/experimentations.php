@@ -5,10 +5,33 @@
             <h1><?= __t('expe.title') ?></h1>
         </div>
         <div class="header-actions">
-            <a class="new-button" href="/experimentations.php?new=1">
-              <span class="plus" aria-hidden="true">+</span>
-              <?= __t('expe.new') ?>
-            </a>
+            <div class="new-button-group">
+                <a class="new-button" href="/experimentations.php?new=1">
+                  <span class="plus" aria-hidden="true">+</span>
+                  <?= __t('expe.new') ?>
+                </a>
+                <?php if (!empty($modeles)): ?>
+                <div class="new-button-dropdown">
+                    <button type="button" class="new-button dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-label="<?= __t('expe.from_template') ?>">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16l5 5 5-5M7 8l5-5 5 5"/></svg>
+                    </button>
+                    <div class="dropdown-menu" role="menu">
+                        <a class="dropdown-item" role="menuitem" href="/experimentations.php?new=1">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12h6M12 9v6"/></svg>
+                            <?= __t('expe.from_scratch') ?>
+                        </a>
+                        <?php foreach ($modeles as $modele): ?>
+                            <a class="dropdown-item" role="menuitem" href="/experimentations.php?new=1&template=<?= (int) $modele['idModele'] ?>">
+                                <?= htmlspecialchars($modele['nomModele'], ENT_QUOTES, 'UTF-8') ?>
+                                <?php if (!empty($modele['descModele'])): ?>
+                                    <small><?= htmlspecialchars(mb_strimwidth($modele['descModele'], 0, 60, '…'), ENT_QUOTES, 'UTF-8') ?></small>
+                                <?php endif; ?>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <?php endif; ?>
+            </div>
             <form class="search-form" action="/experimentations.php" method="get">
               <input class="search-input" type="search" name="q" value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>" placeholder="<?= __t('expe.search_placeholder') ?>" aria-label="<?= __t('expe.search_placeholder') ?>">
               <button class="search-button" type="submit" aria-label="<?= __t('search') ?>">

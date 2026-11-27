@@ -1313,4 +1313,172 @@ class HomeController
             'error' => $error,
         ]);
     }
+
+    // =========================================================================
+    // RETRIBUTION
+    // =========================================================================
+
+    public function retributions(): void
+    {
+        if (!Authorization::isAuthenticated()) {
+            header('Location: /signin.php');
+            exit;
+        }
+
+        $userId = (int) ($_SESSION['idUtilisateur'] ?? 0);
+        $roles = Authorization::rolesForCurrentUser();
+        $isParticipant = in_array('Participant', $roles, true);
+        $isTeacher = in_array('Enseignant-chercheur', $roles, true);
+        $isAdmin = in_array('Administrateur', $roles, true);
+
+        $retributionModel = new \App\Models\Retribution();
+        $expeModel = new \App\Models\Experimentation();
+        $inscriptionModel = new \App\Models\Inscription();
+
+        $retributions = [];
+        $error = '';
+
+        try {
+            if ($isParticipant) {
+                $retributions = $retributionModel->findByUser($userId);
+            } elseif ($isTeacher || $isAdmin) {
+                // For teachers/admins, show all retributions they can manage
+                $retributions = [];
+            }
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+            $error = 'Erreur lors du chargement des rétributions.';
+        }
+
+        View::render('retributions', [
+            'pageTitle' => __t('retr.title'),
+            'retributions' => $retributions,
+            'isTeacher' => $isTeacher || $isAdmin,
+            'error' => $error,
+        ]);
+    }
+
+    public function retributionsExpe(): void
+    {
+        if (!in_array('Enseignant-chercheur', Authorization::rolesForCurrentUser(), true)) {
+            Authorization::denyPageAccess();
+            return;
+        }
+
+        $rawId = $_GET['idExpe'] ?? $_POST['idExpe'] ?? $_SESSION['idExpeCourante'] ?? null;
+        $idExpe = filter_var($rawId, FILTER_VALIDATE_INT);
+
+        if ($idExpe === false || $idExpe < 1) {
+            header('Location: /experimentations.php');
+            exit;
+        }
+
+        $_SESSION['idExpeCourante'] = $idExpe;
+
+        $userId = (int) ($_SESSION['idUtilisateur'] ?? 0);
+        $retributionModel = new \App\Models\Retribution();
+        $expeModel = new \App\Models\Experimentation();
+        $inscriptionModel = new \App\Models\Inscription();
+
+        $expe = null;
+        $isOwner = false;
+        $error = '';
+        $notice = '';
+
+        try {
+            $expe = $expeModel->findById($idExpe);
+            if (!$expe) {
+                $error = 'Expérimentation introuvable.';
+            } else {
+                $isOwner = $expeModel->findForOwner($idExpe, $userId) !== false;
+            }
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+            $error = 'Erreur lors du chargement de l\'expérimentation.';
+        }
+
+        if (!$isOwner) {
+            Authorization::denyPageAccess();
+            return;
+        }
+
+        $retributions = [];
+        $stats = [];
+        $inscrits = [];
+
+        try {
+            $retributions = $retributionModel->findByExpe($idExpe);
+            $stats = $retributionModel->getStatsByExpe($idExpe);
+            $inscrits = $inscriptionModel->allForExpe($idExpe);
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+        }
+
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+        $csrfToken = $_SESSION['csrf_token'];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $postedToken = $_POST['csrf_token'] ?? '';
+            if (!is_string($postedToken) || !hash_equals($csrfToken, $postedToken)) {
+                $error = 'Votre session a expiré. Rechargez la page et réessayez.';
+            } else {
+                $action = $_POST['action'] ?? '';
+                if ($action === 'create') {
+                    $idInscription = (int) ($_POST['idInscription'] ?? 0);
+                    $valeur = (float) ($_POST['valeurRetribution'] ?? 0);
+                    if ($idInscription > 0 && $valeur > 0) {
+                        try {
+                            // Check if retribution already exists for this inscription
+                            $existing = $retributionModel->findByInscription($idInscription);
+                            if ($existing) {
+                                $error = 'Une rétribution existe déjà pour cette inscription.';
+                            } else {
+                                $retributionModel->create($idInscription, $valeur);
+                                $notice = 'Rétribution créée.';
+                                $retributions = $retributionModel->findByExpe($idExpe);
+                                $stats = $retributionModel->getStatsByExpe($idExpe);
+                            }
+                        } catch (\Throwable $e) {
+                            error_log($e->getMessage());
+                            $error = 'La création de la rétribution a échoué.';
+                        }
+                    } else {
+                        $error = 'Sélectionnez un participant et renseignez un montant valide.';
+                    }
+                } elseif ($action === 'update') {
+                    $idRetribution = (int) ($_POST['idRetribution'] ?? 0);
+                    $valeur = (float) ($_POST['valeurRetribution'] ?? 0);
+                    $statutEnvoi = (int) ($_POST['statutEnvoi'] ?? 0);
+                    if ($idRetribution > 0 && $valeur >= 0) {
+                        try {
+                            $retributionModel->update($idRetribution, $valeur);
+                            $retributionModel->updateStatus($idRetribution, $statutEnvoi);
+                            $notice = 'Rétribution mise à jour.';
+                            $retributions = $retributionModel->findByExpe($idExpe);
+                            $stats = $retributionModel->getStatsByExpe($idExpe);
+                        } catch (\Throwable $e) {
+                            error_log($e->getMessage());
+                            $error = 'La mise à jour a échoué.';
+                        }
+                    } else {
+                        $error = 'Données invalides.';
+                    }
+                }
+            }
+        }
+
+        View::render('retributionsExpe', [
+            'pageTitle' => 'Rétributions - ' . ($expe['nomExpe'] ?? ''),
+            'idExpe' => $idExpe,
+            'expe' => $expe,
+            'retributions' => $retributions,
+            'stats' => $stats,
+            'inscrits' => $inscrits,
+            'csrfToken' => $csrfToken,
+            'error' => $error,
+            'notice' => $notice,
+        ]);
+    }
 }

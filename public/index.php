@@ -87,4 +87,8 @@ $router->get('/consentement.php', [HomeController::class, 'consentement']);
 $router->post('/consentement.php', [HomeController::class, 'consentement']);
 $router->get('/consentementsExpe.php', [HomeController::class, 'consentementsExpe']);
 
+$router->get('/retributions.php', [HomeController::class, 'retributions']);
+$router->get('/retributionsExpe.php', [HomeController::class, 'retributionsExpe']);
+$router->post('/retributionsExpe.php', [HomeController::class, 'retributionsExpe']);
+
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
