@@ -46,6 +46,13 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
                         </button>
                     </form>
                 <?php endif; ?>
+
+                <form action="/documents.php" method="get" class="inline-form">
+                    <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
+                    <button type="submit" class="<?= $currentPage === 'documents.php' ? 'active' : '' ?>">
+                        Documents
+                    </button>
+                </form>
             </nav>
             <section class="vueExpe-description">
                 <h2><?= __t('part.description') ?></h2>

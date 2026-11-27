@@ -44,6 +44,13 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
                             <?= __t('part.participants') ?>
                         </button>
                     </form>
+
+                    <form action="/documents.php" method="get" class="inline-form">
+                        <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
+                        <button type="submit" class="<?= $currentPage === 'documents.php' ? 'active' : '' ?>">
+                            Documents
+                        </button>
+                    </form>
                 <?php endif; ?>
             </nav>
 
