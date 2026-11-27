@@ -80,5 +80,7 @@ $router->get('/gestionExpe.php', [HomeController::class, 'gestionExpe']);
 $router->post('/gestionExpe.php', [HomeController::class, 'gestionExpe']);
 $router->get('/participantsExpe.php', [HomeController::class, 'participantsExpe']);
 $router->post('/participantsExpe.php', [HomeController::class, 'participantsExpe']);
+$router->get('/documents.php', [HomeController::class, 'documents']);
+$router->post('/documents.php', [HomeController::class, 'documents']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
