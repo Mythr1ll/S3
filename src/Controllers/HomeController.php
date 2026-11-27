@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Core\View;
 use App\Core\Authorization;
 use App\Core\Demo;
+use App\Models\Document;
 use App\Models\Experimentation;
 use App\Models\Notification;
 use App\Models\Inscription;
@@ -750,5 +751,212 @@ class HomeController
             'expe'        => $expe,
             'participants' => $participants,
         ]);
+    }
+
+    public function documents(): void
+    {
+        if (!Authorization::isAuthenticated()) {
+            header('Location: /signin.php');
+            exit;
+        }
+
+        $rawId = $_GET['idExpe'] ?? $_POST['idExpe'] ?? $_SESSION['idExpeCourante'] ?? null;
+        $idExpe = filter_var($rawId, FILTER_VALIDATE_INT);
+
+        if ($idExpe === false || $idExpe < 1) {
+            header('Location: /mesExpeParticipant.php');
+            exit;
+        }
+
+        $_SESSION['idExpeCourante'] = $idExpe;
+
+        $userId = (int) ($_SESSION['idUtilisateur'] ?? 0);
+        $roles = Authorization::rolesForCurrentUser();
+        $isAdmin = in_array('Administrateur', $roles, true);
+        $isTeacher = in_array('Enseignant-chercheur', $roles, true);
+        $isParticipant = in_array('Participant', $roles, true);
+
+        $documentModel = new Document();
+        $expeModel = new Experimentation();
+        $inscriptionModel = new Inscription();
+
+        $expe = null;
+        $isOwner = false;
+        $isInscrit = false;
+        $error = '';
+        $notice = '';
+
+        try {
+            $expe = $expeModel->findById($idExpe);
+            if ($expe === false || $expe === null) {
+                $error = 'Expérimentation introuvable.';
+            } elseif ($isTeacher) {
+                $isOwner = $expeModel->findForOwner($idExpe, $userId) !== false;
+            } elseif ($isParticipant) {
+                foreach ($inscriptionModel->allForUser($userId) as $inscription) {
+                    if ((int) ($inscription['idExpe'] ?? 0) === $idExpe) {
+                        $isInscrit = true;
+                        break;
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+            $error = 'Erreur lors du chargement de l’expérimentation.';
+        }
+
+        $canManage = $isAdmin || ($isTeacher && $isOwner);
+        $peutLire = $canManage || ($isParticipant && $isInscrit);
+
+        if (!$peutLire) {
+            Authorization::denyPageAccess();
+            return;
+        }
+
+        if (isset($_GET['id'], $_GET['download']) || isset($_GET['id'], $_GET['preview'])) {
+            $this->servirDocument($documentModel, $idExpe, $peutLire, $isAdmin, $isTeacher, $isParticipant, $isInscrit, $isOwner);
+            return;
+        }
+
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+        $csrfToken = $_SESSION['csrf_token'];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $postedToken = $_POST['csrf_token'] ?? '';
+            if (!is_string($postedToken) || !hash_equals($csrfToken, $postedToken)) {
+                $error = 'Votre session a expiré. Rechargez la page et réessayez.';
+            } else {
+                $action = $_POST['action'] ?? '';
+                try {
+                    if ($action === 'upload') {
+                        if (!$canManage) {
+                            $error = 'Vous n’avez pas le droit d’importer des documents sur cette expérimentation.';
+                        } else {
+                            $this->importerDocument($documentModel, $idExpe, $userId);
+                            $notice = 'Document importé.';
+                        }
+                    } elseif ($action === 'delete') {
+                        if (!$canManage) {
+                            $error = 'Vous n’avez pas le droit de supprimer ce document.';
+                        } else {
+                            $idDocument = (int) ($_POST['idDocument'] ?? 0);
+                            $document = $documentModel->find($idDocument);
+                            if (!$document || (int) $document['idExpe'] !== $idExpe) {
+                                $error = 'Ce document est introuvable.';
+                            } elseif (!$isAdmin && ((int) $document['idUtilisateur'] !== $userId || !$isOwner)) {
+                                $error = 'Vous ne pouvez supprimer que vos propres documents.';
+                            } else {
+                                $chemin = $documentModel->filePath((int) $idExpe, $document['nomFichier']);
+                                if (is_file($chemin)) {
+                                    @unlink($chemin);
+                                }
+                                $documentModel->delete($idDocument);
+                                $notice = 'Document supprimé.';
+                            }
+                        }
+                    } elseif ($action === 'visibility') {
+                        if (!$canManage) {
+                            $error = 'Vous n’avez pas le droit de modifier la visibilité de ce document.';
+                        } else {
+                            $idDocument = (int) ($_POST['idDocument'] ?? 0);
+                            $visible = (int) ($_POST['visible'] ?? 0) === 1;
+                            $document = $documentModel->find($idDocument);
+                            if (!$document || (int) $document['idExpe'] !== $idExpe) {
+                                $error = 'Ce document est introuvable.';
+                            } elseif (!$documentModel->setVisibility($idDocument, $visible)) {
+                                $error = 'La visibilité n’a pas pu être modifiée.';
+                            } else {
+                                $notice = 'Visibilité mise à jour.';
+                            }
+                        }
+                    } else {
+                        $error = 'Action non reconnue.';
+                    }
+                } catch (\Throwable $e) {
+                    error_log($e->getMessage());
+                    $error = 'L’action a échoué. Réessayez.';
+                }
+            }
+        }
+
+        $documents = $documentModel->documentsForExpe($idExpe, $userId, $roles, $canManage, $peutLire && !$canManage);
+
+        View::render('documents', compact(
+            'idExpe', 'expe', 'documents', 'userId', 'roles', 'isAdmin', 'isTeacher', 'isParticipant',
+            'canManage', 'isOwner', 'isInscrit', 'csrfToken', 'error', 'notice'
+        ) + ['pageCss' => 'documents.css']);
+    }
+
+    private function importerDocument(Document $documentModel, int $idExpe, int $userId): void
+    {
+        $file = $_FILES['fichier'] ?? null;
+        if (!$file || !is_uploaded_file($file['tmp_name'])) {
+            throw new \RuntimeException('Aucun fichier reçu.');
+        }
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            throw new \RuntimeException('Erreur lors de l’importation du fichier.');
+        }
+        if ($file['size'] > Document::MAX_SIZE) {
+            throw new \RuntimeException('Le fichier est trop lourd (20 Mo maximum).');
+        }
+
+        $mime = mime_content_type($file['tmp_name']);
+        $nomOriginal = basename($file['name']);
+        $nomDisque = bin2hex(random_bytes(6)) . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $nomOriginal);
+        $directory = $documentModel->storageDir() . '/' . $idExpe;
+        if (!is_dir($directory) && !@mkdir($directory, 0770, true) && !is_dir($directory)) {
+            throw new \RuntimeException('Impossible de créer le dossier de stockage.');
+        }
+        $destination = $directory . '/' . $nomDisque;
+        if (!move_uploaded_file($file['tmp_name'], $destination)) {
+            throw new \RuntimeException('Échec de l’écriture du fichier.');
+        }
+
+        $documentModel->create([
+            'nomDocument' => $nomOriginal,
+            'nomFichier' => $nomDisque,
+            'typeMime' => $mime,
+            'tailleFichier' => (int) $file['size'],
+            'idExpe' => $idExpe,
+            'visiblePourParticipant' => isset($_POST['visiblePourParticipant']) ? 1 : 0,
+        ], $userId);
+    }
+
+    private function servirDocument(Document $documentModel, int $idExpe, bool $peutLire, bool $isAdmin, bool $isTeacher, bool $isParticipant, bool $isInscrit, bool $isOwner): void
+    {
+        $idDocument = (int) ($_GET['id'] ?? 0);
+        $document = $documentModel->find($idDocument);
+
+        if (!$document || (int) $document['idExpe'] !== $idExpe) {
+            http_response_code(404);
+            echo 'Document introuvable.';
+            return;
+        }
+
+        $autorise = $peutLire
+            && ($isAdmin || !$isParticipant || ((int) $document['visiblePourParticipant'] === 1 && $isInscrit));
+
+        if (!$autorise) {
+            http_response_code(403);
+            echo 'Accès interdit.';
+            return;
+        }
+
+        $chemin = $documentModel->filePath((int) $idExpe, $document['nomFichier']);
+        if (!is_file($chemin)) {
+            http_response_code(404);
+            echo 'Fichier introuvable sur le serveur.';
+            return;
+        }
+
+        $nom = str_replace(['"', "\r", "\n"], '', $document['nomDocument']);
+        header('Content-Type: ' . $document['typeMime']);
+        header('Content-Disposition: ' . (isset($_GET['download']) ? 'attachment' : 'inline') . '; filename="' . $nom . '"');
+        header('Content-Length: ' . $document['tailleFichier']);
+        header('Cache-Control: private, max-age=0');
+        readfile($chemin);
+        exit;
     }
 }
