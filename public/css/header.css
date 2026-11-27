@@ -1,15 +1,20 @@
+@charset "UTF-8";
 body {
   margin: 0;
-  background: #FFFFFF;
+  background: var(--s3-bg);
+  color: var(--s3-text);
   font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 .site-header {
   width: calc(100% - 24px);
   margin: 8px auto;
-  background: #FFFFFF;
+  background: var(--s3-header-bg);
   border-radius: 12px;
-  color: #292929;
+  color: var(--s3-text);
   position: relative;
   z-index: 10;
 }
@@ -58,7 +63,7 @@ body {
   gap: 8px;
 }
 .header-nav a {
-  color: #292929;
+  color: var(--s3-text);
   text-decoration: none;
   font-size: 11px;
   padding: 5px 9px;
@@ -66,7 +71,7 @@ body {
   transition: background 0.2s;
 }
 .header-nav a:hover, .header-nav a.active {
-  background: #F3F3F3;
+  background: var(--s3-nav-hover);
 }
 
 /* Actions utilisateur */
@@ -84,19 +89,34 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
+}
+.header-icon img {
+  width: 20px;
+  height: 20px;
 }
 .header-icon svg {
   width: 17px;
   height: 17px;
   fill: none;
-  stroke: #292929;
+  stroke: var(--s3-text);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .header-icon:hover svg {
   stroke: #B5838D;
+}
+
+/* Icônes : version foncée (thème clair) / version blanche (autres thèmes) */
+.icon-dark {
+  display: none;
+}
+
+body:not(.theme-light) .icon-light {
+  display: none;
+}
+body:not(.theme-light) .icon-dark {
+  display: inline;
 }
 
 .header-username {
@@ -108,14 +128,13 @@ body {
   width: 25px;
   height: 25px;
   border-radius: 50%;
-  background: #EEEEEE;
-  color: #777777;
+  background: var(--s3-nav-hover);
+  color: var(--s3-muted);
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 10px;
 }
-
 
 /* Version mobile */
 @media (max-width: 650px) {
@@ -140,6 +159,4 @@ body {
     font-size: 10px;
     padding: 5px;
   }
-}
-
-/*# sourceMappingURL=header.css.map */
+}/*# sourceMappingURL=header.css.map */

@@ -7,16 +7,20 @@ $text: #292929;
 
 body {
     margin: 0;
-    background: $white;
+    background: var(--s3-bg);
+    color: var(--s3-text);
     font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 .site-header {
     width: calc(100% - 24px);
     margin: 8px auto;
-    background: $white;
+    background: var(--s3-header-bg);
     border-radius: 12px;
-    color: $text;
+    color: var(--s3-text);
     position: relative;
     z-index: 10;
 }
@@ -66,7 +70,7 @@ body {
     gap: 8px;
 
     a {
-        color: $text;
+        color: var(--s3-text);
         text-decoration: none;
         font-size: 11px;
         padding: 5px 9px;
@@ -75,7 +79,7 @@ body {
 
         &:hover,
         &.active {
-            background: #F3F3F3;
+            background: var(--s3-nav-hover);
         }
     }
 }
@@ -97,11 +101,16 @@ body {
     align-items: center;
     justify-content: center;
 
+    img {
+        width: 20px;
+        height: 20px;
+    }
+
     svg {
         width: 17px;
         height: 17px;
         fill: none;
-        stroke: $text;
+        stroke: var(--s3-text);
         stroke-width: 1.8;
         stroke-linecap: round;
         stroke-linejoin: round;
@@ -109,6 +118,22 @@ body {
 
     &:hover svg {
         stroke: $primary;
+    }
+}
+
+/* Icônes : version foncée (thème clair) / version blanche (autres thèmes) */
+
+.icon-dark {
+    display: none;
+}
+
+body:not(.theme-light) {
+    .icon-light {
+        display: none;
+    }
+
+    .icon-dark {
+        display: inline;
     }
 }
 
@@ -121,8 +146,8 @@ body {
     width: 25px;
     height: 25px;
     border-radius: 50%;
-    background: #EEEEEE;
-    color: #777777;
+    background: var(--s3-nav-hover);
+    color: var(--s3-muted);
     display: flex;
     justify-content: center;
     align-items: center;

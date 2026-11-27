@@ -24,7 +24,7 @@
   text-underline-offset: 4px;
   margin: 0 0 15px;
   padding-bottom: 5px;
-  border-bottom: 1px solid #E8DADD;
+  border-bottom: 1px solid var(--s3-border);
 }
 
 .settings-theme {
@@ -36,7 +36,7 @@
 }
 .settings-theme label {
   font-size: 13px;
-  color: #4A363B;
+  color: var(--s3-page-text);
   font-weight: 500;
 }
 .settings-theme select {
@@ -53,10 +53,10 @@
   transition: border-color 0.3s ease;
 }
 .settings-theme select:focus {
-  border-color: #B5838D;
+  border-color: var(--s3-accent);
 }
 .settings-theme select:hover {
-  border-color: #B5838D;
+  border-color: var(--s3-accent);
 }
 
 .settings-links {
@@ -74,6 +74,13 @@
 }
 .settings-links a:hover {
   color: var(--s3-accent-hover);
+}
+.settings-links a.btn {
+  color: var(--s3-on-accent);
+  text-decoration: none;
+}
+.settings-links a.btn:hover {
+  color: var(--s3-on-accent);
 }
 
 @media screen and (max-width: 768px) {

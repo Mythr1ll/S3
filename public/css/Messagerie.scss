@@ -12,7 +12,7 @@ $black: #171717;
     min-height: calc(100vh - 35px);
     display: grid;
     grid-template-columns: 35% 65%;
-    background-color: $background;
+    background-color: var(--s3-dark-bg);
     box-sizing: border-box;
     padding: 8px;
     gap: 0;
@@ -20,7 +20,7 @@ $black: #171717;
 }
 
 .users-sidebar {
-    background-color: #6B515F;
+    background-color: var(--s3-dark-bg);
     padding: 8px 10px;
     display: flex;
     flex-direction: column;
@@ -37,21 +37,21 @@ $black: #171717;
     gap: 12px;
     padding: 7px 9px;
     box-sizing: border-box;
-    background-color: $light-pink;
-    border: 1px solid #D6A9AE;
+    background-color: var(--s3-item-bg);
+    border: 1px solid var(--s3-item-border);
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.2s ease,
                 transform 0.2s ease;
 
     &:hover {
-        background-color: #F9BFC5;
+        background-color: var(--s3-item-hover);
         transform: translateX(2px);
     }
 
     &.active {
-        border: 2px solid $primary;
-        background-color: #FBD5D8;
+        border: 2px solid var(--s3-accent);
+        background-color: var(--s3-item-active);
     }
 }
 
@@ -60,8 +60,8 @@ $black: #171717;
     height: 34px;
     min-width: 34px;
     border-radius: 50%;
-    background-color: #D9D9D9;
-    border: 1px solid #BBBBBB;
+    background-color: var(--s3-card-media);
+    border: 1px solid var(--s3-border);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -75,19 +75,19 @@ $black: #171717;
 
     span {
         font-size: 20px;
-        color: $white;
+        color: var(--s3-card);
     }
 }
 
 .user-item-name {
     font-size: 13px;
     font-weight: 500;
-    color: $black;
+    color: var(--s3-surface-text);
     margin: 0;
 }
 
 .user-details {
-    background-color: $white;
+    background-color: var(--s3-card);
     border-radius: 10px 0 0 10px;
     padding: 7px;
     min-width: 0;
@@ -96,14 +96,14 @@ $black: #171717;
 }
 
 .user-details-header {
-    border-bottom: 1px solid #D8D8D8;
+    border-bottom: 1px solid var(--s3-border);
     padding-bottom: 5px;
     margin-bottom: 7px;
 
     h1 {
         font-size: 19px;
         font-weight: 500;
-        color: $primary-dark;
+        color: var(--s3-title);
         margin: 0;
     }
 }
@@ -123,13 +123,13 @@ $black: #171717;
 
     .detail-label {
         font-size: 9px;
-        color: $text;
+        color: var(--s3-surface-text);
         margin: 0;
     }
 
     .detail-value {
-        background-color: $black;
-        color: $white;
+        background-color: var(--s3-inverse-bg);
+        color: var(--s3-inverse-text);
         padding: 5px 12px;
         border-radius: 15px;
         font-size: 10px;

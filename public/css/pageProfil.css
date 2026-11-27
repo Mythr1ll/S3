@@ -1,16 +1,16 @@
 .profil-page {
   min-height: calc(100vh - 40px);
-  background-color: #49343F;
+  background-color: var(--s3-dark-bg);
   padding: 20px 17px;
   box-sizing: border-box;
   font-family: Arial, sans-serif;
-  color: #4A363B;
+  color: var(--s3-page-text);
 }
 
 .profil-card {
   width: 100%;
   min-height: calc(100vh - 80px);
-  background-color: #FFFFFF;
+  background-color: var(--s3-card);
   border-radius: 16px;
   padding: 20px 14px;
   box-sizing: border-box;
@@ -28,8 +28,8 @@
   height: 42px;
   min-width: 42px;
   border-radius: 50%;
-  background-color: #F1F1F1;
-  color: #777777;
+  background-color: var(--s3-card-media);
+  color: var(--s3-muted);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -42,26 +42,26 @@
   justify-content: center;
   width: 21px;
   height: 21px;
-  background-color: #171717;
-  color: #FFFFFF;
+  background-color: var(--s3-inverse-bg);
+  color: var(--s3-inverse-text);
   border: none;
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
 .profil-action:hover {
-  background-color: #8F626D;
+  background-color: var(--s3-accent-hover);
 }
 
 .profil-code {
   font-size: 16px;
-  color: #171717;
+  color: var(--s3-surface-text);
   margin-right: 5px;
 }
 
 .profil-connection {
   font-size: 12px;
-  color: #171717;
+  color: var(--s3-surface-text);
   margin-left: 5px;
 }
 
@@ -73,7 +73,7 @@
   margin: 15px 0 18px;
 }
 .profil-title h1 {
-  color: #8F626D;
+  color: var(--s3-title);
   font-size: 18px;
   font-weight: 600;
   text-decoration: underline;
@@ -86,8 +86,8 @@
   justify-content: center;
   gap: 7px;
   padding: 7px 12px;
-  background-color: #171717;
-  color: #FFFFFF;
+  background-color: var(--s3-inverse-bg);
+  color: var(--s3-inverse-text);
   border: none;
   border-radius: 6px;
   font-size: 11px;
@@ -96,7 +96,7 @@
   transition: background-color 0.3s ease;
 }
 .profil-edit-button:hover {
-  background-color: #8F626D;
+  background-color: var(--s3-accent-hover);
 }
 
 .profil-details {
@@ -116,12 +116,12 @@
 .profil-field h3 {
   font-size: 14px;
   font-weight: 500;
-  color: #171717;
+  color: var(--s3-surface-text);
   margin: 0;
 }
 .profil-field p {
   font-size: 11px;
-  color: #171717;
+  color: var(--s3-surface-text);
   margin: 0;
   line-height: 1.5;
 }
@@ -169,11 +169,11 @@
   .profil-details {
     gap: 15px;
   }
-  .profilgit puh-field h2,
-  .profilgit puh-field h3 {
+  .profil-field h2,
+  .profil-field h3 {
     font-size: 13px;
   }
-  .profilgit puh-field p {
+  .profil-field p {
     font-size: 11px;
     overflow-wrap: anywhere;
   }

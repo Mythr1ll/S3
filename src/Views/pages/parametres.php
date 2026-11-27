@@ -8,7 +8,7 @@
 
         <form action="/parametres.php" method="post">
             <div class="settings-theme">
-                <label for="theme">Thème</label>
+                <h3 for="theme">Thème</h3>
                 <select id="theme" name="theme">
                     <?php foreach ($themes as $t): ?>
                         <option value="<?= htmlspecialchars($t) ?>" <?= $t === $theme ? 'selected' : '' ?>>
@@ -23,11 +23,13 @@
                     <?php endforeach; ?>
                 </select>
             </div>
-
+            <br>
             <button type="submit" class="btn">Appliquer le thème</button>
         </form>
 
         <div class="settings-links">
+            <br>
+            <a href="profilUtilisateur.php" class="btn">Voir mes informations personnelles</a>
             <a href="/logout.php" class="btn">Déconnexion</a>
         </div>
     </div>
