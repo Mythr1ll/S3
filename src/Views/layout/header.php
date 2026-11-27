@@ -106,19 +106,21 @@ if (isset($_SESSION['idUtilisateur'])) {
 
             <?php /* Chaque icône existe en 2 versions : .icon-light (foncée, thème clair) et
                      .icon-dark (blanche, tous les autres thèmes). Le choix est fait en CSS (header.scss). */ ?>
-            <button type="button" class="header-icon notification-toggle" aria-label="Notifications"
-                    aria-expanded="false" aria-controls="notifications-panel">
-                <img class="icon-light" src="/icons/bell.svg" alt="cloche de notification">
-                <img class="icon-dark" src="/icons/bell-white.png" alt="cloche de notification">
+            <button type="button" class="header-icon notification-toggle" aria-label="<?= __t('notif.title') ?>"
+                    aria-expanded="false" aria-controls="notifications-panel"
+                    data-theme-light="<?= __t('theme.activate_light') ?>"
+                    data-theme-dark="<?= __t('theme.activate_dark') ?>">
+                <img class="icon-light" src="/icons/bell.svg" alt="<?= __t('icon.bell') ?>">
+                <img class="icon-dark" src="/icons/bell-white.png" alt="<?= __t('icon.bell') ?>">
                 <?php if ($unreadCount > 0): ?>
                     <span class="notification-badge"><?= (int) $unreadCount ?></span>
                 <?php endif; ?>
             </button>
 
             <div id="notifications-panel" class="notifications-panel" hidden>
-                <h3 class="notifications-title">Notifications</h3>
+                <h3 class="notifications-title"><?= __t('notif.title') ?></h3>
                 <?php if (empty($notifications)): ?>
-                    <p class="notifications-empty">rien a lire.</p>
+                    <p class="notifications-empty"><?= __t('notif.empty') ?></p>
                 <?php else: ?>
                     <ul class="notifications-list">
                         <?php foreach ($notifications as $notif): ?>
@@ -133,36 +135,40 @@ if (isset($_SESSION['idUtilisateur'])) {
             </div>
 
             <a href="/planning.php" class="header-icon" aria-label="<?= __t('nav.calendar') ?>">
-                <img class="icon-light" src="/icons/calendrier-noir.png" alt="calendrier">
-                <img class="icon-dark" src="/icons/calendrier-blanc.png" alt="calendrier">
+                <img class="icon-light" src="/icons/calendrier-noir.png" alt="<?= __t('icon.calendar') ?>">
+                <img class="icon-dark" src="/icons/calendrier-blanc.png" alt="<?= __t('icon.calendar') ?>">
             </a>
 
             <button type="button" class="header-icon theme-toggle" aria-label="<?= __t('a11y.toggle_theme') ?>"
-                    data-theme="<?= htmlspecialchars($_SESSION['theme'] ?? 'light') ?>">
-                <img class="icon-light theme-icon-sun" src="/icons/sun.svg" alt="soleil" style="display:none;">
-                <img class="icon-dark theme-icon-sun" src="/icons/sun-white.png" alt="soleil" style="display:none;">
-                <img class="icon-light theme-icon-moon" src="/icons/moon.svg" alt="lune">
-                <img class="icon-dark theme-icon-moon" src="/icons/moon-white.png" alt="lune">
+                    data-theme="<?= htmlspecialchars($_SESSION['theme'] ?? 'light') ?>"
+                    data-activate-light="<?= __t('theme.activate_light') ?>"
+                    data-activate-dark="<?= __t('theme.activate_dark') ?>">
+                <img class="icon-light theme-icon-sun" src="/icons/sun.svg" alt="<?= __t('icon.sun') ?>" style="display:none;">
+                <img class="icon-dark theme-icon-sun" src="/icons/sun-white.png" alt="<?= __t('icon.sun') ?>" style="display:none;">
+                <img class="icon-light theme-icon-moon" src="/icons/moon.svg" alt="<?= __t('icon.moon') ?>">
+                <img class="icon-dark theme-icon-moon" src="/icons/moon-white.png" alt="<?= __t('icon.moon') ?>">
             </button>
 
             <button type="button" class="header-icon lang-toggle" aria-label="<?= __t('settings.language') ?>"
-                    data-locale="<?= htmlspecialchars($_SESSION['locale'] ?? 'fr') ?>">
-                <img class="icon-light" src="/icons/flag-fr.svg" alt="Français" style="display:none;">
-                <img class="icon-dark" src="/icons/flag-fr-white.svg" alt="Français" style="display:none;">
-                <img class="icon-light" src="/icons/flag-en.svg" alt="English">
-                <img class="icon-dark" src="/icons/flag-en-white.svg" alt="English">
+                    data-locale="<?= htmlspecialchars($_SESSION['locale'] ?? 'fr') ?>"
+                    data-switch-en="<?= __t('lang.switch_to_en') ?>"
+                    data-switch-fr="<?= __t('lang.switch_to_fr') ?>">
+                <img class="icon-light" src="/icons/flag-fr.svg" alt="<?= __t('icon.flag.fr') ?>" style="display:none;">
+                <img class="icon-dark" src="/icons/flag-fr-white.svg" alt="<?= __t('icon.flag.fr') ?>" style="display:none;">
+                <img class="icon-light" src="/icons/flag-en.svg" alt="<?= __t('icon.flag.en') ?>">
+                <img class="icon-dark" src="/icons/flag-en-white.svg" alt="<?= __t('icon.flag.en') ?>">
             </button>
 
             <a class="card-link" href="/profilUtilisateur.php">
                 <span class="header-username"><?= htmlspecialchars($_SESSION['prenomUtilisateur'] ?? 'Utilisateur') ?> <?= htmlspecialchars($_SESSION['nomUtilisateur'] ?? '') ?></span>
             </a>
-            <div class="header-avatar" aria-label="Profil utilisateur">
+            <div class="header-avatar" aria-label="<?= __t('a11y.user_profile') ?>">
                 <?= strtoupper(substr($_SESSION['prenomUtilisateur'] ?? 'U', 0, 1) . (substr($_SESSION['nomUtilisateur'] ?? '', 0, 1))) ?>
             </div>
 
-            <a href="/parametres.php" class="header-icon" aria-label="Paramètres">
-                <img class="icon-light" src="/icons/parametre-noir.svg" alt="roue crantée">
-                <img class="icon-dark" src="/icons/parametre-blanc.png" alt="roue crantée">
+            <a href="/parametres.php" class="header-icon" aria-label="<?= __t('nav.settings') ?>">
+                <img class="icon-light" src="/icons/parametre-noir.svg" alt="<?= __t('icon.settings') ?>">
+                <img class="icon-dark" src="/icons/parametre-blanc.png" alt="<?= __t('icon.settings') ?>">
             </a>
 
         </div>
@@ -261,11 +267,13 @@ if (isset($_SESSION['idUtilisateur'])) {
         var moonIcons = btn.querySelectorAll('.theme-icon-moon');
         var currentTheme = btn.dataset.theme || 'light';
         var isDark = currentTheme !== 'light' && currentTheme !== 'catppuccin';
+        var activateLight = btn.dataset.activateLight || 'Enable light mode';
+        var activateDark = btn.dataset.activateDark || 'Enable dark mode';
 
         function updateIcons() {
             sunIcons.forEach(function (img) { img.style.display = isDark ? 'inline' : 'none'; });
             moonIcons.forEach(function (img) { img.style.display = isDark ? 'none' : 'inline'; });
-            btn.setAttribute('aria-label', isDark ? 'Activer le mode clair' : 'Activer le mode sombre');
+            btn.setAttribute('aria-label', isDark ? activateLight : activateDark);
         }
 
         function applyTheme(theme) {
@@ -351,12 +359,14 @@ if (isset($_SESSION['idUtilisateur'])) {
         var frIcons = btn.querySelectorAll('[src*="flag-fr"]');
         var enIcons = btn.querySelectorAll('[src*="flag-en"]');
         var currentLocale = btn.dataset.locale || 'fr';
+        var switchToEn = btn.dataset.switchEn || 'Switch to English';
+        var switchToFr = btn.dataset.switchFr || 'Switch to French';
 
         function updateIcons() {
             var isFr = currentLocale === 'fr';
             frIcons.forEach(function (img) { img.style.display = isFr ? 'inline' : 'none'; });
             enIcons.forEach(function (img) { img.style.display = isFr ? 'none' : 'inline'; });
-            btn.setAttribute('aria-label', isFr ? 'Passer en anglais' : 'Switch to French');
+            btn.setAttribute('aria-label', isFr ? switchToEn : switchToFr);
         }
 
         function applyLocale(locale) {
