@@ -11,7 +11,7 @@
             <?php endif; ?>
 
             <div class="field">
-                <label for="email">Adresse Mail / Identifiant</label>
+                <label for="email"><?= __t('auth.email') ?></label>
                 <input
                     type="text"
                     id="email"
@@ -23,7 +23,7 @@
             </div>
 
             <div class="field">
-                <label for="password">Mot de Passe</label>
+                <label for="password"><?= __t('auth.password') ?></label>
                 <input
                     type="password"
                     id="password"
@@ -36,21 +36,21 @@
 
                 <button type="submit" class="btn-login">
                     <i class="fa-solid fa-right-to-bracket"></i>
-                    Se Connecter
+                    <?= __t('auth.submit_login') ?>
                 </button>
 
                 <button type="button" class="btn-lmu">
                     <i class="fa-solid fa-building-columns"></i>
                     <a href="https://cas.univ-lemans.fr/cas/login?service=http%3A%2F%2Fmon-ent-etudiant.univ-lemans.fr%2F_authenticate%3FrequestedURL%3D%252Ffr%252Findex.html">
-                        Se Connecter avec LMU
+                        <?= __t('auth.submit_login') ?> avec LMU
                     </a>
                 </button>
 
             </div>
 
             <div class="register">
-                Vous n'avez pas de compte ?
-                <a href="/signup.php">Créez-en un.</a>
+                <?= __t('auth.no_account') ?>
+                <a href="/signup.php"><?= __t('auth.register_here') ?></a>
             </div>
 
         </form>

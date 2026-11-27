@@ -1,5 +1,5 @@
 <?php
-$pageTitle = "À Propos - LabExp";
+$pageTitle = __t('about.title') . ' - ' . __t('app.name');
 ?>
 
 <main id="main-content" class="about-page">
@@ -7,18 +7,16 @@ $pageTitle = "À Propos - LabExp";
     <section class="about-main">
         <div class="about-content">
 
-            <span class="about-label">À PROPOS DE LabExp</span>
+            <span class="about-label"><?= __t('about.title') ?></span>
 
-            <h1>Découvrez notre plateforme</h1>
+            <h1><?= __t('about.mission') ?></h1>
 
             <p>
-                Une solution dédiée à la gestion,
-                au suivi et à l'organisation
-                des expérimentations.
+                <?= __t('home.description') ?>
             </p>
 
             <a href="#mission" class="about-button">
-                En savoir plus
+                <?= __t('view') ?>
             </a>
 
         </div>
@@ -27,16 +25,10 @@ $pageTitle = "À Propos - LabExp";
     <section class="about-mission" id="mission">
         <div class="about-container">
 
-            <h2>Notre objectif</h2>
+            <h2><?= __t('about.mission') ?></h2>
 
             <p>
-                Notre plateforme a pour objectif de faciliter
-                la gestion des expérimentations en regroupant
-                les informations essentielles dans un espace
-                unique et organisé. Elle permet aux utilisateurs
-                de suivre l'évolution de leurs expérimentations,
-                de gérer les participants et de consulter
-                les informations associées.
+                <?= __t('about.mission') ?>
             </p>
 
         </div>
@@ -45,44 +37,33 @@ $pageTitle = "À Propos - LabExp";
     <section class="about-features">
         <div class="about-container">
 
-            <h2>Nos fonctionnalités</h2>
+            <h2><?= __t('about.features') ?></h2>
 
             <p class="section-description">
-                Découvrez les principales possibilités
-                offertes par notre plateforme.
+                <?= __t('about.features') ?>
             </p>
 
             <div class="features-grid">
 
                 <article class="feature-card">
-                    <h3>Gestion des expérimentations</h3>
+                    <h3><?= __t('expe.title') ?></h3>
                     <p>
-                        Créez, consultez et gérez vos
-                        expérimentations depuis un espace
-                        centralisé.
+                        <?= __t('expe.description_placeholder') ?>
                     </p>
                 </article>
 
                 <article class="feature-card">
-                    <h3>Suivi des participants</h3>
-                    <p>
-                        Consultez les membres associés
-                        à chaque expérimentation et
-                        suivez leur participation.
-                    </p>
+                    <h3><?= __t('partmgmt.title') ?></h3>
+                    <p><?= __t('partmgmt.description') ?></p>
                 </article>
 
                 <article class="feature-card">
-                    <h3>Gestion des événements</h3>
-                    <p>
-                        Organisez les événements et
-                        consultez les créneaux associés
-                        à vos expérimentations.
-                    </p>
+                    <h3><?= __t('legal.event_management') ?></h3>
+                    <p><?= __t('legal.event_management_desc') ?></p>
                 </article>
 
                 <article class="feature-card">
-                    <h3>Statistiques</h3>
+                    <h3><?= __t('stats.title') ?></h3>
                     <p>
                         Accédez aux données et aux
                         statistiques pour suivre
