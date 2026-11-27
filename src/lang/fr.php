@@ -106,7 +106,6 @@ return [
     'expe.no_summary' => 'Aucun résumé renseigné.',
     'expe.login_required' => 'Connectez-vous pour accéder à vos expérimentations.',
     'expe.no_results' => 'Aucun résultat pour cette recherche.',
-    'expe.no_experiments' => 'Aucune expérimentation pour le moment.',
     'expe.confirm_delete' => 'Supprimer cette expérimentation ainsi que ses créneaux, inscriptions et données associées ? Cette action est définitive.',
     'expe.delete_warning' => 'La suppression efface également les créneaux et les données qui en dépendent.',
     'expe.description_placeholder' => 'Décrivez brièvement l\'expérimentation...',
@@ -169,7 +168,6 @@ return [
     'partmgmt.registration_date' => 'Date d\'inscription',
     'partmgmt.retribution' => 'Rétribution',
     'partmgmt.no_participants' => 'Aucun participant pour cette expérimentation.',
-    'partmgmt.description' => 'Consultez les membres associés à chaque expérimentation et suivez leur participation.',
 
     // =========================================================================
     // PROFILE
@@ -268,6 +266,41 @@ return [
     'consent.date' => 'Date',
     'consent.signed' => 'Consentement enregistré.',
     'consent.already_signed' => 'Vous avez déjà donné votre consentement.',
+    'consent.description' => 'Description du formulaire de consentement',
+    'consent.purpose' => 'Finalité de l\'expérimentation',
+    'consent.purpose_desc' => 'Cette expérimentation vise à étudier le comportement et les processus cognitifs humains dans des conditions contrôlées.',
+    'consent.procedure' => 'Déroulement',
+    'consent.procedure_desc' => 'Il vous sera demandé d\'effectuer diverses tâches pendant que nous mesurerons vos réponses.',
+    'consent.duration' => 'Durée estimée',
+    'consent.duration_desc' => 'L\'expérimentation durera environ 30 à 60 minutes.',
+    'consent.risks' => 'Risques et inconvénients',
+    'consent.risks_desc' => 'Il n\'y a pas de risques connus au-delà de ceux de la vie quotidienne. Vous pouvez arrêter à tout moment.',
+    'consent.benefits' => 'Bénéfices attendus',
+    'consent.benefits_desc' => 'Votre participation contribue à la recherche scientifique. Aucun bénéfice personnel direct n\'est attendu.',
+    'consent.data_desc' => 'Nous collectons des données de performance anonymisées et des informations démographiques.',
+    'consent.rights_access' => 'Droit d\'accès à vos données',
+    'consent.rights_rectify' => 'Droit de rectification des données inexactes',
+    'consent.rights_erase' => 'Droit à l\'effacement (droit à l\'oubli)',
+    'consent.rights_restrict' => 'Droit à la limitation du traitement',
+    'consent.rights_portability' => 'Droit à la portabilité des données',
+    'consent.rights_object' => 'Droit d\'objection au traitement',
+    'consent.rights_withdraw' => 'Droit de retirer votre consentement à tout moment',
+    'consent.rights_contact' => 'Contact pour exercer vos droits',
+    'consent.refused' => 'Consentement refusé',
+    'consent.pending' => 'En attente de votre décision',
+    'consent.decision' => 'Votre décision',
+    'consent.submit' => 'Soumettre le consentement',
+    'consent.update' => 'Mettre à jour le consentement',
+    'consent.management' => 'Gestion des consentements',
+    'consent.list_title' => 'Consentements signés',
+    'consent.total_signed' => 'Total signés',
+    'consent.accepted' => 'Accepté',
+    'consent.no_consentements' => 'Aucun consentement enregistré pour le moment.',
+    'consent.registered_participants' => 'Participants inscrits',
+    'consent.registration_date' => 'Date d\'inscription',
+    'consent.consent_status' => 'Statut du consentement',
+    'consent.no_registered' => 'Aucun participant inscrit pour le moment.',
+    'consent.view_participants' => 'Voir les participants',
 
     // =========================================================================
     // RETRIBUTION
@@ -318,7 +351,6 @@ return [
     'admin.user.deactivate' => 'Désactiver',
     'admin.user.delete' => 'Supprimer',
     'admin.user.change_role' => 'Changer le rôle',
-    'admin.panel_description' => 'Panneau d\'administration système.',
 
     // =========================================================================
     // ERRORS / MESSAGES
@@ -355,12 +387,29 @@ return [
     'footer.cookies' => 'Cookies',
     'footer.accessibility' => 'Accessibilité',
     'footer.rights' => 'Tous droits réservés.',
-    'footer.about' => 'À propos',
-    'footer.legal_info' => 'Informations légales',
-    'footer.our_platform' => 'Notre plateforme',
-    'footer.platform_description' => 'Une plateforme dédiée à la gestion, au suivi et à l\'organisation des expérimentations.',
+    'footer.about' => 'Notre plateforme',
+    'footer.description' => 'Une plateforme dédiée à la gestion, au suivi et à l\'organisation des expérimentations.',
     'footer.navigation' => 'Navigation',
-    'footer.home' => 'Accueil',
+    'footer.legal_info' => 'Informations légales',
+
+    // =========================================================================
+    // ICONS / ARIA LABELS
+    // =========================================================================
+    'icon.bell' => 'Cloche de notification',
+    'icon.calendar' => 'Calendrier',
+    'icon.sun' => 'Soleil',
+    'icon.moon' => 'Lune',
+    'icon.settings' => 'Roue crantée',
+    'icon.flag.fr' => 'Français',
+    'icon.flag.en' => 'English',
+
+    // =========================================================================
+    // THEME / LANGUAGE TOGGLE (JS)
+    // =========================================================================
+    'theme.activate_light' => 'Activer le mode clair',
+    'theme.activate_dark' => 'Activer le mode sombre',
+    'lang.switch_to_en' => 'Passer en anglais',
+    'lang.switch_to_fr' => 'Passer en français',
 
     // =========================================================================
     // ABOUT / CONTACT
@@ -376,17 +425,6 @@ return [
     'contact.form.send' => 'Envoyer',
     'contact.form.sent' => 'Message envoyé avec succès.',
     'contact.form.error' => 'Erreur lors de l\'envoi.',
-
-    // =========================================================================
-    // LEGAL / MENTIONS LÉGALES
-    // =========================================================================
-    'legal.intellectual_property' => 'Propriété intellectuelle',
-    'legal.ip_text' => 'L\'ensemble des éléments présents sur le site LabExp, notamment les textes, les éléments graphiques, les logos et la structure du site, sont protégés par les dispositions relatives à la propriété intellectuelle, selon les droits applicables.',
-    'legal.ip_warning' => 'Toute reproduction ou utilisation sans autorisation des éléments protégés est susceptible d\'être interdite.',
-    'legal.responsibility' => 'Responsabilité',
-    'legal.responsibility_text' => 'Les informations présentées sur LabExp sont fournies à titre informatif. L\'équipe du projet s\'efforce de maintenir des informations exactes et à jour.',
-    'legal.event_management' => 'Gestion des événements',
-    'legal.event_management_desc' => 'Organisez les événements et consultez les créneaux associés à vos expérimentations.',
 
     // =========================================================================
     // VALIDATION MESSAGES

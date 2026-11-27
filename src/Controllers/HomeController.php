@@ -1125,4 +1125,192 @@ class HomeController
         readfile($chemin);
         exit;
     }
+
+    // =========================================================================
+    // CONSENTEMENT (RGPD)
+    // =========================================================================
+
+    public function consentement(): void
+    {
+        if (!Authorization::isAuthenticated()) {
+            header('Location: /signin.php');
+            exit;
+        }
+
+        $rawId = $_GET['idExpe'] ?? $_POST['idExpe'] ?? $_SESSION['idExpeCourante'] ?? null;
+        $idExpe = filter_var($rawId, FILTER_VALIDATE_INT);
+
+        if ($idExpe === false || $idExpe < 1) {
+            header('Location: /mesExpeParticipant.php');
+            exit;
+        }
+
+        $_SESSION['idExpeCourante'] = $idExpe;
+
+        $userId = (int) ($_SESSION['idUtilisateur'] ?? 0);
+        $roles = Authorization::rolesForCurrentUser();
+        $isParticipant = in_array('Participant', $roles, true);
+        $isTeacher = in_array('Enseignant-chercheur', $roles, true);
+        $isAdmin = in_array('Administrateur', $roles, true);
+
+        $consentementModel = new \App\Models\Consentement();
+        $expeModel = new \App\Models\Experimentation();
+        $inscriptionModel = new \App\Models\Inscription();
+
+        $expe = null;
+        $isOwner = false;
+        $isInscrit = false;
+        $error = '';
+        $notice = '';
+
+        try {
+            $expe = $expeModel->findById($idExpe);
+            if (!$expe) {
+                $error = 'Expérimentation introuvable.';
+            } elseif ($isTeacher) {
+                $isOwner = $expeModel->findForOwner($idExpe, $userId) !== false;
+            } elseif ($isParticipant) {
+                foreach ($inscriptionModel->allForUser($userId) as $inscription) {
+                    if ((int) ($inscription['idExpe'] ?? 0) === $idExpe) {
+                        $isInscrit = true;
+                        break;
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+            $error = 'Erreur lors du chargement de l\'expérimentation.';
+        }
+
+        // Participant can view/sign if registered, Teacher can view if owner
+        $peutVoir = $isAdmin || ($isTeacher && $isOwner) || ($isParticipant && $isInscrit);
+        $peutSigner = $isParticipant && $isInscrit;
+
+        if (!$peutVoir) {
+            Authorization::denyPageAccess();
+            return;
+        }
+
+        // Get existing consentement
+        $consentement = null;
+        try {
+            $consentement = $consentementModel->findByExpeAndUser($idExpe, $userId);
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+        }
+
+        // Handle consent submission (participant only)
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $peutSigner) {
+            if (empty($_SESSION['csrf_token'])) {
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+            }
+            $csrfToken = $_SESSION['csrf_token'];
+            $postedToken = $_POST['csrf_token'] ?? '';
+
+            if (!is_string($postedToken) || !hash_equals($csrfToken, $postedToken)) {
+                $error = 'Votre session a expiré. Rechargez la page et réessayez.';
+            } else {
+                $action = $_POST['action'] ?? '';
+                if ($action === 'signer') {
+                    $accepte = isset($_POST['accepte']) && $_POST['accepte'] === '1';
+                    try {
+                        if ($consentement) {
+                            $consentementModel->update((int) $consentement['idConsentement'], $accepte);
+                        } else {
+                            $consentementModel->create($idExpe, $userId, $accepte);
+                        }
+                        $notice = $accepte ? __t('consent.signed') : 'Consentement refusé.';
+                        $consentement = ['statutConsentement' => $accepte ? 1 : 0, 'dateConsentement' => date('Y-m-d H:i:s')];
+                    } catch (\Throwable $e) {
+                        error_log($e->getMessage());
+                        $error = 'L\'enregistrement du consentement a échoué.';
+                    }
+                }
+            }
+        }
+
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+        $csrfToken = $_SESSION['csrf_token'];
+
+        View::render('consentement', [
+            'pageTitle' => __t('consent.title'),
+            'idExpe' => $idExpe,
+            'expe' => $expe,
+            'consentement' => $consentement,
+            'peutSigner' => $peutSigner,
+            'csrfToken' => $csrfToken,
+            'error' => $error,
+            'notice' => $notice,
+            'isTeacher' => $isTeacher && $isOwner,
+        ]);
+    }
+
+    public function consentementsExpe(): void
+    {
+        if (!in_array('Enseignant-chercheur', Authorization::rolesForCurrentUser(), true)) {
+            Authorization::denyPageAccess();
+            return;
+        }
+
+        $rawId = $_GET['idExpe'] ?? $_POST['idExpe'] ?? $_SESSION['idExpeCourante'] ?? null;
+        $idExpe = filter_var($rawId, FILTER_VALIDATE_INT);
+
+        if ($idExpe === false || $idExpe < 1) {
+            header('Location: /experimentations.php');
+            exit;
+        }
+
+        $_SESSION['idExpeCourante'] = $idExpe;
+
+        $userId = (int) ($_SESSION['idUtilisateur'] ?? 0);
+        $consentementModel = new \App\Models\Consentement();
+        $expeModel = new \App\Models\Experimentation();
+
+        $expe = null;
+        $isOwner = false;
+        $error = '';
+
+        try {
+            $expe = $expeModel->findById($idExpe);
+            if (!$expe) {
+                $error = 'Expérimentation introuvable.';
+            } else {
+                $isOwner = $expeModel->findForOwner($idExpe, $userId) !== false;
+            }
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+            $error = 'Erreur lors du chargement de l\'expérimentation.';
+        }
+
+        if (!$isOwner) {
+            Authorization::denyPageAccess();
+            return;
+        }
+
+        $consentements = [];
+        try {
+            $consentements = $consentementModel->findByExpe($idExpe);
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+        }
+
+        // Get all registered participants for this experiment
+        $inscrits = [];
+        try {
+            $inscrits = (new \App\Models\Inscription())->allForExpe($idExpe);
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+        }
+
+        View::render('consentementsExpe', [
+            'pageTitle' => 'Consentements - ' . ($expe['nomExpe'] ?? ''),
+            'idExpe' => $idExpe,
+            'expe' => $expe,
+            'consentements' => $consentements,
+            'inscrits' => $inscrits,
+            'error' => $error,
+        ]);
+    }
 }

@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 return [
     // =========================================================================
@@ -106,7 +106,6 @@ return [
     'expe.no_summary' => 'No summary provided.',
     'expe.login_required' => 'Log in to access your experiments.',
     'expe.no_results' => 'No results for this search.',
-    'expe.no_experiments' => 'No experiments at the moment.',
     'expe.confirm_delete' => 'Delete this experiment along with its slots, registrations, and associated data? This action is irreversible.',
     'expe.delete_warning' => 'Deletion also removes slots and data that depend on them.',
     'expe.description_placeholder' => 'Briefly describe the experiment...',
@@ -169,7 +168,6 @@ return [
     'partmgmt.registration_date' => 'Registration Date',
     'partmgmt.retribution' => 'Retribution',
     'partmgmt.no_participants' => 'No participants for this experiment.',
-    'partmgmt.description' => 'View members associated with each experiment and track their participation.',
 
     // =========================================================================
     // PROFILE
@@ -203,7 +201,7 @@ return [
     'settings.theme.catppuccin' => 'Catppuccin',
     'settings.settings.theme.gruvbox' => 'Gruvbox',
     'settings.language' => 'Language',
-    'settings.language.fr' => 'Français',
+    'settings.language.fr' => 'FranÃ§ais',
     'settings.language.en' => 'English',
     'settings.apply_theme' => 'Apply Theme',
     'settings.apply_language' => 'Apply Language',
@@ -268,6 +266,41 @@ return [
     'consent.date' => 'Date',
     'consent.signed' => 'Consent recorded.',
     'consent.already_signed' => 'You have already given your consent.',
+    'consent.description' => 'Consent Form Description',
+    'consent.purpose' => 'Purpose of the Experiment',
+    'consent.purpose_desc' => 'This experiment aims to study human behavior and cognitive processes in controlled conditions.',
+    'consent.procedure' => 'Procedure',
+    'consent.procedure_desc' => 'You will be asked to perform various tasks while we measure your responses.',
+    'consent.duration' => 'Estimated Duration',
+    'consent.duration_desc' => 'The experiment will take approximately 30-60 minutes.',
+    'consent.risks' => 'Risks and Discomforts',
+    'consent.risks_desc' => 'There are no known risks beyond those of everyday life. You may stop at any time.',
+    'consent.benefits' => 'Expected Benefits',
+    'consent.benefits_desc' => 'Your participation contributes to scientific research. No direct personal benefit is expected.',
+    'consent.data_desc' => 'We collect anonymized performance data and demographic information.',
+    'consent.rights_access' => 'Right to access your data',
+    'consent.rights_rectify' => 'Right to rectify inaccurate data',
+    'consent.rights_erase' => 'Right to erasure (right to be forgotten)',
+    'consent.rights_restrict' => 'Right to restrict processing',
+    'consent.rights_portability' => 'Right to data portability',
+    'consent.rights_object' => 'Right to object to processing',
+    'consent.rights_withdraw' => 'Right to withdraw consent at any time',
+    'consent.rights_contact' => 'Contact for exercising rights',
+    'consent.refused' => 'Consent Refused',
+    'consent.pending' => 'Awaiting Your Decision',
+    'consent.decision' => 'Your Decision',
+    'consent.submit' => 'Submit Consent',
+    'consent.update' => 'Update Consent',
+    'consent.management' => 'Consent Management',
+    'consent.list_title' => 'Signed Consents',
+    'consent.total_signed' => 'Total Signed',
+    'consent.accepted' => 'Accepted',
+    'consent.no_consentements' => 'No consents recorded yet.',
+    'consent.registered_participants' => 'Registered Participants',
+    'consent.registration_date' => 'Registration Date',
+    'consent.consent_status' => 'Consent Status',
+    'consent.no_registered' => 'No participants registered yet.',
+    'consent.view_participants' => 'View Participants',
 
     // =========================================================================
     // RETRIBUTION
@@ -293,7 +326,7 @@ return [
     'quest.none' => 'No questionnaires to fill out.',
 
     // =========================================================================
-    // SLOTS / CRÉNEAUX
+    // SLOTS / CRÃ‰NEAUX
     // =========================================================================
     'slot.title' => 'Available Slots',
     'slot.select' => 'Select a Slot',
@@ -318,7 +351,6 @@ return [
     'admin.user.deactivate' => 'Deactivate',
     'admin.user.delete' => 'Delete',
     'admin.user.change_role' => 'Change Role',
-    'admin.panel_description' => 'System administration panel.',
 
     // =========================================================================
     // ERRORS / MESSAGES
@@ -355,12 +387,29 @@ return [
     'footer.cookies' => 'Cookies',
     'footer.accessibility' => 'Accessibility',
     'footer.rights' => 'All rights reserved.',
-    'footer.about' => 'About',
-    'footer.legal_info' => 'Legal Information',
-    'footer.our_platform' => 'Our Platform',
-    'footer.platform_description' => 'A platform dedicated to the management, tracking, and organization of experiments.',
+    'footer.about' => 'Our Platform',
+    'footer.description' => 'A platform dedicated to managing, tracking, and organizing experiments.',
     'footer.navigation' => 'Navigation',
-    'footer.home' => 'Home',
+    'footer.legal_info' => 'Legal Information',
+
+    // =========================================================================
+    // ICONS / ARIA LABELS
+    // =========================================================================
+    'icon.bell' => 'Notification bell',
+    'icon.calendar' => 'Calendar',
+    'icon.sun' => 'Sun',
+    'icon.moon' => 'Moon',
+    'icon.settings' => 'Settings',
+    'icon.flag.fr' => 'French',
+    'icon.flag.en' => 'English',
+
+    // =========================================================================
+    // THEME / LANGUAGE TOGGLE (JS)
+    // =========================================================================
+    'theme.activate_light' => 'Enable light mode',
+    'theme.activate_dark' => 'Enable dark mode',
+    'lang.switch_to_en' => 'Switch to English',
+    'lang.switch_to_fr' => 'Switch to French',
 
     // =========================================================================
     // ABOUT / CONTACT
@@ -376,17 +425,6 @@ return [
     'contact.form.send' => 'Send',
     'contact.form.sent' => 'Message sent successfully.',
     'contact.form.error' => 'Error sending message.',
-
-    // =========================================================================
-    // LEGAL / MENTIONS LÉGALES
-    // =========================================================================
-    'legal.intellectual_property' => 'Intellectual Property',
-    'legal.ip_text' => 'All elements on the LabExp site, including texts, graphics, logos, and site structure, are protected by intellectual property rights under applicable laws.',
-    'legal.ip_warning' => 'Any reproduction or use without authorization of protected elements may be prohibited.',
-    'legal.responsibility' => 'Responsibility',
-    'legal.responsibility_text' => 'Information on LabExp is provided for informational purposes. The project team strives to maintain accurate and up-to-date information.',
-    'legal.event_management' => 'Event Management',
-    'legal.event_management_desc' => 'Organize events and view slots associated with your experiments.',
 
     // =========================================================================
     // VALIDATION MESSAGES
@@ -414,7 +452,7 @@ return [
     'calendar.sun' => 'Su',
     'calendar.no_events' => 'No events in progress',
     'calendar.upcoming' => 'Upcoming events',
-    'calendar.loading' => 'Loading…',
+    'calendar.loading' => 'Loadingâ€¦',
     'calendar.month_year' => 'Month and year',
     'calendar.month_view' => 'Monthly view',
     'calendar.jan' => 'January',
