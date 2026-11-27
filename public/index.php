@@ -24,6 +24,7 @@ use App\Controllers\ApiUserController;
 use App\Controllers\AuthController;
 use App\Controllers\HomeController;
 use App\Core\Router;
+use App\Core\I18n;
 
 if (parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) !== '/adminer.php') {
     session_start();
@@ -31,6 +32,9 @@ if (parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) !== '/adminer.php') {
 
 // Mode démo local (actif seulement si le fichier ".demo" existe à la racine) : voir src/Core/Demo.php
 \App\Core\Demo::boot();
+
+// Initialize i18n (language) - after session_start
+I18n::init();
 
 $router = new Router();
 

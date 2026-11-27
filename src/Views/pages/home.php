@@ -7,7 +7,7 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
 <div class="home-page">
     <main id="main-content" class="home-main">
         <section class="section-experimentations">
-            <h1>Dernières expérimentations</h1>
+            <h1><?= __t('home.latest_experiments') ?></h1>
             <div class="cards-grid">
                 <?php foreach ($experimentations as $expe): ?>
                     <article class="card">
@@ -17,20 +17,20 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
                         <?php if ($isParticipant): ?>
                             <form action="/mesExpeParticipant.php" method="post" class="inline-form">
                                 <input type="hidden" name="idExpe" value="<?= (int) $expe['idExpe'] ?>">
-                                <button type="submit" class="btn btn-outline card-link">S'inscrire</button>
+                                <button type="submit" class="btn btn-outline card-link"><?= __t('home.register_btn') ?></button>
                             </form>
                         <?php endif; ?>
                     </article>
                 <?php endforeach; ?>
 
                 <?php if (empty($experimentations)): ?>
-                    <p class="empty-state">Aucune expérimentation pour le moment.</p>
+                    <p class="empty-state"><?= __t('home.no_experiments') ?></p>
                 <?php endif; ?>
             </div>
         </section>
 
         <section class="section-actualites">
-            <h1>Actualités</h1>
+            <h1><?= __t('home.news') ?></h1>
 
             <?php foreach ($notifications as $notif): ?>
                 <article class="carte-actualite">
@@ -43,38 +43,49 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
             <?php endforeach; ?>
 
             <?php if (empty($notifications)): ?>
-                <p class="empty-state">Aucune actualité pour le moment.</p>
+                <p class="empty-state"><?= __t('home.no_news') ?></p>
             <?php endif; ?>
         </section>
-    </div>
+    </main>
 
     <aside class="home-sidebar">
         <div class="calendar">
             <div class="calendar-header">
-                <button type="button" class="calendar-nav" id="cal-prev" aria-label="Mois précédent">←</button>
+                <button type="button" class="calendar-nav" id="cal-prev" aria-label="<?= __t('a11y.open_calendar') ?>">←</button>
                 <span class="calendar-title" id="cal-title"></span>
-                <button type="button" class="calendar-nav" id="cal-next" aria-label="Mois suivant">→</button>
+                <button type="button" class="calendar-nav" id="cal-next" aria-label="<?= __t('a11y.open_calendar') ?>">→</button>
             </div>
 
             <div class="calendar-grid calendar-weekdays">
-                <span>Lu</span><span>Ma</span><span>Me</span><span>Je</span>
-                <span>Ve</span><span>Sa</span><span>Di</span>
+                <span data-i18n="calendar.mon">Lu</span><span data-i18n="calendar.tue">Ma</span><span data-i18n="calendar.wed">Me</span><span data-i18n="calendar.thu">Je</span>
+                <span data-i18n="calendar.fri">Ve</span><span data-i18n="calendar.sat">Sa</span><span data-i18n="calendar.sun">Di</span>
             </div>
             <div class="calendar-grid" id="cal-days"></div>
         </div>
 
-        <p class="calendar-status">Aucun évènement en cours</p>
+        <p class="calendar-status" data-i18n="calendar.no_events">Aucun évènement en cours</p>
         <hr class="calendar-divider">
-        <p class="calendar-status">Évènements à venir</p>
+        <p class="calendar-status" data-i18n="calendar.upcoming">Évènements à venir</p>
 
-        <div class="sidebar-card">Loading…</div>
+        <div class="sidebar-card" data-i18n="home.loading">Loading…</div>
     </aside>
 </div>
 
 <script>
     (function () {
-        const mois = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet',
-                    'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+        // Get translated month names from data attributes or inline script
+        var mois = [];
+        var monthEls = document.querySelectorAll('[data-i18n^="calendar.month."]');
+        if (monthEls.length === 12) {
+            monthEls.forEach(function (el) { mois.push(el.textContent); });
+        } else {
+            // Fallback: use inline translations from PHP
+            mois = <?= json_encode([
+                __t('calendar.jan'), __t('calendar.feb'), __t('calendar.mar'), __t('calendar.apr'),
+                __t('calendar.may'), __t('calendar.jun'), __t('calendar.jul'), __t('calendar.aug'),
+                __t('calendar.sep'), __t('calendar.oct'), __t('calendar.nov'), __t('calendar.dec')
+            ], JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?>;
+        }
 
         const title = document.getElementById('cal-title');
         const daysEl = document.getElementById('cal-days');

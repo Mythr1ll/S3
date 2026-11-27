@@ -1,22 +1,22 @@
 
 <?php
-$pageTitle = "Mentions légales - LabExp";
+$pageTitle = __t('footer.legal') . ' - ' . __t('app.name');
 ?>
 
 <main id="main-content" class="legal-page">
 
     <section class="legal-hero">
-        <h1>Mentions légales</h1>
+        <h1><?= __t('footer.legal') ?></h1>
     </section>
 
     <section class="legal-content">
 
         <article class="legal-section-hebergement" id="legal-section-hebergement">
-            <h2>2. Hébergement du site</h2>
+            <h2>2. <?= __t('footer.hosted_by') ?></h2>
 
-            <p>Le site est hébergé par :</p>
+            <p><?= __t('footer.hosted_by') ?> :</p>
 
-            <p><strong>Hébergeur :</strong> LIUM du Mans</p>
+            <p><strong><?= __t('footer.hosted_by') ?> :</strong> LIUM du Mans</p>
             <p><strong>Adresse :</strong> IUT de Laval, 52 Rue des Docteurs Calmette et Guérin, 53000 Laval</p>
             <p>
                 <strong>Site internet :</strong>
@@ -46,7 +46,7 @@ $pageTitle = "Mentions légales - LabExp";
         </article>
 
         <article class="legal-section-donnees">
-            <h2>4. Données personnelles</h2>
+            <h2>4. <?= __t('footer.privacy') ?></h2>
 
             <p>
                 Les informations collectées sur le site LabExp
@@ -59,12 +59,12 @@ $pageTitle = "Mentions légales - LabExp";
                 Pour toute question concernant les données personnelles,
                 vous pouvez contacter le responsable du site à l'adresse
                 indiquée dans la rubrique
-                <a href="#legal-section-hebergement">Hébergement du site</a>.
+                <a href="#legal-section-hebergement"><?= __t('footer.hosted_by') ?></a>.
             </p>
         </article>
 
         <article class="legal-section-cookies">
-            <h2>5. Cookies</h2>
+            <h2>5. <?= __t('footer.cookies') ?></h2>
 
             <p>
                 Le site peut utiliser des cookies ou autres traceurs
@@ -85,7 +85,7 @@ $pageTitle = "Mentions légales - LabExp";
         </article>
 
         <article class="legal-section-contact">
-            <h2>7. Contact</h2>
+            <h2>7. <?= __t('footer.contact') ?></h2>
 
             <p>
                 Pour toute question concernant le site,
@@ -93,7 +93,7 @@ $pageTitle = "Mentions légales - LabExp";
             </p>
 
             <a href="/contact.php" class="legal-button">
-                Nous contacter
+                <?= __t('contact.form.send') ?>
             </a>
         </article>
 

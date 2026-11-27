@@ -5,9 +5,9 @@
 if (!function_exists('badgeStatut')) {
     function badgeStatut(?string $statut): array {
         return match ($statut) {
-            'Acceptée', 'valide', 'validée' => ['status--valide', '✓ Participation validée'],
-            'Refusée', 'annule', 'annulée'  => ['status--annule', '✕ Expérimentation annulée'],
-            default                         => ['status--attente', '◷ En attente de réponse'],
+            'Acceptée', 'valide', 'validée' => ['status--valide', __t('part.status.accepted')],
+            'Refusée', 'annule', 'annulée'  => ['status--annule', __t('part.status.rejected')],
+            default                         => ['status--attente', __t('part.status.pending')],
         };
     }
 }
@@ -15,9 +15,9 @@ if (!function_exists('badgeStatut')) {
 <div class="expe-page">
     <main id="main-content">
     <div class="expe-top">
-        <h1>Mes expérimentations</h1>
+        <h1><?= __t('part.my_experiments') ?></h1>
         <div class="expe-actions">
-            <input type="search" class="expe-search" placeholder="Rechercher une expérimentation...">
+            <input type="search" class="expe-search" placeholder="<?= __t('expe.search_placeholder') ?>">
         </div>
     </div>
 
@@ -42,7 +42,7 @@ if (!function_exists('badgeStatut')) {
         <?php endforeach; ?>
 
         <?php if (empty($experimentations)): ?>
-            <p class="empty-state">Aucune expérimentation pour le moment.</p>
+            <p class="empty-state"><?= __t('home.no_experiments') ?></p>
         <?php endif; ?>
     </div>
     </main>

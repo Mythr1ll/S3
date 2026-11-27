@@ -607,16 +607,31 @@ class HomeController
         }
 
         $themes = ['light', 'catppuccin', 'gruvbox', 'dark'];
+        $locales = \App\Core\I18n::getAvailableLocales();
         $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && $_SERVER['HTTP_X_REQUESTED_WITH'] === 'XMLHttpRequest';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $theme = $_POST['theme'] ?? '';
+            $locale = $_POST['locale'] ?? '';
+
+            $changed = false;
             if (in_array($theme, $themes, true)) {
                 $_SESSION['theme'] = $theme;
+                $changed = true;
             }
+            if (array_key_exists($locale, $locales)) {
+                $_SESSION['locale'] = $locale;
+                \App\Core\I18n::setLocale($locale);
+                $changed = true;
+            }
+
             if ($isAjax) {
                 header('Content-Type: application/json');
-                echo json_encode(['success' => true, 'theme' => $theme]);
+                echo json_encode([
+                    'success' => $changed,
+                    'theme' => $_SESSION['theme'] ?? 'light',
+                    'locale' => $_SESSION['locale'] ?? 'fr',
+                ]);
                 exit;
             }
             header('Location: /parametres.php');
@@ -627,6 +642,8 @@ class HomeController
             'pageTitle' => 'Paramètres',
             'theme'     => $_SESSION['theme'] ?? 'light',
             'themes'    => $themes,
+            'locale'    => $_SESSION['locale'] ?? 'fr',
+            'locales'   => $locales,
         ]);
     }
 

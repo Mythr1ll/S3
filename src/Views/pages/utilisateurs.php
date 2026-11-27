@@ -1,14 +1,14 @@
 <main id="main-content" class="page-content">
-    <h1>Utilisateurs</h1>
+    <h1><?= __t('admin.users') ?></h1>
     <table>
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Nom</th>
-                <th>Prénom</th>
-                <th>Email</th>
-                <th>Rôle</th>
-                <th>Statut</th>
+                <th><?= __t('profile.name') ?></th>
+                <th><?= __t('profile.firstname') ?></th>
+                <th><?= __t('profile.email') ?></th>
+                <th><?= __t('profile.roles') ?></th>
+                <th><?= __t('status') ?></th>
             </tr>
         </thead>
         <tbody>

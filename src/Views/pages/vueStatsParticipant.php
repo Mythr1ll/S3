@@ -4,7 +4,7 @@
 /** @var array $stats */
 
 $currentPage = basename($_SERVER['PHP_SELF']);
-$titre = $expe ? $expe['nomExpe'] : 'Expérimentation n°' . (int) $idExpe;
+$titre = $expe ? $expe['nomExpe'] : __t('expe.not_found') . ' n°' . (int) $idExpe;
 $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
 ?>
 
@@ -13,18 +13,18 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
         <section class="section-experimentations">
             <h1><?= htmlspecialchars($titre) ?></h1>
         </section>
-        <nav class="vueExpe-tabs" aria-label="Navigation expérimentation">
+        <nav class="vueExpe-tabs" aria-label="<?= __t('part.experiment_details') ?>">
             <form action="/vueExpeParticipant.php" method="post" class="inline-form">
                 <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
                 <button type="submit" class="<?= $currentPage === 'vueExpeParticipant.php' ? 'active' : '' ?>">
-                    Vue globale
+                    <?= __t('part.global_view') ?>
                 </button>
             </form>
 
             <form action="/vueStatsParticipant.php" method="post" class="inline-form">
                 <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
                 <button type="submit" class="<?= $currentPage === 'vueStatsParticipant.php' ? 'active' : '' ?>">
-                    Vue Statistique
+                    <?= __t('part.statistical_view') ?>
                 </button>
             </form>
 
@@ -32,37 +32,37 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
                 <form action="/gestionExpe.php" method="post" class="inline-form">
                     <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
                     <button type="submit" class="<?= $currentPage === 'gestionExpe.php' ? 'active' : '' ?>">
-                        Gestion de l'expérimentation
+                        <?= __t('part.management') ?>
                     </button>
                 </form>
 
                 <form action="/participantsExpe.php" method="post" class="inline-form">
                     <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
                     <button type="submit" class="<?= $currentPage === 'participantsExpe.php' ? 'active' : '' ?>">
-                        Participants
+                        <?= __t('part.participants') ?>
                     </button>
                 </form>
             <?php endif; ?>
         </nav>
 
         <section class="vueExpe-description">
-            <h2>Statistiques de l’expérimentation</h2>
+            <h2><?= __t('stats.title') ?></h2>
 
             <div class="vueStats-charts">
                 <figure class="vueStats-figure">
-                    <figcaption>Inscriptions cumulées</figcaption>
+                    <figcaption><?= __t('stats.cumulative_registrations') ?></figcaption>
                     <div class="vueStats-chart"><canvas id="chart-aire"></canvas></div>
                 </figure>
                 <figure class="vueStats-figure">
-                    <figcaption>Rétribution par inscription (€)</figcaption>
+                    <figcaption><?= __t('stats.retribution_per_registration') ?></figcaption>
                     <div class="vueStats-chart"><canvas id="chart-barres"></canvas></div>
                 </figure>
                 <figure class="vueStats-figure">
-                    <figcaption>Taux de remplissage par créneau</figcaption>
+                    <figcaption><?= __t('stats.fill_rate_per_slot') ?></figcaption>
                     <div class="vueStats-chart"><canvas id="chart-ligne"></canvas></div>
                 </figure>
                 <figure class="vueStats-figure">
-                    <figcaption>Répartition des inscriptions dans le temps</figcaption>
+                    <figcaption><?= __t('stats.distribution_over_time') ?></figcaption>
                     <div class="vueStats-chart"><canvas id="chart-pourcent"></canvas></div>
                 </figure>
             </div>
@@ -94,9 +94,9 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
         data: {
             labels: stats.jours,
             datasets: [
-                { label: 'Inscriptions', data: stats.inscriptionsCumulees, fill: true, tension: 0.4,
+                { label: '<?= __t('stats.cumulative_registrations') ?>', data: stats.inscriptionsCumulees, fill: true, tension: 0.4,
                   borderColor: '#BFDBFE', backgroundColor: 'rgba(191, 219, 254, 0.7)' },
-                { label: 'Acceptées', data: stats.accepteesCumulees, fill: true, tension: 0.4,
+                { label: '<?= __t('stats.accepted_registrations') ?>', data: stats.accepteesCumulees, fill: true, tension: 0.4,
                   borderColor: '#60A5FA', backgroundColor: 'rgba(96, 165, 250, 0.7)' }
             ]
         },
@@ -115,7 +115,7 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
         type: 'bar',
         data: {
             labels: stats.retributionLabels,
-            datasets: [{ label: 'Rétribution (€)', data: stats.retributions, backgroundColor: bleu,
+            datasets: [{ label: '<?= __t('stats.retribution_per_registration') ?>', data: stats.retributions, backgroundColor: bleu,
                          barPercentage: 0.6 }]
         },
         options: {
@@ -133,7 +133,7 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
         type: 'line',
         data: {
             labels: stats.creneauxLabels,
-            datasets: [{ label: 'Remplissage', data: stats.remplissage, tension: 0.4,
+            datasets: [{ label: '<?= __t('stats.fill_rate_per_slot') ?>', data: stats.remplissage, tension: 0.4,
                          borderWidth: 1.5, borderColor: bleuClair, backgroundColor: bleuClair }]
         },
         options: {
@@ -152,9 +152,9 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
         data: {
             labels: stats.jours,
             datasets: [
-                { label: 'Acceptées', data: stats.pctAcceptees, tension: 0.3,
+                { label: '<?= __t('stats.accepted_pct') ?>', data: stats.pctAcceptees, tension: 0.3,
                   borderColor: bleuClair, backgroundColor: bleuClair },
-                { label: 'En attente', data: stats.pctEnAttente, tension: 0.3,
+                { label: '<?= __t('stats.pending_pct') ?>', data: stats.pctEnAttente, tension: 0.3,
                   borderColor: bleu, backgroundColor: bleu }
             ]
         },

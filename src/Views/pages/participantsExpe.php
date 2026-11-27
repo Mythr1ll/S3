@@ -13,18 +13,18 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
             <section class="section-experimentations">
                 <h1><?= htmlspecialchars($expe['nomExpe']) ?></h1>
             </section>
-            <nav class="vueExpe-tabs" aria-label="Navigation expérimentation">
+            <nav class="vueExpe-tabs" aria-label="<?= __t('part.experiment_details') ?>">
                 <form action="/vueExpeParticipant.php" method="post" class="inline-form">
                     <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
                     <button type="submit" class="<?= $currentPage === 'vueExpeParticipant.php' ? 'active' : '' ?>">
-                        Vue globale
+                        <?= __t('part.global_view') ?>
                     </button>
                 </form>
 
                 <form action="/vueStatsParticipant.php" method="post" class="inline-form">
                     <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
                     <button type="submit" class="<?= $currentPage === 'vueStatsParticipant.php' ? 'active' : '' ?>">
-                        Vue Statistique
+                        <?= __t('part.statistical_view') ?>
                     </button>
                 </form>
 
@@ -32,32 +32,31 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
                     <form action="/gestionExpe.php" method="post" class="inline-form">
                         <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
                         <button type="submit" class="<?= $currentPage === 'gestionExpe.php' ? 'active' : '' ?>">
-                            Gestion de l'expérimentation
+                            <?= __t('part.management') ?>
                         </button>
                     </form>
 
                     <form action="/participantsExpe.php" method="post" class="inline-form">
                         <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
                         <button type="submit" class="<?= $currentPage === 'participantsExpe.php' ? 'active' : '' ?>">
-                            Participants
+                            <?= __t('part.participants') ?>
                         </button>
                     </form>
                 <?php endif; ?>
             </nav>
 
             <section class="participants-expe">
-                <h2>Participants de l’expérimentation</h2>
+                <h2><?= __t('partmgmt.title') ?></h2>
                 <?php if ($participants === []): ?>
-                    <p class="empty-state">Aucun participant inscrit pour le moment.</p>
+                    <p class="empty-state"><?= __t('partmgmt.no_participants') ?></p>
                 <?php else: ?>
                     <table class="participants-table">
                         <thead>
                             <tr>
-                                <th>Utilisateur</th>
-                                <th>Email</th>
-                                <th>Statut</th>
-                                <th>Date d’inscription</th>
-                                <th>Rétribution</th>
+                                <th><?= __t('partmgmt.name') ?></th>
+                                <th><?= __t('partmgmt.email') ?></th>
+                                <th><?= __t('partmgmt.registration_date') ?></th>
+                                <th><?= __t('partmgmt.retribution') ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -66,13 +65,13 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
                                 $statut = $p['statutIncription'] ?? null;
                                 if ($statut === 'Acceptée' || $statut === 'valide' || $statut === 'validée') {
                                     $statusClass = 'status--valide';
-                                    $statusLabel = '✓ Participation validée';
+                                    $statusLabel = '✓ ' . __t('part.status.accepted');
                                 } elseif ($statut === 'Refusée' || $statut === 'annule' || $statut === 'annulée') {
                                     $statusClass = 'status--annule';
-                                    $statusLabel = '✕ Expérimentation annulée';
+                                    $statusLabel = '✕ ' . __t('part.status.cancelled');
                                 } else {
                                     $statusClass = 'status--attente';
-                                    $statusLabel = '◷ En attente de réponse';
+                                    $statusLabel = '◷ ' . __t('part.status.pending');
                                 }
                                 ?>
                                 <tr class="participant-row">
@@ -81,9 +80,6 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
                                     </td>
                                     <td class="participant-email">
                                         <?= htmlspecialchars($p['emailUtilisateur'] ?? '', ENT_QUOTES, 'UTF-8') ?>
-                                    </td>
-                                    <td class="participant-status">
-                                        <span class="status <?= $statusClass ?>"><?= $statusLabel ?></span>
                                     </td>
                                     <td class="participant-date">
                                         <?= htmlspecialchars($p['dateInscription'], ENT_QUOTES, 'UTF-8') ?>
@@ -99,9 +95,9 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
             </section>
         <?php else: ?>
             <section class="section-experimentations">
-                <h1>Expérimentation n°<?= (int) $idExpe ?></h1>
+                <h1><?= __t('expe.not_found') ?> n°<?= (int) $idExpe ?></h1>
             </section>
-            <p class="empty-state">Expérimentation introuvable.</p>
+            <p class="empty-state"><?= __t('expe.not_found') ?></p>
         <?php endif; ?>
     </main>
 </div>

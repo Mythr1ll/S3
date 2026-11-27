@@ -1,9 +1,10 @@
 <?php
 $currentPage = basename($_SERVER["PHP_SELF"]);
+$locale = \App\Core\I18n::getCurrentLocale();
+$locales = \App\Core\I18n::getAvailableLocales();
 ?>
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $locale === 'fr' ? 'fr' : 'en' ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,10 +23,10 @@ $currentPage = basename($_SERVER["PHP_SELF"]);
 </head>
 <body class="theme-<?= htmlspecialchars($_SESSION['theme'] ?? 'light') ?>">
 
-    <nav class="skip-links" aria-label="Liens d'évitement">
-        <a href="#main-content" class="skip-link">Aller au contenu principal</a>
-        <a href="#header-nav" class="skip-link">Aller à la navigation principale</a>
-        <a href="#header-actions" class="skip-link">Aller aux actions utilisateur</a>
+    <nav class="skip-links" aria-label="<?= __t('a11y.skip_main') ?>">
+        <a href="#main-content" class="skip-link"><?= __t('a11y.skip_main') ?></a>
+        <a href="#header-nav" class="skip-link"><?= __t('a11y.skip_nav') ?></a>
+        <a href="#header-actions" class="skip-link"><?= __t('a11y.skip_actions') ?></a>
     </nav>
 
 <?php
@@ -51,52 +52,52 @@ if (isset($_SESSION['idUtilisateur'])) {
 <header class="site-header">
     <div class="header-inner">
 
-        <nav class="header-nav" aria-label="Navigation principale" id="header-nav">
+        <nav class="header-nav" aria-label="<?= __t('nav.home') ?>" id="header-nav">
             <a href="/"
                class="<?= $currentPage === 'index.php' ? 'active' : '' ?>">
-                Accueil
+                <?= __t('nav.home') ?>
             </a>
 
             <?php if ($canManageExperiments): ?>
                 <a href="/experimentations.php"
                    class="<?= $currentPage === 'experimentations.php' ? 'active' : '' ?>">
-                    Mes expérimentations
+                    <?= __t('nav.experiments') ?>
                 </a>
             <?php endif; ?>
 
             <?php if ($isParticipant): ?>
                 <a href="/inscriptions.php"
                    class="<?= $currentPage === 'inscriptions.php' ? 'active' : '' ?>">
-                    Mes inscriptions
+                    <?= __t('nav.my_registrations') ?>
                 </a>
                 <a href="/mesExpeParticipant.php"
                    class="<?= $currentPage === 'mesExpeParticipant.php' ? 'active' : '' ?>">
-                    Mes expérimentations
+                    <?= __t('nav.my_experiments') ?>
                 </a>
             <?php endif; ?>
 
             <?php if ($canManageUsers): ?>
                 <a href="/utilisateurs.php"
                    class="<?= $currentPage === 'utilisateurs.php' ? 'active' : '' ?>">
-                    Utilisateurs
+                    <?= __t('nav.users') ?>
                 </a>
             <?php endif; ?>
 
             <?php if ($isAdmin): ?>
                 <a href="/admin.php"
                    class="<?= $currentPage === 'admin.php' ? 'active' : '' ?>">
-                    Administration
+                    <?= __t('nav.admin') ?>
                 </a>
             <?php endif; ?>
 
             <?php if (!isset($_SESSION['idUtilisateur'])): ?>
                 <a href="/signin.php"
                    class="<?= $currentPage === 'signin.php' ? 'active' : '' ?>">
-                    Connexion
+                    <?= __t('nav.login') ?>
                 </a>
                 <a href="/signup.php"
                    class="<?= $currentPage === 'signup.php' ? 'active' : '' ?>">
-                    Créer un compte
+                    <?= __t('nav.register') ?>
                 </a>
             <?php endif; ?>
         </nav>
@@ -136,12 +137,20 @@ if (isset($_SESSION['idUtilisateur'])) {
                 <img class="icon-dark" src="/icons/calendrier-blanc.png" alt="calendrier">
             </button>
 
-            <button type="button" class="header-icon theme-toggle" aria-label="Basculer le thème"
+            <button type="button" class="header-icon theme-toggle" aria-label="<?= __t('a11y.toggle_theme') ?>"
                     data-theme="<?= htmlspecialchars($_SESSION['theme'] ?? 'light') ?>">
                 <img class="icon-light theme-icon-sun" src="/icons/sun.svg" alt="soleil" style="display:none;">
                 <img class="icon-dark theme-icon-sun" src="/icons/sun-white.png" alt="soleil" style="display:none;">
                 <img class="icon-light theme-icon-moon" src="/icons/moon.svg" alt="lune">
                 <img class="icon-dark theme-icon-moon" src="/icons/moon-white.png" alt="lune">
+            </button>
+
+            <button type="button" class="header-icon lang-toggle" aria-label="<?= __t('settings.language') ?>"
+                    data-locale="<?= htmlspecialchars($_SESSION['locale'] ?? 'fr') ?>">
+                <img class="icon-light" src="/icons/flag-fr.svg" alt="Français" style="display:none;">
+                <img class="icon-dark" src="/icons/flag-fr-white.svg" alt="Français" style="display:none;">
+                <img class="icon-light" src="/icons/flag-en.svg" alt="English">
+                <img class="icon-dark" src="/icons/flag-en-white.svg" alt="English">
             </button>
 
             <a class="card-link" href="/profilUtilisateur.php">
@@ -332,5 +341,81 @@ if (isset($_SESSION['idUtilisateur'])) {
 
         document.addEventListener('keydown', onKeydown, true);
         document.addEventListener('mousedown', onMousedown, true);
+    })();
+
+    // Language toggle
+    (function () {
+        var btn = document.querySelector('.lang-toggle');
+        if (!btn) return;
+
+        var frIcons = btn.querySelectorAll('[src*="flag-fr"]');
+        var enIcons = btn.querySelectorAll('[src*="flag-en"]');
+        var currentLocale = btn.dataset.locale || 'fr';
+
+        function updateIcons() {
+            var isFr = currentLocale === 'fr';
+            frIcons.forEach(function (img) { img.style.display = isFr ? 'inline' : 'none'; });
+            enIcons.forEach(function (img) { img.style.display = isFr ? 'none' : 'inline'; });
+            btn.setAttribute('aria-label', isFr ? 'Passer en anglais' : 'Switch to French');
+        }
+
+        function applyLocale(locale) {
+            currentLocale = locale;
+            btn.dataset.locale = locale;
+            updateIcons();
+
+            // Update HTML lang attribute
+            document.documentElement.lang = locale === 'fr' ? 'fr' : 'en';
+        }
+
+        function toggleLocale() {
+            var nextLocale = currentLocale === 'fr' ? 'en' : 'fr';
+            applyLocale(nextLocale);
+
+            // Persist via fetch
+            fetch('/parametres.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: 'locale=' + encodeURIComponent(nextLocale)
+            }).then(function (response) {
+                return response.json();
+            }).then(function (data) {
+                if (data.success) {
+                    // Reload page to apply translations
+                    window.location.reload();
+                }
+            }).catch(function () {
+                // Silencieux : reload anyway
+                window.location.reload();
+            });
+        }
+
+        // Initial
+        updateIcons();
+
+        btn.addEventListener('click', toggleLocale);
+
+        btn.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleLocale();
+            }
+        });
+    })();
+
+    // Global keyboard shortcuts: Alt+L for language
+    (function () {
+        document.addEventListener('keydown', function (event) {
+            if (event.altKey && !event.ctrlKey && !event.metaKey) {
+                if (event.key === 'l' || event.key === 'L') {
+                    event.preventDefault();
+                    var langBtn = document.querySelector('.lang-toggle');
+                    if (langBtn) langBtn.click();
+                }
+            }
+        });
     })();
 </script>
