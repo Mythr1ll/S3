@@ -130,6 +130,14 @@ if (isset($_SESSION['idUtilisateur'])) {
                 <img class="icon-dark" src="/icons/calendrier-blanc.png" alt="calendrier">
             </button>
 
+            <button type="button" class="header-icon theme-toggle" aria-label="Basculer le thème"
+                    data-theme="<?= htmlspecialchars($_SESSION['theme'] ?? 'light') ?>">
+                <img class="icon-light theme-icon-sun" src="/icons/sun.svg" alt="soleil" style="display:none;">
+                <img class="icon-dark theme-icon-sun" src="/icons/sun-white.png" alt="soleil" style="display:none;">
+                <img class="icon-light theme-icon-moon" src="/icons/moon.svg" alt="lune">
+                <img class="icon-dark theme-icon-moon" src="/icons/moon-white.png" alt="lune">
+            </button>
+
             <a class="card-link" href="/profilUtilisateur.php">
                 <span class="header-username"><?= htmlspecialchars($_SESSION['prenomUtilisateur'] ?? 'Utilisateur') ?> <?= htmlspecialchars($_SESSION['nomUtilisateur'] ?? '') ?></span>
             </a>
@@ -173,6 +181,52 @@ if (isset($_SESSION['idUtilisateur'])) {
 
         document.addEventListener('click', function () {
             setOpen(false);
+        });
+    })();
+
+    // Theme toggle
+    (function () {
+        var btn = document.querySelector('.theme-toggle');
+        if (!btn) return;
+
+        var sunIcons = btn.querySelectorAll('.theme-icon-sun');
+        var moonIcons = btn.querySelectorAll('.theme-icon-moon');
+        var currentTheme = btn.dataset.theme || 'light';
+        var isDark = currentTheme !== 'light' && currentTheme !== 'catppuccin';
+
+        function updateIcons() {
+            sunIcons.forEach(function (img) { img.style.display = isDark ? 'inline' : 'none'; });
+            moonIcons.forEach(function (img) { img.style.display = isDark ? 'none' : 'inline'; });
+            btn.setAttribute('aria-label', isDark ? 'Activer le mode clair' : 'Activer le mode sombre');
+        }
+
+        function applyTheme(theme) {
+            document.body.className = document.body.className.replace(/theme-\w+/, '');
+            document.body.classList.add('theme-' + theme);
+            btn.dataset.theme = theme;
+            currentTheme = theme;
+            isDark = theme !== 'light' && theme !== 'catppuccin';
+            updateIcons();
+        }
+
+        // Initial
+        updateIcons();
+
+        btn.addEventListener('click', function () {
+            var nextTheme = isDark ? 'light' : 'dark';
+            applyTheme(nextTheme);
+
+            // Persist via fetch
+            fetch('/parametres.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: 'theme=' + encodeURIComponent(nextTheme)
+            }).catch(function () {
+                // Silencieux : le thème est déjà appliqué visuellement
+            });
         });
     })();
 </script>
