@@ -9,7 +9,7 @@ $blue: #2563EB;
 
 .admin-page {
     min-height: calc(100vh - 35px);
-    background-color: $background;
+    background-color: var(--s3-dark-bg);
     padding: 10px 15px;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
@@ -21,7 +21,7 @@ $blue: #2563EB;
     gap: 0;
     width: fit-content;
     max-width: 100%;
-    background-color: $white;
+    background-color: var(--s3-surface);
     border-radius: 10px;
     overflow: hidden;
     margin-bottom: 5px;
@@ -29,19 +29,19 @@ $blue: #2563EB;
     a {
         display: block;
         padding: 9px 13px;
-        color: #222222;
+        color: var(--s3-surface-text);
         font-size: 12px;
         text-decoration: none;
         white-space: nowrap;
         transition: background-color 0.2s ease;
 
         &:hover {
-            background-color: #FCE4E7;
+            background-color: var(--s3-tab-hover);
         }
 
         &.active {
-            background-color: $primary;
-            color: $white;
+            background-color: var(--s3-accent);
+            color: var(--s3-on-accent);
         }
     }
 }
@@ -49,7 +49,8 @@ $blue: #2563EB;
 .admin-content {
     width: 100%;
     min-height: calc(100vh - 115px);
-    background-color: $white;
+    background-color: var(--s3-card);
+    color: var(--s3-surface-text);
     border-radius: 15px;
     padding: 12px 22px 25px;
     box-sizing: border-box;
@@ -63,7 +64,7 @@ $blue: #2563EB;
     margin-bottom: 25px;
 
     h1 {
-        color: $primary;
+        color: var(--s3-accent);
         font-size: 22px;
         font-weight: 500;
         text-decoration: underline;
@@ -74,17 +75,17 @@ $blue: #2563EB;
 
 .admin-search {
     padding: 7px 12px;
-    border: 1px solid #DDDDDD;
+    border: 1px solid var(--s3-border);
     border-radius: 7px;
-    background-color: #F5F5F5;
-    color: #222222;
+    background-color: var(--s3-card-media);
+    color: var(--s3-surface-text);
     font-size: 11px;
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:hover {
-        background-color: $primary;
-        color: $white;
+        background-color: var(--s3-accent);
+        color: var(--s3-on-accent);
     }
 }
 
@@ -103,8 +104,8 @@ $blue: #2563EB;
     gap: 18px;
     padding: 8px 10px;
     box-sizing: border-box;
-    background-color: $light-pink;
-    border: 1px solid #A88B8B;
+    background-color: var(--s3-item-bg);
+    border: 1px solid var(--s3-item-border);
     border-radius: 7px;
     transition: box-shadow 0.2s ease;
 
@@ -118,8 +119,8 @@ $blue: #2563EB;
     height: 39px;
     min-width: 39px;
     border-radius: 50%;
-    background-color: #D9D9D9;
-    border: 1px solid #AAAAAA;
+    background-color: var(--s3-card-media);
+    border: 1px solid var(--s3-border);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -133,7 +134,7 @@ $blue: #2563EB;
 
     .avatar-icon {
         font-size: 22px;
-        color: $white;
+        color: var(--s3-card);
     }
 }
 
@@ -146,13 +147,13 @@ $blue: #2563EB;
 
     .user-name,
     .user-id {
-        color: #111111;
+        color: var(--s3-surface-text);
         font-size: 14px;
         white-space: nowrap;
     }
 
     .user-password {
-        color: #777777;
+        color: var(--s3-muted);
         font-size: 12px;
         letter-spacing: 1px;
         white-space: nowrap;
@@ -188,7 +189,8 @@ $blue: #2563EB;
 }
 
 .user-edit {
-    background-color: $primary-dark;
+    background-color: var(--s3-title);
+    color: var(--s3-on-accent);
 }
 
 .user-delete {

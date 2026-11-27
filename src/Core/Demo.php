@@ -42,9 +42,12 @@ class Demo
     public static function experimentations(): array
     {
         return [
-            ['idExpe' => 1, 'nomExpe' => 'Exp 1', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.'],
-            ['idExpe' => 2, 'nomExpe' => 'Exp 2', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.'],
-            ['idExpe' => 3, 'nomExpe' => 'Exp 3', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.'],
+            // Complète, mais le participant est inscrit (En attente) → affichée
+            ['idExpe' => 1, 'nomExpe' => 'Exp 1', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.', 'placesRestantes' => 0],
+            // Places restantes → affichée
+            ['idExpe' => 2, 'nomExpe' => 'Exp 2', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.', 'placesRestantes' => 5],
+            // Complète et inscription refusée → masquée
+            ['idExpe' => 3, 'nomExpe' => 'Exp 3', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.', 'placesRestantes' => 0],
         ];
     }
 

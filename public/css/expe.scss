@@ -21,7 +21,7 @@ $status-red: #DC2626;
 .expe-page {
   min-height: 70vh;
   padding: 20px 24px;
-  background-color: $expe-bg;
+  background-color: var(--s3-dark-bg);
 }
 
 .card-link{
@@ -41,7 +41,7 @@ $status-red: #DC2626;
     margin: 0;
     font-size: 1.9rem;
     font-weight: 600;
-    color: $expe-title;
+    color: var(--s3-on-dark);
   }
 }
 
@@ -57,8 +57,8 @@ $status-red: #DC2626;
   gap: 4px;
   padding: 4px 10px;
   border-radius: 6px;
-  background-color: $expe-pink;
-  color: #ffffff;
+  background-color: var(--s3-action);
+  color: var(--s3-on-accent);
   font-size: 0.7rem;
   text-decoration: none;
   white-space: nowrap;
@@ -73,20 +73,20 @@ $status-red: #DC2626;
   width: 373px;
   height: 32px;
   padding: 4px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid color-mix(in srgb, var(--s3-on-dark) 85%, transparent);
   border-radius: 6px;
   background: transparent;
-  color: #ffffff;
+  color: var(--s3-on-dark);
   font-size: 11px;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.85);
+    color: color-mix(in srgb, var(--s3-on-dark) 85%, transparent);
   }
 
   &:focus {
     outline: none;
-    border-color: #ffffff;
-    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--s3-on-dark);
+    background: color-mix(in srgb, var(--s3-on-dark) 10%, transparent);
   }
 }
 
@@ -103,7 +103,7 @@ $status-red: #DC2626;
   gap: 12px;
   padding: 10px 12px;
   border-radius: 6px;
-  background-color: #ffffff;
+  background-color: var(--s3-surface);
 }
 
 .expe-card-text {
@@ -114,7 +114,7 @@ $status-red: #DC2626;
 
   .expe-card-name {
     font-size: 10px;
-    color: $expe-pink-text;
+    color: var(--s3-news-title);
   }
 
   p {
@@ -123,7 +123,7 @@ $status-red: #DC2626;
     font-size: 11px;
     font-weight: 600;
     line-height: 1.4;
-    color: $expe-text;
+    color: var(--s3-surface-text);
   }
 }
 
@@ -161,8 +161,8 @@ $status-red: #DC2626;
   margin: 0;
   padding: 14px 16px;
   border-radius: 6px;
-  background-color: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  background-color: var(--s3-empty-bg);
+  color: var(--s3-on-dark);
   font-size: 0.9rem;
 }
 

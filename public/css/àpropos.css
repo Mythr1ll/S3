@@ -1,6 +1,6 @@
 .about-page {
   font-family: Arial, sans-serif;
-  color: #4A363B;
+  color: var(--s3-page-text);
 }
 .about-page h1, .about-page h2, .about-page h3 {
   line-height: 1.3;
@@ -13,8 +13,8 @@
 }
 
 .about-main {
-  background: linear-gradient(120deg, #FECACA, #4A363B);
-  color: #FFFFFF;
+  background: linear-gradient(120deg, var(--s3-hero-from), var(--s3-hero-to));
+  color: var(--s3-hero-text);
   padding: 110px 8%;
   text-align: center;
 }
@@ -39,8 +39,8 @@
 
 .about-button {
   display: inline-block;
-  background: #B5838D;
-  color: #FFFFFF;
+  background: var(--s3-accent);
+  color: var(--s3-on-accent);
   padding: 13px 26px;
   border-radius: 7px;
   text-decoration: none;
@@ -49,13 +49,13 @@
 }
 .about-button:hover {
   transform: translateY(-3px);
-  background: #8F626D;
+  background: var(--s3-accent-hover);
   opacity: 0.9;
 }
 
 .about-mission {
   text-align: center;
-  background: #FFFFFF;
+  background: var(--s3-bg);
 }
 .about-mission p {
   max-width: 850px;
@@ -64,7 +64,7 @@
 }
 
 .about-features {
-  background: #FFF1F2;
+  background: var(--s3-soft-bg);
   text-align: center;
 }
 .about-features .section-description {
@@ -79,7 +79,7 @@
 }
 
 .feature-card {
-  background: #FFFFFF;
+  background: var(--s3-surface);
   padding: 30px;
   border-radius: 12px;
   text-align: left;
@@ -87,7 +87,7 @@
   transition: 0.3s;
 }
 .feature-card h3 {
-  color: #B5838D;
+  color: var(--s3-accent);
   margin-bottom: 15px;
 }
 .feature-card p {

@@ -24,27 +24,28 @@ $vueExpe-grey: #F4F4F4;
 }
 
 .vueExpe-description {
-  background-color: #ffffff;
+  background-color: var(--s3-surface);
+  color: var(--s3-surface-text);
   border-radius: 12px;
   margin: 0;
   padding: 20px 24px 32px;
 
   h2 {
-    color: $vueExpe-pink;
+    color: var(--s3-accent);
     text-decoration: underline;
-    text-decoration-color: $vueExpe-pink;
+    text-decoration-color: var(--s3-accent);
     margin: 0 0 14px;
     padding: 0;
   }
 
   p {
-    color: $vueExpe-text;
+    color: var(--s3-surface-text);
     margin: 0 0 24px;
     padding: 0;
   }
 
   h3 {
-    color: $vueExpe-dark;
+    color: var(--s3-surface-text);
     margin: 16px 0 0;
     padding: 8px 0 0;
   }
@@ -64,7 +65,7 @@ $vueExpe-grey: #F4F4F4;
   align-items: center;
   margin: 0 24px 8px 0;
   padding: 2px 4px;
-  font-size: 0.75rem;
+  font-size: 12px;
 }
 
 .vueExpe-member-remove {
@@ -77,32 +78,37 @@ $vueExpe-grey: #F4F4F4;
 .vueExpe-empty {
   margin: 12px 0 0;
   padding: 4px 0;
-  font-size: 0.8rem;
-  color: #777777;
+  font-size: 13px;
+  color: var(--s3-muted);
 }
 
 .vueExpe-tabs {
   display: inline-flex;
+  align-items: center;
   gap: 2px;
   margin: 0 0 14px;
   padding: 4px;
-  background-color: #F3F3F3;
+  background-color: var(--s3-card-media);
   border-radius: 12px;
 
-  a {
+  button {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
     padding: 6px 12px;
     border-radius: 8px;
-    color: $vueExpe-text;
-    font-size: 0.8rem;
+    color: var(--s3-surface-text);
+    font-size: 13px;
     text-decoration: none;
     transition: background-color 0.2s;
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.7);
+      background-color: color-mix(in srgb, var(--s3-surface) 70%, transparent);
     }
 
     &.active {
-      background-color: #ffffff;
+      background-color: var(--s3-surface);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
     }
   }
