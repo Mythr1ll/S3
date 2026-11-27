@@ -106,6 +106,7 @@ return [
     'expe.no_summary' => 'Aucun résumé renseigné.',
     'expe.login_required' => 'Connectez-vous pour accéder à vos expérimentations.',
     'expe.no_results' => 'Aucun résultat pour cette recherche.',
+    'expe.no_experiments' => 'Aucune expérimentation pour le moment.',
     'expe.confirm_delete' => 'Supprimer cette expérimentation ainsi que ses créneaux, inscriptions et données associées ? Cette action est définitive.',
     'expe.delete_warning' => 'La suppression efface également les créneaux et les données qui en dépendent.',
     'expe.description_placeholder' => 'Décrivez brièvement l\'expérimentation...',
@@ -168,6 +169,7 @@ return [
     'partmgmt.registration_date' => 'Date d\'inscription',
     'partmgmt.retribution' => 'Rétribution',
     'partmgmt.no_participants' => 'Aucun participant pour cette expérimentation.',
+    'partmgmt.description' => 'Consultez les membres associés à chaque expérimentation et suivez leur participation.',
 
     // =========================================================================
     // PROFILE
@@ -316,6 +318,7 @@ return [
     'admin.user.deactivate' => 'Désactiver',
     'admin.user.delete' => 'Supprimer',
     'admin.user.change_role' => 'Changer le rôle',
+    'admin.panel_description' => 'Panneau d\'administration système.',
 
     // =========================================================================
     // ERRORS / MESSAGES
@@ -352,6 +355,12 @@ return [
     'footer.cookies' => 'Cookies',
     'footer.accessibility' => 'Accessibilité',
     'footer.rights' => 'Tous droits réservés.',
+    'footer.about' => 'À propos',
+    'footer.legal_info' => 'Informations légales',
+    'footer.our_platform' => 'Notre plateforme',
+    'footer.platform_description' => 'Une plateforme dédiée à la gestion, au suivi et à l\'organisation des expérimentations.',
+    'footer.navigation' => 'Navigation',
+    'footer.home' => 'Accueil',
 
     // =========================================================================
     // ABOUT / CONTACT
@@ -367,6 +376,17 @@ return [
     'contact.form.send' => 'Envoyer',
     'contact.form.sent' => 'Message envoyé avec succès.',
     'contact.form.error' => 'Erreur lors de l\'envoi.',
+
+    // =========================================================================
+    // LEGAL / MENTIONS LÉGALES
+    // =========================================================================
+    'legal.intellectual_property' => 'Propriété intellectuelle',
+    'legal.ip_text' => 'L\'ensemble des éléments présents sur le site LabExp, notamment les textes, les éléments graphiques, les logos et la structure du site, sont protégés par les dispositions relatives à la propriété intellectuelle, selon les droits applicables.',
+    'legal.ip_warning' => 'Toute reproduction ou utilisation sans autorisation des éléments protégés est susceptible d\'être interdite.',
+    'legal.responsibility' => 'Responsabilité',
+    'legal.responsibility_text' => 'Les informations présentées sur LabExp sont fournies à titre informatif. L\'équipe du projet s\'efforce de maintenir des informations exactes et à jour.',
+    'legal.event_management' => 'Gestion des événements',
+    'legal.event_management_desc' => 'Organisez les événements et consultez les créneaux associés à vos expérimentations.',
 
     // =========================================================================
     // VALIDATION MESSAGES
@@ -395,6 +415,8 @@ return [
     'calendar.no_events' => 'Aucun évènement en cours',
     'calendar.upcoming' => 'Évènements à venir',
     'calendar.loading' => 'Chargement…',
+    'calendar.month_year' => 'Mois et année',
+    'calendar.month_view' => 'Vue mensuelle',
     'calendar.jan' => 'Janvier',
     'calendar.feb' => 'Février',
     'calendar.mar' => 'Mars',

@@ -54,20 +54,12 @@ $pageTitle = __t('about.title') . ' - ' . __t('app.name');
 
                 <article class="feature-card">
                     <h3><?= __t('partmgmt.title') ?></h3>
-                    <p>
-                        Consultez les membres associés
-                        à chaque expérimentation et
-                        suivez leur participation.
-                    </p>
+                    <p><?= __t('partmgmt.description') ?></p>
                 </article>
 
                 <article class="feature-card">
-                    <h3>Gestion des événements</h3>
-                    <p>
-                        Organisez les événements et
-                        consultez les créneaux associés
-                        à vos expérimentations.
-                    </p>
+                    <h3><?= __t('legal.event_management') ?></h3>
+                    <p><?= __t('legal.event_management_desc') ?></p>
                 </article>
 
                 <article class="feature-card">

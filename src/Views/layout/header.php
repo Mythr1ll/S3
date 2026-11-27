@@ -132,10 +132,10 @@ if (isset($_SESSION['idUtilisateur'])) {
                 <?php endif; ?>
             </div>
 
-            <button type="button" class="header-icon" aria-label="Calendrier">
+            <a href="/planning.php" class="header-icon" aria-label="<?= __t('nav.calendar') ?>">
                 <img class="icon-light" src="/icons/calendrier-noir.png" alt="calendrier">
                 <img class="icon-dark" src="/icons/calendrier-blanc.png" alt="calendrier">
-            </button>
+            </a>
 
             <button type="button" class="header-icon theme-toggle" aria-label="<?= __t('a11y.toggle_theme') ?>"
                     data-theme="<?= htmlspecialchars($_SESSION['theme'] ?? 'light') ?>">

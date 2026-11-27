@@ -106,6 +106,7 @@ return [
     'expe.no_summary' => 'No summary provided.',
     'expe.login_required' => 'Log in to access your experiments.',
     'expe.no_results' => 'No results for this search.',
+    'expe.no_experiments' => 'No experiments at the moment.',
     'expe.confirm_delete' => 'Delete this experiment along with its slots, registrations, and associated data? This action is irreversible.',
     'expe.delete_warning' => 'Deletion also removes slots and data that depend on them.',
     'expe.description_placeholder' => 'Briefly describe the experiment...',
@@ -168,6 +169,7 @@ return [
     'partmgmt.registration_date' => 'Registration Date',
     'partmgmt.retribution' => 'Retribution',
     'partmgmt.no_participants' => 'No participants for this experiment.',
+    'partmgmt.description' => 'View members associated with each experiment and track their participation.',
 
     // =========================================================================
     // PROFILE
@@ -316,6 +318,7 @@ return [
     'admin.user.deactivate' => 'Deactivate',
     'admin.user.delete' => 'Delete',
     'admin.user.change_role' => 'Change Role',
+    'admin.panel_description' => 'System administration panel.',
 
     // =========================================================================
     // ERRORS / MESSAGES
@@ -352,6 +355,12 @@ return [
     'footer.cookies' => 'Cookies',
     'footer.accessibility' => 'Accessibility',
     'footer.rights' => 'All rights reserved.',
+    'footer.about' => 'About',
+    'footer.legal_info' => 'Legal Information',
+    'footer.our_platform' => 'Our Platform',
+    'footer.platform_description' => 'A platform dedicated to the management, tracking, and organization of experiments.',
+    'footer.navigation' => 'Navigation',
+    'footer.home' => 'Home',
 
     // =========================================================================
     // ABOUT / CONTACT
@@ -367,6 +376,17 @@ return [
     'contact.form.send' => 'Send',
     'contact.form.sent' => 'Message sent successfully.',
     'contact.form.error' => 'Error sending message.',
+
+    // =========================================================================
+    // LEGAL / MENTIONS LÉGALES
+    // =========================================================================
+    'legal.intellectual_property' => 'Intellectual Property',
+    'legal.ip_text' => 'All elements on the LabExp site, including texts, graphics, logos, and site structure, are protected by intellectual property rights under applicable laws.',
+    'legal.ip_warning' => 'Any reproduction or use without authorization of protected elements may be prohibited.',
+    'legal.responsibility' => 'Responsibility',
+    'legal.responsibility_text' => 'Information on LabExp is provided for informational purposes. The project team strives to maintain accurate and up-to-date information.',
+    'legal.event_management' => 'Event Management',
+    'legal.event_management_desc' => 'Organize events and view slots associated with your experiments.',
 
     // =========================================================================
     // VALIDATION MESSAGES
@@ -395,6 +415,8 @@ return [
     'calendar.no_events' => 'No events in progress',
     'calendar.upcoming' => 'Upcoming events',
     'calendar.loading' => 'Loading…',
+    'calendar.month_year' => 'Month and year',
+    'calendar.month_view' => 'Monthly view',
     'calendar.jan' => 'January',
     'calendar.feb' => 'February',
     'calendar.mar' => 'March',

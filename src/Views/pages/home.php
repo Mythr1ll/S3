@@ -63,9 +63,9 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
             <div class="calendar-grid" id="cal-days"></div>
         </div>
 
-        <p class="calendar-status" data-i18n="calendar.no_events">Aucun évènement en cours</p>
+        <p class="calendar-status" data-i18n="calendar.no_events"><?= __t('calendar.no_events') ?></p>
         <hr class="calendar-divider">
-        <p class="calendar-status" data-i18n="calendar.upcoming">Évènements à venir</p>
+        <p class="calendar-status" data-i18n="calendar.upcoming"><?= __t('calendar.upcoming') ?></p>
 
         <div class="sidebar-card" data-i18n="home.loading">Loading…</div>
     </aside>

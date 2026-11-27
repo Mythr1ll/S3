@@ -27,21 +27,12 @@ $pageTitle = __t('footer.legal') . ' - ' . __t('app.name');
         </article>
 
         <article class="legal-section-propriete">
-            <h2>3. Propriété intellectuelle</h2>
+            <h2>3. <?= __t('legal.intellectual_property') ?></h2>
+
+            <p><?= __t('legal.ip_text') ?></p>
 
             <p>
-                L'ensemble des éléments présents sur le site LabExp,
-                notamment les textes, les éléments graphiques,
-                les logos et la structure du site, sont protégés
-                par les dispositions relatives à la propriété
-                intellectuelle, selon les droits applicables.
-            </p>
-
-            <p>
-                <strong>
-                    Toute reproduction ou utilisation sans autorisation
-                    des éléments protégés est susceptible d'être interdite.
-                </strong>
+                <strong><?= __t('legal.ip_warning') ?></strong>
             </p>
         </article>
 
@@ -75,13 +66,9 @@ $pageTitle = __t('footer.legal') . ' - ' . __t('app.name');
         </article>
 
         <article class="legal-section-responsabilite">
-            <h2>6. Responsabilité</h2>
+            <h2>6. <?= __t('legal.responsibility') ?></h2>
 
-            <p>
-                Les informations présentées sur LabExp sont fournies
-                à titre informatif. L'équipe du projet s'efforce
-                de maintenir des informations exactes et à jour.
-            </p>
+            <p><?= __t('legal.responsibility_text') ?></p>
         </article>
 
         <article class="legal-section-contact">

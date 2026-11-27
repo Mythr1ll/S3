@@ -257,6 +257,108 @@ class HomeController
         View::render('mentionslegal', ['pageTitle' => 'Mentions légales']);
     }
 
+    public function planning(): void
+    {
+        if (!Authorization::isAuthenticated()) {
+            header('Location: /signin.php');
+            exit;
+        }
+
+        $monthParam = $_GET['month'] ?? date('Y-m');
+        $month = \DateTime::createFromFormat('Y-m', $monthParam);
+        if (!$month) {
+            $month = new \DateTime('first day of this month');
+        } else {
+            $month = $month->modify('first day of this month');
+        }
+
+        $weekDays = [];
+        $locale = \App\Core\I18n::getCurrentLocale();
+        $formatter = new \IntlDateFormatter(
+            $locale === 'fr' ? 'fr_FR' : 'en_US',
+            \IntlDateFormatter::NONE,
+            \IntlDateFormatter::NONE,
+            null,
+            null,
+            'EEEE'
+        );
+
+        for ($i = 1; $i <= 7; $i++) {
+            $day = clone $month;
+            $day->modify('monday this week')->modify('+' . ($i - 1) . ' days');
+            $weekDays[] = mb_strtoupper($formatter->format($day));
+        }
+
+        $startOfMonth = clone $month;
+        $endOfMonth = clone $month;
+        $endOfMonth->modify('last day of this month')->modify('+6 days');
+        $startOfCalendar = clone $startOfMonth;
+        $startOfCalendar->modify('monday this week');
+
+        $calendarDays = [];
+        $current = clone $startOfCalendar;
+        $today = new \DateTime('today');
+        $today->setTime(0, 0, 0);
+
+        $events = $this->getEventsForMonth($month);
+
+        while ($current <= $endOfMonth) {
+            $isCurrentMonth = $current->format('Y-m') === $month->format('Y-m');
+            $isToday = $current->format('Y-m-d') === $today->format('Y-m-d');
+            $dayEvents = $events[$current->format('Y-m-d')] ?? [];
+
+            $calendarDays[] = [
+                'day' => (int) $current->format('d'),
+                'label' => $current->format('Y-m-d'),
+                'isCurrentMonth' => $isCurrentMonth,
+                'isToday' => $isToday,
+                'events' => $dayEvents,
+            ];
+            $current->modify('+1 day');
+        }
+
+        View::render('planning', [
+            'pageTitle' => __t('nav.calendar'),
+            'currentMonth' => $month->format('Y-m'),
+            'weekDays' => $weekDays,
+            'calendarDays' => $calendarDays,
+            'pageCss' => 'Planning.css',
+        ]);
+    }
+
+    private function getEventsForMonth(\DateTime $month): array
+    {
+        $events = [];
+        $userId = (int) ($_SESSION['idUtilisateur'] ?? 0);
+
+        try {
+            $inscriptions = (new \App\Models\Inscription())->allForUser($userId);
+            foreach ($inscriptions as $inscription) {
+                $expe = (new \App\Models\Experimentation())->findById((int) $inscription['idExpe']);
+                if ($expe && !empty($expe['dateDebutExpe']) && !empty($expe['dateFinExpe'])) {
+                    $start = new \DateTime($expe['dateDebutExpe']);
+                    $end = new \DateTime($expe['dateFinExpe']);
+                    $current = clone $start;
+                    while ($current <= $end) {
+                        $key = $current->format('Y-m-d');
+                        if (!isset($events[$key])) {
+                            $events[$key] = [];
+                        }
+                        $events[$key][] = [
+                            'title' => $expe['nomExpe'],
+                            'time' => $current->format('H:i'),
+                        ];
+                        $current->modify('+1 day');
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+        }
+
+        return $events;
+    }
+
     public function mesExpeParticipant(): void
     {
         if (!in_array('Participant', Authorization::rolesForCurrentUser(), true)) {
