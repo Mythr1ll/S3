@@ -83,4 +83,8 @@ $router->post('/participantsExpe.php', [HomeController::class, 'participantsExpe
 $router->get('/documents.php', [HomeController::class, 'documents']);
 $router->post('/documents.php', [HomeController::class, 'documents']);
 
+$router->get('/consentement.php', [HomeController::class, 'consentement']);
+$router->post('/consentement.php', [HomeController::class, 'consentement']);
+$router->get('/consentementsExpe.php', [HomeController::class, 'consentementsExpe']);
+
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
