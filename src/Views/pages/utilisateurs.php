@@ -1,4 +1,4 @@
-<div class="page-content">
+<main id="main-content" class="page-content">
     <h1>Utilisateurs</h1>
     <table>
         <thead>
@@ -24,4 +24,4 @@
             <?php endforeach; ?>
         </tbody>
     </table>
-</div>
+</main>

@@ -9,7 +9,7 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
 ?>
 
 <div class="expe-page">
-    <div class="home-main">
+    <main id="main-content" class="home-main">
         <section class="section-experimentations">
             <h1><?= htmlspecialchars($titre) ?></h1>
         </section>
@@ -67,7 +67,7 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
                 </figure>
             </div>
         </section>
-    </div>
+    </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>

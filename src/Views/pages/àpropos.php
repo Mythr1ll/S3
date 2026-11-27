@@ -2,7 +2,7 @@
 $pageTitle = "À Propos - LabExp";
 ?>
 
-<main class="about-page">
+<main id="main-content" class="about-page">
 
     <section class="about-main">
         <div class="about-content">

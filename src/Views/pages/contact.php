@@ -2,7 +2,7 @@
 $pageTitle = "Contact - LabExp";
 ?>
 
-<main class="contact-main">
+<main id="main-content" class="contact-main">
 
     <section class="contact-hero">
         <h1>Contactez-nous</h1>

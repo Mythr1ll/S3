@@ -10,7 +10,7 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
 ?>
 
 <div class="expe-page">
-    <div class="home-main">
+    <main id="main-content" class="home-main">
         <?php if ($expe): ?>
             <section class="section-experimentations">
                 <h1><?= htmlspecialchars($expe['nomExpe']) ?></h1>
@@ -124,5 +124,5 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
             </section>
             <p class="empty-state">Expérimentation introuvable.</p>
         <?php endif; ?>
-    </div>
+    </main>
 </div>

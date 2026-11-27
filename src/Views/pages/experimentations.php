@@ -1,4 +1,4 @@
-<div class="page-content">
+<main id="main-content" class="page-content">
     <div class="page-header">
         <div>
             <p class="eyebrow">ESPACE DE RECHERCHE</p>
@@ -147,4 +147,4 @@
             <?php endif; ?>
         </aside>
     </div>
-</div>
+</main>

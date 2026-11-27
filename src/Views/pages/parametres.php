@@ -2,7 +2,7 @@
 /** @var string $theme */
 /** @var array $themes */
 ?>
-<div class="settings-page">
+<main id="main-content" class="settings-page">
     <div class="settings-card">
         <h2 class="settings-title">Paramètres du compte</h2>
 
@@ -33,4 +33,4 @@
             <a href="/logout.php" class="btn">Déconnexion</a>
         </div>
     </div>
-</div>
+</main>

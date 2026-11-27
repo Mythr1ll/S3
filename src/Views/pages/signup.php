@@ -1,4 +1,4 @@
-<main class="container">
+<main id="main-content" class="container">
 
     <section class="signup-box">
         <h2>

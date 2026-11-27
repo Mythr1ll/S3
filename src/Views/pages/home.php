@@ -5,7 +5,7 @@
 $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
 ?>
 <div class="home-page">
-    <div class="home-main">
+    <main id="main-content" class="home-main">
         <section class="section-experimentations">
             <h1>Dernières expérimentations</h1>
             <div class="cards-grid">
