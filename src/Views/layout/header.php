@@ -59,8 +59,8 @@ if (isset($_SESSION['idUtilisateur'])) {
             <?php endif; ?>
 
             <?php if ($isParticipant): ?>
-                <a href="/inscriptions.php"
-                   class="<?= $currentPage === 'inscriptions.php' ? 'active' : '' ?>">
+                <a href="/inscriptionsExpe.php"
+                   class="<?= $currentPage === 'inscriptionsExpe.php' ? 'active' : '' ?>">
                     Mes inscriptions
                 </a>
                 <a href="/mesExpeParticipant.php"

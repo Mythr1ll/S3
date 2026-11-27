@@ -43,6 +43,7 @@ $router->post('/vueExpeParticipant.php', [HomeController::class, 'vueExpePartici
 $router->get('/vueStatsParticipant.php', [HomeController::class, 'vueStatsParticipant']);
 $router->post('/vueStatsParticipant.php', [HomeController::class, 'vueStatsParticipant']);
 $router->get('/experimentations.php', [HomeController::class,'experimentations']);
+$router->post('/experimentations.php', [HomeController::class, 'experimentations']);
 $router->get('/profilUtilisateur.php', [HomeController::class,'profilUtilisateur']);
 $router->get('/editerProfil.php', [HomeController::class, 'editerProfil']);
 $router->post('/editerProfil.php', [HomeController::class, 'editerProfil']);
@@ -64,7 +65,8 @@ $router->post('/api/users', [ApiUserController::class, 'handle']);
 $router->put('/api/users', [ApiUserController::class, 'handle']);
 $router->delete('/api/users', [ApiUserController::class, 'handle']);
 
-$router->get('/inscriptions.php', [HomeController::class, 'inscriptions']);
+$router->get('/inscriptionsExpe.php', [HomeController::class, 'inscriptionsExpe']);
+$router->post('/inscriptionsExpe.php', [HomeController::class, 'inscriptionsExpe']);
 $router->get('/utilisateurs.php', [HomeController::class, 'utilisateurs']);
 $router->get('/admin.php', [HomeController::class, 'admin']);
 $router->get('/logout.php', [AuthController::class, 'signout']);

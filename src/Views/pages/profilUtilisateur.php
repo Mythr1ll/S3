@@ -10,7 +10,6 @@
             <section class="vueExpe-description">
                 <h2>Informations détaillées :</h2>
                 <a href="/editerProfil.php" class="btn-edit-profil">
-                    <?php /* Le bouton a un fond clair (couleur d'accent) dans tous les thèmes : crayon foncé partout. */ ?>
                     <img src="/icons/pencil-noir.png" alt="crayon">
                     <span>Modifier le profil</span>
                 </a>

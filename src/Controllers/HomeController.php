@@ -174,7 +174,23 @@ class HomeController
             }
         }
 
-        $experimentations = $ownerId > 0 ? $model->allForOwner($ownerId) : [];
+        $experimentations = [];
+        try {
+            $experimentations = $ownerId > 0 ? $model->allForOwner($ownerId) : [];
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+            $error = 'Impossible de charger les expérimentations (base de données indisponible).';
+        }
+
+        if (Demo::enabled() && $experimentations === []) {
+            // la vue a besoin de statutExpe et des dates, absents des données de démo
+            $experimentations = array_map(static fn (array $e): array => $e + [
+                'statutExpe' => 'En cours',
+                'dateDebutExpe' => '2026-10-01 09:00:00',
+                'dateFinExpe' => '2026-12-01 18:00:00',
+            ], Demo::experimentations());
+        }
+        
         $search = trim($_GET['q'] ?? '');
         if ($search !== '') {
             $experimentations = array_values(array_filter(
@@ -210,13 +226,90 @@ class HomeController
             : null;
     }
 
-    public function inscriptions(): void
+    public function inscriptionsExpe(): void
     {
         if (!in_array('Participant', Authorization::rolesForCurrentUser(), true)) {
             Authorization::denyPageAccess();
             return;
         }
-        View::render('inscriptions', ['pageTitle' => 'S3 - Mes inscriptions']);
+
+        $model = new Inscription();
+        $idUtilisateur = (int) ($_SESSION['idUtilisateur'] ?? 0);
+        $idExpe = 0;
+        $creneaux = [];
+        $error = '';
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST')
+        {
+            $idExpe = (int) filter_var($_POST['idExpe'] ?? 0, FILTER_VALIDATE_INT);
+            $idCreneau = (int) filter_var($_POST['idCreneau'] ?? 0, FILTER_VALIDATE_INT);
+
+            if ($idExpe < 1 || $idUtilisateur < 1)
+                $error = 'Expérimentation invalide.';
+            else
+                if (Demo::enabled())
+                {
+                    // Mode démo : aucune connexion à la base
+                    if (Demo::estInscrit($idExpe))
+                        $error = 'Vous êtes déjà inscrit(e) à cette expérimentation.';
+                    else
+                        if ($idCreneau > 0)
+                        {
+                            if (Demo::inscrire($idExpe, $idCreneau))
+                            {
+                                header('Location: /inscriptionsExpe.php?ok=1');
+                                exit;
+                            }
+                            $error = 'Ce créneau n’existe pas pour cette expérimentation.';
+                        }
+                        else
+                            $creneaux = Demo::creneauxPourExpe($idExpe);
+                }
+                else
+                {
+                // Vraie base de données
+                try
+                {
+                    if ($model->existsForUserAndExpe($idUtilisateur, $idExpe))
+                        $error = 'Vous êtes déjà inscrit(e) à cette expérimentation.';
+                    else
+                        if ($idCreneau > 0)
+                        {
+                            $model->create($idUtilisateur, $idCreneau);
+                            header('Location: /inscriptionsExpe.php?ok=1');
+                            exit;
+                        }
+                        else
+                            $creneaux = $model->creneauxForExpe($idExpe);
+                }
+                catch (\Throwable $e)
+                {
+                    error_log($e->getMessage());
+                    $error = 'Impossible de contacter la base de données.';
+                }
+            }
+        }
+
+        $mesInscriptions = [];
+        if (Demo::enabled()) {
+            $mesInscriptions = Demo::mesInscriptions();
+        } else {
+            try {
+                $mesInscriptions = $model->listForUser($idUtilisateur);
+            } catch (\Throwable $e) {
+                error_log($e->getMessage());
+                $error = $error ?: 'Impossible de charger vos inscriptions.';
+            }
+        }
+
+        View::render('inscriptionsExpe', [
+            'pageTitle'       => 'S3 - Mes inscriptions',
+            'idExpe'          => $idExpe,
+            'creneaux'        => $creneaux,
+            'mesInscriptions' => $mesInscriptions,
+            'error'           => $error,
+            'success'         => isset($_GET['ok']),
+        ]);
     }
 
     public function utilisateurs(): void

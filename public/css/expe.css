@@ -165,4 +165,46 @@
   .expe-card-text p {
     max-width: none;
   }
-/*# sourceMappingURL=expe.css.map */
+}
+.expe-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+  gap: 16px;
+  align-items: start;
+}
+.expe-layout .gestion-expe {
+  margin-top: 0;
+}
+
+.expe-card.is-selected {
+  outline: 2px solid var(--s3-action);
+}
+
+.field--full {
+  grid-column: 1/-1;
+}
+
+a.save-button {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.delete-button {
+  padding: 10px 20px;
+  border: 1px solid #DC2626;
+  border-radius: 6px;
+  background: transparent;
+  color: #DC2626;
+  font-weight: 600;
+  cursor: pointer;
+}
+.delete-button:hover {
+  background: #DC2626;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .expe-layout {
+    grid-template-columns: 1fr;
+  }
+}/*# sourceMappingURL=expe.css.map */

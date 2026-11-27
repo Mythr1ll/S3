@@ -57,4 +57,57 @@ class Inscription
         $statement->execute();
         return $statement->fetchAll();
     }
+
+    public function listForUser(int $idUtilisateur): array
+    {
+        $statement = Database::getConnection()->prepare("
+            SELECT EXPERIMENTATION.idExpe, EXPERIMENTATION.nomExpe,
+                INSCRIPTION.statutIncription,
+                CRENEAU.dateDebutCreneau, CRENEAU.dateFinCreneau
+            FROM INSCRIPTION
+            JOIN CRENEAU ON CRENEAU.idCreneau = INSCRIPTION.idCreneau
+            JOIN EXPERIMENTATION ON EXPERIMENTATION.idExpe = CRENEAU.idExpe
+            WHERE INSCRIPTION.idUtilisateur = :idUtilisateur
+            ORDER BY CRENEAU.dateDebutCreneau
+        ");
+        $statement->execute(['idUtilisateur' => $idUtilisateur]);
+        return $statement->fetchAll();
+    }
+
+    public function create(int $idUtilisateur, int $idCreneau): int
+    {
+        $pdo = Database::getConnection();
+        $statement = $pdo->prepare("
+            INSERT INTO INSCRIPTION (idUtilisateur, idCreneau, statutIncription, dateInscription)
+            VALUES (:idUtilisateur, :idCreneau, 'En attente', NOW())
+        ");
+        $statement->execute([
+            'idUtilisateur' => $idUtilisateur,
+            'idCreneau'     => $idCreneau,
+        ]);
+        return (int) $pdo->lastInsertId();
+    }
+
+    // Pour empêcher quelqu'un de s'inscrire deux fois à la même expérimentation
+    public function existsForUserAndExpe(int $idUtilisateur, int $idExpe): bool
+    {
+        $statement = Database::getConnection()->prepare("
+            SELECT COUNT(*)
+            FROM INSCRIPTION
+            JOIN CRENEAU ON CRENEAU.idCreneau = INSCRIPTION.idCreneau
+            WHERE INSCRIPTION.idUtilisateur = :idUtilisateur
+            AND CRENEAU.idExpe = :idExpe
+        ");
+        $statement->execute(['idUtilisateur' => $idUtilisateur, 'idExpe' => $idExpe]);
+        return (int) $statement->fetchColumn() > 0;
+    }
+
+    public function creneauxForExpe(int $idExpe): array
+    {
+        $statement = Database::getConnection()->prepare("
+            SELECT * FROM CRENEAU WHERE idExpe = :idExpe
+        ");
+        $statement->execute(['idExpe' => $idExpe]);
+        return $statement->fetchAll();
+    }
 }

@@ -22,15 +22,16 @@ class Demo
     /** Simule un utilisateur connecté (à appeler après session_start()). */
     public static function boot(): void
     {
-        if (!self::enabled() || session_status() !== PHP_SESSION_ACTIVE) {
+        if (!self::enabled() || session_status() !== PHP_SESSION_ACTIVE)
             return;
-        }
 
         $rolesDemo = ['Participant', 'Enseignant-chercheur', 'Administrateur'];
 
-        if (isset($_GET['demoRole']) && in_array($_GET['demoRole'], $rolesDemo, true)) {
+        if (isset($_GET['demoRole']) && in_array($_GET['demoRole'], $rolesDemo, true))
             $_SESSION['roles'] = [$_GET['demoRole']];
-        }
+
+        if (isset($_GET['demoReset']))
+            unset($_SESSION['demoInscriptions']);
 
         $_SESSION['idUtilisateur']     ??= 1;
         $_SESSION['prenomUtilisateur'] ??= 'Michel';
@@ -48,6 +49,8 @@ class Demo
             ['idExpe' => 2, 'nomExpe' => 'Exp 2', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.', 'placesRestantes' => 5],
             // Complète et inscription refusée → masquée
             ['idExpe' => 3, 'nomExpe' => 'Exp 3', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.', 'placesRestantes' => 0],
+            // Places restantes, pas encore inscrit → permet de tester l'inscription
+            ['idExpe' => 4, 'nomExpe' => 'Exp 4', 'descExpe' => 'Lorem ipsum dolor sit amet consectetur adipiscing elit.', 'placesRestantes' => 8],
         ];
     }
 
@@ -55,9 +58,8 @@ class Demo
     public static function experimentation(int $idExpe): ?array
     {
         foreach (self::experimentations() as $expe) {
-            if ($expe['idExpe'] === $idExpe) {
+            if ($expe['idExpe'] === $idExpe)
                 return $expe;
-            }
         }
         return null;
     }
@@ -70,6 +72,77 @@ class Demo
             2 => ['statutIncription' => 'Acceptée'],
             3 => ['statutIncription' => 'Refusée'],
         ];
+    }
+
+    /** Créneaux avec dates, comme la table CRENEAU, pour la page d'inscription. */
+    public static function creneauxPourExpe(int $idExpe): array
+    {
+        $creneaux = [
+            ['idCreneau' => 1,  'idExpe' => 1, 'maxParticipantCreneau' => 10, 'dateDebutCreneau' => '2026-12-02 09:00:00', 'dateFinCreneau' => '2026-12-02 11:00:00'],
+            ['idCreneau' => 2,  'idExpe' => 2, 'maxParticipantCreneau' => 10, 'dateDebutCreneau' => '2026-12-03 14:00:00', 'dateFinCreneau' => '2026-12-03 16:00:00'],
+            ['idCreneau' => 11, 'idExpe' => 4, 'maxParticipantCreneau' => 8,  'dateDebutCreneau' => '2026-12-08 10:00:00', 'dateFinCreneau' => '2026-12-08 12:00:00'],
+            ['idCreneau' => 12, 'idExpe' => 4, 'maxParticipantCreneau' => 8,  'dateDebutCreneau' => '2026-12-10 14:00:00', 'dateFinCreneau' => '2026-12-10 16:00:00'],
+        ];
+
+        return array_values(array_filter(
+            $creneaux,
+            static fn (array $c): bool => $c['idExpe'] === $idExpe
+        ));
+    }
+
+    /** Inscrit si présent dans le jeu de démo ou inscrit pendant la session. */
+    public static function estInscrit(int $idExpe): bool
+    {
+        return isset(self::inscriptionsParExpe()[$idExpe])
+            || isset($_SESSION['demoInscriptions'][$idExpe]);
+    }
+
+    /** Enregistre l'inscription en session (pas en base). Vérifie que le créneau appartient bien à l'expé. */
+    public static function inscrire(int $idExpe, int $idCreneau): bool
+    {
+        foreach (self::creneauxPourExpe($idExpe) as $creneau) {
+            if ($creneau['idCreneau'] === $idCreneau) {
+                $_SESSION['demoInscriptions'][$idExpe] = $idCreneau;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static function mesInscriptions(): array
+    {
+        $liste = [];
+
+        // Inscriptions déjà présentes dans le jeu de démo
+        foreach (self::inscriptionsParExpe() as $idExpe => $ins) {
+            $creneau = self::creneauxPourExpe($idExpe)[0] ?? null;
+            $liste[] = [
+                'idExpe'           => $idExpe,
+                'nomExpe'          => self::experimentation($idExpe)['nomExpe'] ?? 'Exp ' . $idExpe,
+                'statutIncription' => $ins['statutIncription'],
+                'dateDebutCreneau' => $creneau['dateDebutCreneau'] ?? null,
+                'dateFinCreneau'   => $creneau['dateFinCreneau'] ?? null,
+            ];
+        }
+
+        // Inscriptions faites en cliquant sur « Choisir ce créneau »
+        foreach ($_SESSION['demoInscriptions'] ?? [] as $idExpe => $idCreneau) {
+            $creneau = null;
+            foreach (self::creneauxPourExpe($idExpe) as $c) {
+                if ($c['idCreneau'] === $idCreneau) {
+                    $creneau = $c;
+                }
+            }
+            $liste[] = [
+                'idExpe'           => $idExpe,
+                'nomExpe'          => self::experimentation($idExpe)['nomExpe'] ?? 'Exp ' . $idExpe,
+                'statutIncription' => 'En attente',
+                'dateDebutCreneau' => $creneau['dateDebutCreneau'] ?? null,
+                'dateFinCreneau'   => $creneau['dateFinCreneau'] ?? null,
+            ];
+        }
+
+        return $liste;
     }
 
     public static function membres(): array

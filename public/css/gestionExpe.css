@@ -115,12 +115,10 @@
     margin: 6px;
     padding: 6px;
   }
-
   .form-grid {
     grid-template-columns: 1fr;
   }
-
   .gestion-expe-detail-row {
     grid-template-columns: 120px 1fr;
   }
-}
+}/*# sourceMappingURL=gestionExpe.css.map */
