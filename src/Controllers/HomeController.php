@@ -607,11 +607,17 @@ class HomeController
         }
 
         $themes = ['light', 'catppuccin', 'gruvbox', 'dark'];
+        $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && $_SERVER['HTTP_X_REQUESTED_WITH'] === 'XMLHttpRequest';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $theme = $_POST['theme'] ?? '';
             if (in_array($theme, $themes, true)) {
                 $_SESSION['theme'] = $theme;
+            }
+            if ($isAjax) {
+                header('Content-Type: application/json');
+                echo json_encode(['success' => true, 'theme' => $theme]);
+                exit;
             }
             header('Location: /parametres.php');
             exit;

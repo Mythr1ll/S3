@@ -22,6 +22,12 @@ $currentPage = basename($_SERVER["PHP_SELF"]);
 </head>
 <body class="theme-<?= htmlspecialchars($_SESSION['theme'] ?? 'light') ?>">
 
+    <nav class="skip-links" aria-label="Liens d'évitement">
+        <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+        <a href="#header-nav" class="skip-link">Aller à la navigation principale</a>
+        <a href="#header-actions" class="skip-link">Aller aux actions utilisateur</a>
+    </nav>
+
 <?php
 $roles = $_SESSION['roles'] ?? [];
 $isParticipant = in_array('Participant', $roles, true);
@@ -45,7 +51,7 @@ if (isset($_SESSION['idUtilisateur'])) {
 <header class="site-header">
     <div class="header-inner">
 
-        <nav class="header-nav" aria-label="Navigation principale">
+        <nav class="header-nav" aria-label="Navigation principale" id="header-nav">
             <a href="/"
                class="<?= $currentPage === 'index.php' ? 'active' : '' ?>">
                 Accueil
@@ -95,7 +101,7 @@ if (isset($_SESSION['idUtilisateur'])) {
             <?php endif; ?>
         </nav>
 
-        <div class="header-actions">
+        <div class="header-actions" id="header-actions">
 
             <?php /* Chaque icône existe en 2 versions : .icon-light (foncée, thème clair) et
                      .icon-dark (blanche, tous les autres thèmes). Le choix est fait en CSS (header.scss). */ ?>
@@ -130,6 +136,14 @@ if (isset($_SESSION['idUtilisateur'])) {
                 <img class="icon-dark" src="/icons/calendrier-blanc.png" alt="calendrier">
             </button>
 
+            <button type="button" class="header-icon theme-toggle" aria-label="Basculer le thème"
+                    data-theme="<?= htmlspecialchars($_SESSION['theme'] ?? 'light') ?>">
+                <img class="icon-light theme-icon-sun" src="/icons/sun.svg" alt="soleil" style="display:none;">
+                <img class="icon-dark theme-icon-sun" src="/icons/sun-white.png" alt="soleil" style="display:none;">
+                <img class="icon-light theme-icon-moon" src="/icons/moon.svg" alt="lune">
+                <img class="icon-dark theme-icon-moon" src="/icons/moon-white.png" alt="lune">
+            </button>
+
             <a class="card-link" href="/profilUtilisateur.php">
                 <span class="header-username"><?= htmlspecialchars($_SESSION['prenomUtilisateur'] ?? 'Utilisateur') ?> <?= htmlspecialchars($_SESSION['nomUtilisateur'] ?? '') ?></span>
             </a>
@@ -153,12 +167,46 @@ if (isset($_SESSION['idUtilisateur'])) {
         var panel = document.getElementById('notifications-panel');
         if (!toggle || !panel) return;
 
+        var lastFocusedElement = null;
+        var focusableElementsSelector = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+        function getFocusableElements() {
+            return Array.from(panel.querySelectorAll(focusableElementsSelector)).filter(function (el) {
+                return el.offsetWidth > 0 || el.offsetHeight > 0;
+            });
+        }
+
         function setOpen(open) {
             toggle.setAttribute('aria-expanded', String(open));
             if (open) {
                 panel.removeAttribute('hidden');
+                lastFocusedElement = document.activeElement;
+                var focusable = getFocusableElements();
+                if (focusable.length > 0) {
+                    focusable[0].focus();
+                }
+                document.addEventListener('keydown', trapFocus);
             } else {
                 panel.setAttribute('hidden', '');
+                document.removeEventListener('keydown', trapFocus);
+                if (lastFocusedElement) {
+                    lastFocusedElement.focus();
+                }
+            }
+        }
+
+        function trapFocus(event) {
+            if (event.key !== 'Tab') return;
+            var focusable = getFocusableElements();
+            if (focusable.length === 0) return;
+            var first = focusable[0];
+            var last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
             }
         }
 
@@ -167,12 +215,122 @@ if (isset($_SESSION['idUtilisateur'])) {
             setOpen(panel.hasAttribute('hidden'));
         });
 
+        toggle.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                setOpen(panel.hasAttribute('hidden'));
+            } else if (event.key === 'Escape') {
+                setOpen(false);
+            }
+        });
+
         panel.addEventListener('click', function (event) {
             event.stopPropagation();
+        });
+
+        panel.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                setOpen(false);
+            }
         });
 
         document.addEventListener('click', function () {
             setOpen(false);
         });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !panel.hasAttribute('hidden')) {
+                setOpen(false);
+            }
+        });
+    })();
+    (function () {
+        var btn = document.querySelector('.theme-toggle');
+        if (!btn) return;
+
+        var sunIcons = btn.querySelectorAll('.theme-icon-sun');
+        var moonIcons = btn.querySelectorAll('.theme-icon-moon');
+        var currentTheme = btn.dataset.theme || 'light';
+        var isDark = currentTheme !== 'light' && currentTheme !== 'catppuccin';
+
+        function updateIcons() {
+            sunIcons.forEach(function (img) { img.style.display = isDark ? 'inline' : 'none'; });
+            moonIcons.forEach(function (img) { img.style.display = isDark ? 'none' : 'inline'; });
+            btn.setAttribute('aria-label', isDark ? 'Activer le mode clair' : 'Activer le mode sombre');
+        }
+
+        function applyTheme(theme) {
+            document.body.className = document.body.className.replace(/theme-\w+/, '');
+            document.body.classList.add('theme-' + theme);
+            btn.dataset.theme = theme;
+            currentTheme = theme;
+            isDark = theme !== 'light' && theme !== 'catppuccin';
+            updateIcons();
+        }
+
+        function toggleTheme() {
+            var nextTheme = isDark ? 'light' : 'dark';
+            applyTheme(nextTheme);
+
+            // Persist via fetch
+            fetch('/parametres.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: 'theme=' + encodeURIComponent(nextTheme)
+            }).catch(function () {
+               
+            });
+        }
+
+        updateIcons();
+
+        btn.addEventListener('click', toggleTheme);
+
+        btn.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleTheme();
+            }
+        });
+    })();
+
+    (function () {
+        document.addEventListener('keydown', function (event) {
+            if (event.altKey && !event.ctrlKey && !event.metaKey) {
+                if (event.key === 't' || event.key === 'T') {
+                    event.preventDefault();
+                    var themeBtn = document.querySelector('.theme-toggle');
+                    if (themeBtn) themeBtn.click();
+                } else if (event.key === 'n' || event.key === 'N') {
+                    event.preventDefault();
+                    var notifBtn = document.querySelector('.notification-toggle');
+                    if (notifBtn) notifBtn.click();
+                }
+            }
+        });
+    })();
+
+    (function () {
+        var body = document.body;
+        var hadKeyboardEvent = false;
+        var keyboardModalityWhitelist = ['Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Space', 'Escape', 'Home', 'End', 'PageUp', 'PageDown'];
+
+        function onKeydown(event) {
+            if (keyboardModalityWhitelist.indexOf(event.key) !== -1) {
+                hadKeyboardEvent = true;
+                body.classList.add('keyboard-nav');
+            }
+        }
+
+        function onMousedown() {
+            hadKeyboardEvent = false;
+            body.classList.remove('keyboard-nav');
+        }
+
+        document.addEventListener('keydown', onKeydown, true);
+        document.addEventListener('mousedown', onMousedown, true);
     })();
 </script>

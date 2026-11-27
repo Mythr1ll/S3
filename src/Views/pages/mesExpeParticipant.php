@@ -13,6 +13,7 @@ if (!function_exists('badgeStatut')) {
 }
 ?>
 <div class="expe-page">
+    <main id="main-content">
     <div class="expe-top">
         <h1>Mes expérimentations</h1>
         <div class="expe-actions">
@@ -44,4 +45,5 @@ if (!function_exists('badgeStatut')) {
             <p class="empty-state">Aucune expérimentation pour le moment.</p>
         <?php endif; ?>
     </div>
+    </main>
 </div>

@@ -3,7 +3,7 @@
 $pageTitle = "Mentions légales - LabExp";
 ?>
 
-<main class="legal-page">
+<main id="main-content" class="legal-page">
 
     <section class="legal-hero">
         <h1>Mentions légales</h1>

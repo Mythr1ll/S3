@@ -9,6 +9,111 @@ body {
   min-height: 100vh;
 }
 
+.skip-links {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+}
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--s3-accent);
+  color: var(--s3-on-accent);
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: top 0.2s, transform 0.2s;
+  z-index: 10001;
+}
+.skip-link:focus {
+  top: 16px;
+  transform: translateX(-50%);
+  outline: 3px solid var(--s3-accent-hover);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--s3-accent);
+  outline-offset: 2px;
+}
+
+.header-icon:focus-visible,
+.header-nav a:focus-visible,
+.card-link:focus-visible {
+  outline: 3px solid var(--s3-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.skip-link:focus-visible {
+  outline: 3px solid var(--s3-accent-hover);
+  outline-offset: 2px;
+}
+
+.notification-item:focus-visible {
+  outline: 3px solid var(--s3-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.vueExpe-tabs button:focus-visible {
+  outline: 3px solid var(--s3-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.expe-card:focus-visible,
+.expe-card:focus-within {
+  outline: 3px solid var(--s3-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.form-group input:focus-visible,
+.form-group textarea:focus-visible,
+.form-group select:focus-visible {
+  outline: 3px solid var(--s3-accent);
+  outline-offset: 2px;
+}
+
+.btn:focus-visible,
+.btn-outline:focus-visible,
+.btn-new:focus-visible,
+.btn-edit-profil:focus-visible,
+.form-profil .form-actions .btn-submit:focus-visible {
+  outline: 3px solid var(--s3-accent);
+  outline-offset: 2px;
+}
+
+.profil-edit-button:focus-visible,
+.profil-action:focus-visible {
+  outline: 3px solid var(--s3-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+body.keyboard-nav *:focus:not(:focus-visible) {
+  outline: none;
+}
+body.keyboard-nav *:focus-visible {
+  outline: 3px solid var(--s3-accent);
+  outline-offset: 2px;
+}
+
 .site-header {
   width: calc(100% - 24px);
   margin: 8px auto;
@@ -56,7 +161,6 @@ body {
   font-weight: bold;
 }
 
-/* Navigation */
 .header-nav {
   display: flex;
   align-items: center;
@@ -74,7 +178,6 @@ body {
   background: var(--s3-nav-hover);
 }
 
-/* Actions utilisateur */
 .header-actions {
   display: flex;
   align-items: center;
@@ -107,7 +210,6 @@ body {
   stroke: #B5838D;
 }
 
-/* Icônes : version foncée (thème clair) / version blanche (autres thèmes) */
 .icon-dark {
   display: none;
 }

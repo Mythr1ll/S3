@@ -3,7 +3,7 @@
 ?>
 
 <div class="expe-page">
-    <div class="home-main">
+    <main id="main-content" class="home-main">
             <div class="profil-avatar">
                 <?= strtoupper(substr($user['prenomUtilisateur'] ?? 'U', 0, 1) . substr($user['nomUtilisateur'] ?? '', 0, 1)) ?>
             </div>
@@ -38,5 +38,5 @@
                 <p><?= !empty($roles) ? htmlspecialchars(implode(', ', $roles)) : 'Aucun rôle attribué' ?></p>
             </section>
         </div>
-    </div>
+    </main>
 </div>

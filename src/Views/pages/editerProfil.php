@@ -4,7 +4,7 @@
 ?>
 
 <div class="expe-page">
-    <div class="home-main">
+    <main id="main-content" class="home-main">
         <div class="profil-header-section">
             <h2>Modifier mon profil :</h2>
             <a href="/profilUtilisateur.php" class="btn-edit-profil">Annuler</a>
@@ -58,5 +58,5 @@
                 <button type="submit" class="btn-submit">Enregistrer les modifications</button>
             </div>
         </form>
-    </div>
+    </main>
 </div>
