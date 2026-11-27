@@ -2,6 +2,11 @@
 /** @var int $idExpe */
 /** @var array|null $expe */
 /** @var array $documents */
+/** @var array $dossiers */
+/** @var array $dossierPath */
+/** @var int|null $idDossier */
+/** @var array $allTags */
+/** @var int|null $idTag */
 /** @var int $userId */
 /** @var array $roles */
 /** @var bool $isAdmin */
@@ -60,6 +65,17 @@ if (!function_exists('iconeDocument')) {
 }
 
 $currentPage = basename($_SERVER['PHP_SELF']);
+
+// Dossiers directs du dossier courant (ou racine)
+$dossiersEnfants = [];
+foreach ($dossiers as $d) {
+    $parent = $d['idDossierParent'] ?? null;
+    if ($idDossier === null && $parent === null) {
+        $dossiersEnfants[] = $d;
+    } elseif ($parent !== null && (int) $parent === $idDossier) {
+        $dossiersEnfants[] = $d;
+    }
+}
 ?>
 <div class="expe-page">
     <main id="main-content" class="home-main">
@@ -114,6 +130,31 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 <p class="feedback success" role="status"><?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?></p>
             <?php endif; ?>
 
+            <!-- Fil d'Ariane des dossiers -->
+            <section class="documents-breadcrumb">
+                <?php if ($idDossier !== null): ?>
+                    <form action="/documents.php" method="get" class="inline-form">
+                        <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
+                        <button type="submit" class="button-outline">↑ Dossier parent</button>
+                    </form>
+                <?php endif; ?>
+                <span class="breadcrumb-path">
+                    <?php foreach ($dossierPath as $i => $d): ?>
+                        <?php if ($i > 0): ?> › <?php endif; ?>
+                        <?php if ($i < count($dossierPath) - 1): ?>
+                            <a href="/documents.php?idExpe=<?= (int) $idExpe ?>&amp;idDossier=<?= (int) $d['idDossier'] ?>">
+                                <?= htmlspecialchars($d['nomDossier'], ENT_QUOTES, 'UTF-8') ?>
+                            </a>
+                        <?php else: ?>
+                            <strong><?= htmlspecialchars($d['nomDossier'], ENT_QUOTES, 'UTF-8') ?></strong>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                    <?php if (empty($dossierPath)): ?>
+                        <em>Racine</em>
+                    <?php endif; ?>
+                </span>
+            </section>
+
             <section class="documents">
                 <h2>Documents de l’expérimentation</h2>
 
@@ -131,12 +172,87 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                                 <input type="checkbox" name="visiblePourParticipant" value="1" checked>
                                 Visible pour les participants
                             </label>
+                            <label class="import-tags">
+                                Tags
+                                <input type="text" name="tags" placeholder="tag1, tag2, ..."
+                                       value="<?= htmlspecialchars($_POST['tags'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                            </label>
+                            <label class="import-dossier">
+                                Dossier
+                                <select name="idDossier">
+                                    <option value="">Racine</option>
+                                    <?php foreach ($dossiers as $d): ?>
+                                        <option value="<?= (int) $d['idDossier'] ?>" <?= ($idDossier !== null && (int) $d['idDossier'] === $idDossier) ? 'selected' : '' ?>>
+                                            <?= str_repeat('&nbsp;&nbsp;', max(0, substr_count($d['nomDossier'], ' '))) ?><?= htmlspecialchars($d['nomDossier'], ENT_QUOTES, 'UTF-8') ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </label>
                             <button type="submit" class="save-button">Importer</button>
                             <span class="import-hint">20 Mo maximum par fichier — tous types acceptés.</span>
                         </form>
                     </div>
+
+                    <div class="documents-dossier-form">
+                        <form action="/documents.php" method="post" class="import-form">
+                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                            <input type="hidden" name="action" value="createDossier">
+                            <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
+                            <input type="hidden" name="idDossier" value="<?= $idDossier !== null ? (int) $idDossier : '' ?>">
+                            <input type="text" name="nomDossier" placeholder="Nouveau dossier" required
+                                   value="<?= htmlspecialchars($_POST['nomDossier'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                            <button type="submit" class="save-button">Créer le dossier</button>
+                        </form>
+                    </div>
                 <?php endif; ?>
 
+                <!-- Filtre par tag -->
+                <?php if ($allTags !== []): ?>
+                    <div class="documents-tags">
+                        <span class="tag-label">Tags&nbsp;:</span>
+                        <a href="/documents.php?idExpe=<?= (int) $idExpe ?><?= $idDossier !== null ? '&amp;idDossier=' . (int) $idDossier : '' ?><?= $idTag !== null ? '' : '&amp;idTag=' ?>" class="tag <?= $idTag === null ? 'tag-active' : '' ?>">Tous</a>
+                        <?php foreach ($allTags as $tag): ?>
+                            <a href="/documents.php?idExpe=<?= (int) $idExpe ?><?= $idDossier !== null ? '&amp;idDossier=' . (int) $idDossier : '' ?>&amp;idTag=<?= (int) $tag['idTag'] ?>"
+                               class="tag <?= $idTag !== null && (int) $tag['idTag'] === $idTag ? 'tag-active' : '' ?>">
+                                <?= htmlspecialchars($tag['nomTag'], ENT_QUOTES, 'UTF-8') ?>
+                                <span class="tag-count">(<?= (int) $tag['nbDocs'] ?>)</span>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+
+                <!-- Sous-dossiers -->
+                <?php if ($dossiersEnfants !== []): ?>
+                    <div class="documents-dossiers">
+                        <h3>Dossiers</h3>
+                        <ul class="documents-tree">
+                            <?php foreach ($dossiersEnfants as $d): ?>
+                                <li class="document-item">
+                                    <div class="document-preview">
+                                        <span class="document-icone">📁</span>
+                                        <a class="document-lien" href="/documents.php?idExpe=<?= (int) $idExpe ?>&amp;idDossier=<?= (int) $d['idDossier'] ?>">
+                                            <?= htmlspecialchars($d['nomDossier'], ENT_QUOTES, 'UTF-8') ?>
+                                        </a>
+                                    </div>
+                                    <?php if ($canManage): ?>
+                                        <div class="document-actions">
+                                            <form action="/documents.php" method="post" class="inline-form"
+                                                onsubmit="return confirm('Supprimer ce dossier et son contenu ?');">
+                                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                                                <input type="hidden" name="action" value="deleteDossier">
+                                                <input type="hidden" name="idDossierDel" value="<?= (int) $d['idDossier'] ?>">
+                                                <input type="hidden" name="idExpe" value="<?= (int) $idExpe ?>">
+                                                <button type="submit" class="button-outline button-delete">Supprimer</button>
+                                            </form>
+                                        </div>
+                                    <?php endif; ?>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
+
+                <!-- Documents -->
                 <?php if ($documents !== []): ?>
                     <ul class="documents-tree">
                         <?php foreach ($documents as $document): ?>
@@ -149,6 +265,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                             $nom           = htmlspecialchars($document['nomDocument'], ENT_QUOTES, 'UTF-8');
                             $idDocument    = (int) $document['idDocument'];
                             $visible       = (int) $document['visiblePourParticipant'] === 1;
+                            $documentTags  = $documentModel->tagsForDocument($idDocument);
                             ?>
                             <li class="document-item">
                                 <div class="document-preview">
@@ -165,6 +282,15 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                                     <span class="document-visibilite <?= $visible ? 'document-visible' : 'document-cache' ?>">
                                         <?= $visible ? 'Visible participants' : 'Masqué aux participants' ?>
                                     </span>
+                                    <?php if ($documentTags !== []): ?>
+                                        <span class="document-tags">
+                                            <?php foreach ($documentTags as $t): ?>
+                                                <a href="/documents.php?idExpe=<?= (int) $idExpe ?><?= $idDossier !== null ? '&amp;idDossier=' . (int) $idDossier : '' ?>&amp;idTag=<?= (int) $t['idTag'] ?>" class="tag tag-small">
+                                                    <?= htmlspecialchars($t['nomTag'], ENT_QUOTES, 'UTF-8') ?>
+                                                </a>
+                                            <?php endforeach; ?>
+                                        </span>
+                                    <?php endif; ?>
                                 </div>
                                 <div class="document-actions">
                                     <?php if ($peutMasquer): ?>
@@ -192,8 +318,8 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                             </li>
                         <?php endforeach; ?>
                     </ul>
-                <?php else: ?>
-                    <p class="empty-state"><?= $canManage ? 'Aucun document importé pour le moment.' : 'Aucun document visible pour cette expérimentation.' ?></p>
+                <?php elseif ($dossiersEnfants === []): ?>
+                    <p class="empty-state"><?= $canManage ? 'Aucun document ni dossier importé pour le moment.' : 'Aucun document visible pour cette expérimentation.' ?></p>
                 <?php endif; ?>
             </section>
         <?php else: ?>

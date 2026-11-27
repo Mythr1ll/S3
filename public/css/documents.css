@@ -151,3 +151,125 @@
   margin-top: 16px;
   color: #666;
 }
+
+.documents-breadcrumb {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: #f4f4f5;
+  font-size: 0.9rem;
+}
+
+.documents-breadcrumb .button-outline {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.breadcrumb-path {
+  color: #333;
+}
+
+.breadcrumb-path a {
+  color: #2563EB;
+  text-decoration: underline;
+}
+
+.breadcrumb-path a:hover {
+  color: #1D4ED8;
+}
+
+.documents-import {
+  margin-bottom: 12px;
+}
+
+.import-tags,
+.import-dossier {
+  font-size: 0.9rem;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.import-tags input,
+.import-dossier select {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.documents-dossier-form {
+  margin-bottom: 16px;
+}
+
+.documents-dossier-form .import-form {
+  border-style: solid;
+  border-color: #ddd;
+  background-color: #fafafa;
+}
+
+.documents-dossiers h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #000000;
+}
+
+.documents-tags {
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.tag-label {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.tag {
+  font-size: 0.8rem;
+  padding: 3px 8px;
+  border: 1px solid #999;
+  border-radius: 10px;
+  color: #2563EB;
+  text-decoration: none;
+  background: #fff;
+}
+
+.tag:hover {
+  border-color: #2563EB;
+}
+
+.tag.tag-active {
+  background-color: #2563EB;
+  color: #fff;
+  border-color: #2563EB;
+}
+
+.tag-count {
+  font-size: 0.7rem;
+  margin-left: 4px;
+  opacity: 0.8;
+}
+
+.document-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tag-small {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border: 1px solid #999;
+  border-radius: 8px;
+  color: #666;
+  text-decoration: none;
+  background: #f4f4f5;
+}

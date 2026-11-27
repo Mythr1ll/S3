@@ -808,6 +808,11 @@ class HomeController
         $canManage = $isAdmin || ($isTeacher && $isOwner);
         $peutLire = $canManage || ($isParticipant && $isInscrit);
 
+        $idDossier = filter_var($_GET['idDossier'] ?? $_POST['idDossier'] ?? null, FILTER_VALIDATE_INT);
+        $idDossier = $idDossier === false ? null : $idDossier;
+        $idTag = filter_var($_GET['idTag'] ?? null, FILTER_VALIDATE_INT);
+        $idTag = $idTag === false ? null : $idTag;
+
         if (!$peutLire) {
             Authorization::denyPageAccess();
             return;
@@ -834,8 +839,42 @@ class HomeController
                         if (!$canManage) {
                             $error = 'Vous n’avez pas le droit d’importer des documents sur cette expérimentation.';
                         } else {
-                            $this->importerDocument($documentModel, $idExpe, $userId);
+                            $postedDossier = $_POST['idDossier'] ?? null;
+                            $postedDossier = $postedDossier === '' || $postedDossier === null ? null : (int) $postedDossier;
+                            $this->importerDocument($documentModel, $idExpe, $userId, $postedDossier, $_POST['tags'] ?? '');
                             $notice = 'Document importé.';
+                        }
+                    } elseif ($action === 'createDossier') {
+                        if (!$canManage) {
+                            $error = 'Vous n’avez pas le droit de créer un dossier.';
+                        } else {
+                            $nomDossier = trim($_POST['nomDossier'] ?? '');
+                            if ($nomDossier === '' || mb_strlen($nomDossier, 'UTF-8') > 100) {
+                                $error = 'Le nom du dossier est obligatoire et ne peut pas dépasser 100 caractères.';
+                            } else {
+                                try {
+                                    $documentModel->createDossier([
+                                        'nomDossier' => $nomDossier,
+                                        'idExpe' => $idExpe,
+                                        'idDossierParent' => $idDossier,
+                                    ], $userId);
+                                    $notice = 'Dossier créé.';
+                                } catch (\Throwable $e) {
+                                    error_log($e->getMessage());
+                                    $error = 'La création du dossier a échoué.';
+                                }
+                            }
+                        }
+                    } elseif ($action === 'deleteDossier') {
+                        if (!$canManage) {
+                            $error = 'Vous n’avez pas le droit de supprimer un dossier.';
+                        } else {
+                            $idDossierDel = (int) ($_POST['idDossierDel'] ?? 0);
+                            if (!$documentModel->deleteDossier($idDossierDel)) {
+                                $error = 'Le dossier est introuvable, non vide ou ne vous appartient pas.';
+                            } else {
+                                $notice = 'Dossier supprimé.';
+                            }
                         }
                     } elseif ($action === 'delete') {
                         if (!$canManage) {
@@ -881,15 +920,20 @@ class HomeController
             }
         }
 
-        $documents = $documentModel->documentsForExpe($idExpe, $userId, $roles, $canManage, $peutLire && !$canManage);
+        $documents = $documentModel->documentsForExpe($idExpe, $userId, $roles, $canManage, $peutLire && !$canManage, $idDossier, $idTag);
+
+        $dossiers = $documentModel->dossiersForExpe($idExpe);
+        $dossierPath = $idDossier !== null ? $documentModel->dossierPath($idDossier) : [];
+        $allTags = $documentModel->allTagsForExpe($idExpe);
 
         View::render('documents', compact(
-            'idExpe', 'expe', 'documents', 'userId', 'roles', 'isAdmin', 'isTeacher', 'isParticipant',
+            'idExpe', 'expe', 'documents', 'dossiers', 'dossierPath', 'idDossier', 'allTags', 'idTag', 'documentModel',
+            'userId', 'roles', 'isAdmin', 'isTeacher', 'isParticipant',
             'canManage', 'isOwner', 'isInscrit', 'csrfToken', 'error', 'notice'
         ) + ['pageCss' => 'documents.css']);
     }
 
-    private function importerDocument(Document $documentModel, int $idExpe, int $userId): void
+    private function importerDocument(Document $documentModel, int $idExpe, int $userId, $idDossier = null, string $tags = ''): void
     {
         $file = $_FILES['fichier'] ?? null;
         if (!$file || !is_uploaded_file($file['tmp_name'])) {
@@ -914,13 +958,16 @@ class HomeController
             throw new \RuntimeException('Échec de l’écriture du fichier.');
         }
 
+        // create() gère déjà sa propre transaction — ne pas l'emballer ici (évite "already an active transaction")
         $documentModel->create([
             'nomDocument' => $nomOriginal,
             'nomFichier' => $nomDisque,
             'typeMime' => $mime,
             'tailleFichier' => (int) $file['size'],
             'idExpe' => $idExpe,
+            'idDossier' => $idDossier,
             'visiblePourParticipant' => isset($_POST['visiblePourParticipant']) ? 1 : 0,
+            'tags' => array_filter(array_map('trim', explode(',', $tags))),
         ], $userId);
     }
 
