@@ -9,111 +9,6 @@ body {
   min-height: 100vh;
 }
 
-.skip-links {
-  position: absolute;
-  top: -100%;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10000;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 8px;
-}
-.skip-link {
-  position: absolute;
-  top: -100%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--s3-accent);
-  color: var(--s3-on-accent);
-  padding: 12px 24px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
-  white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transition: top 0.2s, transform 0.2s;
-  z-index: 10001;
-}
-.skip-link:focus {
-  top: 16px;
-  transform: translateX(-50%);
-  outline: 3px solid var(--s3-accent-hover);
-  outline-offset: 2px;
-}
-
-:focus:not(:focus-visible) {
-  outline: none;
-}
-:focus-visible {
-  outline: 3px solid var(--s3-accent);
-  outline-offset: 2px;
-}
-
-.header-icon:focus-visible,
-.header-nav a:focus-visible,
-.card-link:focus-visible {
-  outline: 3px solid var(--s3-accent);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-.skip-link:focus-visible {
-  outline: 3px solid var(--s3-accent-hover);
-  outline-offset: 2px;
-}
-
-.notification-item:focus-visible {
-  outline: 3px solid var(--s3-accent);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-.vueExpe-tabs button:focus-visible {
-  outline: 3px solid var(--s3-accent);
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
-.expe-card:focus-visible,
-.expe-card:focus-within {
-  outline: 3px solid var(--s3-accent);
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
-.form-group input:focus-visible,
-.form-group textarea:focus-visible,
-.form-group select:focus-visible {
-  outline: 3px solid var(--s3-accent);
-  outline-offset: 2px;
-}
-
-.btn:focus-visible,
-.btn-outline:focus-visible,
-.btn-new:focus-visible,
-.btn-edit-profil:focus-visible,
-.form-profil .form-actions .btn-submit:focus-visible {
-  outline: 3px solid var(--s3-accent);
-  outline-offset: 2px;
-}
-
-.profil-edit-button:focus-visible,
-.profil-action:focus-visible {
-  outline: 3px solid var(--s3-accent);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-body.keyboard-nav *:focus:not(:focus-visible) {
-  outline: none;
-}
-body.keyboard-nav *:focus-visible {
-  outline: 3px solid var(--s3-accent);
-  outline-offset: 2px;
-}
-
 .site-header {
   width: calc(100% - 24px);
   margin: 8px auto;
@@ -161,6 +56,7 @@ body.keyboard-nav *:focus-visible {
   font-weight: bold;
 }
 
+/* Navigation */
 .header-nav {
   display: flex;
   align-items: center;
@@ -178,6 +74,7 @@ body.keyboard-nav *:focus-visible {
   background: var(--s3-nav-hover);
 }
 
+/* Actions utilisateur */
 .header-actions {
   display: flex;
   align-items: center;
@@ -210,6 +107,7 @@ body.keyboard-nav *:focus-visible {
   stroke: #B5838D;
 }
 
+/* Icônes : version foncée (thème clair) / version blanche (autres thèmes) */
 .icon-dark {
   display: none;
 }
@@ -726,6 +624,130 @@ body:not(.theme-light) .icon-dark {
     max-width: none;
   }
 }
+.status--en-cours {
+  background-color: #2563EB;
+}
+
+.status--terminee {
+  background-color: #16A34A;
+}
+
+.status--stoppee {
+  background-color: #DC2626;
+}
+
+.gestion-expe {
+  margin-top: 16px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.gestion-expe h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  color: #000000;
+}
+
+.gestion-expe-details {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.gestion-expe-detail-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  border-bottom: 1px solid #E5C8CC;
+  padding-bottom: 8px;
+}
+
+.gestion-expe-detail-row dt {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.gestion-expe-detail-row dd {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #1a1a1a;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label,
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.save-button {
+  padding: 10px 20px;
+  background-color: #B5838D;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.save-button:hover {
+  background-color: #8F626D;
+}
+
+@media (max-width: 600px) {
+  .expe-page {
+    margin: 6px;
+    padding: 6px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .gestion-expe-detail-row {
+    grid-template-columns: 120px 1fr;
+  }
+}
 .legal-page {
   width: 100%;
   min-height: 100vh;
@@ -1033,6 +1055,78 @@ body:not(.theme-light) .icon-dark {
   .profil-field p {
     font-size: 11px;
     overflow-wrap: anywhere;
+  }
+}
+.participants-expe {
+  margin-top: 16px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  overflow-x: auto;
+}
+
+.participants-expe h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  color: #000000;
+}
+
+.participants-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.participants-table th,
+.participants-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #E5C8CC;
+}
+
+.participants-table th {
+  background-color: #F3F3F3;
+  font-weight: 600;
+  color: #1a1a1a;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.participants-table tr:last-child td {
+  border-bottom: none;
+}
+
+.participant-name {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.participant-email {
+  color: #666666;
+}
+
+.participant-date,
+.participant-retribution {
+  color: #1a1a1a;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .expe-page {
+    margin: 6px;
+    padding: 6px;
+  }
+  .participants-expe {
+    padding: 12px 16px;
   }
 }
 .inline-form {
