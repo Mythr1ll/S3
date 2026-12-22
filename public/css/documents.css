@@ -1,0 +1,275 @@
+.documents {
+  margin-top: 24px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.documents h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  color: #000000;
+}
+
+.import-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px dashed #bbb;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.import-visibility {
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: #1a1a1a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.import-visibility input {
+  cursor: pointer;
+}
+
+.import-hint {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.documents-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.document-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background-color: #fbfbfb;
+}
+
+.document-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.document-icone {
+  font-size: 1.5rem;
+}
+
+.document-lien {
+  color: #2563EB;
+  text-decoration: underline;
+  font-size: 0.95rem;
+}
+
+.document-lien:hover {
+  color: #1D4ED8;
+}
+
+.document-telecharger {
+  text-decoration: none;
+  color: #666;
+}
+
+.document-telecharger:hover {
+  color: #000000;
+}
+
+.document-meta {
+  font-size: 0.85rem;
+  color: #444;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.document-visibilite {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.document-visible {
+  background-color: #DCFCE7;
+  color: #166534;
+}
+
+.document-cache {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+
+.document-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.button-outline {
+  padding: 6px 12px;
+  border: 1px solid #999;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #1a1a1a;
+}
+
+.button-outline:hover {
+  background-color: #f0f0f0;
+}
+
+.button-delete {
+  border-color: #DC2626;
+  color: #DC2626;
+}
+
+.button-delete:hover {
+  background-color: #DC2626;
+  color: #ffffff;
+}
+
+.empty-state {
+  margin-top: 16px;
+  color: #666;
+}
+
+.documents-breadcrumb {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: #f4f4f5;
+  font-size: 0.9rem;
+}
+
+.documents-breadcrumb .button-outline {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.breadcrumb-path {
+  color: #333;
+}
+
+.breadcrumb-path a {
+  color: #2563EB;
+  text-decoration: underline;
+}
+
+.breadcrumb-path a:hover {
+  color: #1D4ED8;
+}
+
+.documents-import {
+  margin-bottom: 12px;
+}
+
+.import-tags,
+.import-dossier {
+  font-size: 0.9rem;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.import-tags input,
+.import-dossier select {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.documents-dossier-form {
+  margin-bottom: 16px;
+}
+
+.documents-dossier-form .import-form {
+  border-style: solid;
+  border-color: #ddd;
+  background-color: #fafafa;
+}
+
+.documents-dossiers h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #000000;
+}
+
+.documents-tags {
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.tag-label {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.tag {
+  font-size: 0.8rem;
+  padding: 3px 8px;
+  border: 1px solid #999;
+  border-radius: 10px;
+  color: #2563EB;
+  text-decoration: none;
+  background: #fff;
+}
+
+.tag:hover {
+  border-color: #2563EB;
+}
+
+.tag.tag-active {
+  background-color: #2563EB;
+  color: #fff;
+  border-color: #2563EB;
+}
+
+.tag-count {
+  font-size: 0.7rem;
+  margin-left: 4px;
+  opacity: 0.8;
+}
+
+.document-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tag-small {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border: 1px solid #999;
+  border-radius: 8px;
+  color: #666;
+  text-decoration: none;
+  background: #f4f4f5;
+}

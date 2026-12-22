@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Core\View;
 use App\Core\Authorization;
 use App\Core\Demo;
+use App\Models\Document;
 use App\Models\Experimentation;
 use App\Models\Notification;
 use App\Models\Inscription;
@@ -348,6 +349,108 @@ class HomeController
     public function mentionsLegal(): void
     {
         View::render('mentionslegal', ['pageTitle' => 'Mentions légales']);
+    }
+
+    public function planning(): void
+    {
+        if (!Authorization::isAuthenticated()) {
+            header('Location: /signin.php');
+            exit;
+        }
+
+        $monthParam = $_GET['month'] ?? date('Y-m');
+        $month = \DateTime::createFromFormat('Y-m', $monthParam);
+        if (!$month) {
+            $month = new \DateTime('first day of this month');
+        } else {
+            $month = $month->modify('first day of this month');
+        }
+
+        $weekDays = [];
+        $locale = \App\Core\I18n::getCurrentLocale();
+        $formatter = new \IntlDateFormatter(
+            $locale === 'fr' ? 'fr_FR' : 'en_US',
+            \IntlDateFormatter::NONE,
+            \IntlDateFormatter::NONE,
+            null,
+            null,
+            'EEEE'
+        );
+
+        for ($i = 1; $i <= 7; $i++) {
+            $day = clone $month;
+            $day->modify('monday this week')->modify('+' . ($i - 1) . ' days');
+            $weekDays[] = mb_strtoupper($formatter->format($day));
+        }
+
+        $startOfMonth = clone $month;
+        $endOfMonth = clone $month;
+        $endOfMonth->modify('last day of this month')->modify('+6 days');
+        $startOfCalendar = clone $startOfMonth;
+        $startOfCalendar->modify('monday this week');
+
+        $calendarDays = [];
+        $current = clone $startOfCalendar;
+        $today = new \DateTime('today');
+        $today->setTime(0, 0, 0);
+
+        $events = $this->getEventsForMonth($month);
+
+        while ($current <= $endOfMonth) {
+            $isCurrentMonth = $current->format('Y-m') === $month->format('Y-m');
+            $isToday = $current->format('Y-m-d') === $today->format('Y-m-d');
+            $dayEvents = $events[$current->format('Y-m-d')] ?? [];
+
+            $calendarDays[] = [
+                'day' => (int) $current->format('d'),
+                'label' => $current->format('Y-m-d'),
+                'isCurrentMonth' => $isCurrentMonth,
+                'isToday' => $isToday,
+                'events' => $dayEvents,
+            ];
+            $current->modify('+1 day');
+        }
+
+        View::render('planning', [
+            'pageTitle' => __t('nav.calendar'),
+            'currentMonth' => $month->format('Y-m'),
+            'weekDays' => $weekDays,
+            'calendarDays' => $calendarDays,
+            'pageCss' => 'Planning.css',
+        ]);
+    }
+
+    private function getEventsForMonth(\DateTime $month): array
+    {
+        $events = [];
+        $userId = (int) ($_SESSION['idUtilisateur'] ?? 0);
+
+        try {
+            $inscriptions = (new \App\Models\Inscription())->allForUser($userId);
+            foreach ($inscriptions as $inscription) {
+                $expe = (new \App\Models\Experimentation())->findById((int) $inscription['idExpe']);
+                if ($expe && !empty($expe['dateDebutExpe']) && !empty($expe['dateFinExpe'])) {
+                    $start = new \DateTime($expe['dateDebutExpe']);
+                    $end = new \DateTime($expe['dateFinExpe']);
+                    $current = clone $start;
+                    while ($current <= $end) {
+                        $key = $current->format('Y-m-d');
+                        if (!isset($events[$key])) {
+                            $events[$key] = [];
+                        }
+                        $events[$key][] = [
+                            'title' => $expe['nomExpe'],
+                            'time' => $current->format('H:i'),
+                        ];
+                        $current->modify('+1 day');
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+        }
+
+        return $events;
     }
 
     public function mesExpeParticipant(): void
@@ -700,11 +803,32 @@ class HomeController
         }
 
         $themes = ['light', 'catppuccin', 'gruvbox', 'dark'];
+        $locales = \App\Core\I18n::getAvailableLocales();
+        $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && $_SERVER['HTTP_X_REQUESTED_WITH'] === 'XMLHttpRequest';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $theme = $_POST['theme'] ?? '';
+            $locale = $_POST['locale'] ?? '';
+
+            $changed = false;
             if (in_array($theme, $themes, true)) {
                 $_SESSION['theme'] = $theme;
+                $changed = true;
+            }
+            if (array_key_exists($locale, $locales)) {
+                $_SESSION['locale'] = $locale;
+                \App\Core\I18n::setLocale($locale);
+                $changed = true;
+            }
+
+            if ($isAjax) {
+                header('Content-Type: application/json');
+                echo json_encode([
+                    'success' => $changed,
+                    'theme' => $_SESSION['theme'] ?? 'light',
+                    'locale' => $_SESSION['locale'] ?? 'fr',
+                ]);
+                exit;
             }
             header('Location: /parametres.php');
             exit;
@@ -714,6 +838,8 @@ class HomeController
             'pageTitle' => 'Paramètres',
             'theme'     => $_SESSION['theme'] ?? 'light',
             'themes'    => $themes,
+            'locale'    => $_SESSION['locale'] ?? 'fr',
+            'locales'   => $locales,
         ]);
     }
 
@@ -836,6 +962,448 @@ class HomeController
             'idExpe'      => $idExpe,
             'expe'        => $expe,
             'participants' => $participants,
+        ]);
+    }
+
+    public function documents(): void
+    {
+        if (!Authorization::isAuthenticated()) {
+            header('Location: /signin.php');
+            exit;
+        }
+
+        $rawId = $_GET['idExpe'] ?? $_POST['idExpe'] ?? $_SESSION['idExpeCourante'] ?? null;
+        $idExpe = filter_var($rawId, FILTER_VALIDATE_INT);
+
+        if ($idExpe === false || $idExpe < 1) {
+            header('Location: /mesExpeParticipant.php');
+            exit;
+        }
+
+        $_SESSION['idExpeCourante'] = $idExpe;
+
+        $userId = (int) ($_SESSION['idUtilisateur'] ?? 0);
+        $roles = Authorization::rolesForCurrentUser();
+        $isAdmin = in_array('Administrateur', $roles, true);
+        $isTeacher = in_array('Enseignant-chercheur', $roles, true);
+        $isParticipant = in_array('Participant', $roles, true);
+
+        $documentModel = new Document();
+        $expeModel = new Experimentation();
+        $inscriptionModel = new Inscription();
+
+        $expe = null;
+        $isOwner = false;
+        $isInscrit = false;
+        $error = '';
+        $notice = '';
+
+        try {
+            $expe = $expeModel->findById($idExpe);
+            if ($expe === false || $expe === null) {
+                $error = 'Expérimentation introuvable.';
+            } elseif ($isTeacher) {
+                $isOwner = $expeModel->findForOwner($idExpe, $userId) !== false;
+            } elseif ($isParticipant) {
+                foreach ($inscriptionModel->allForUser($userId) as $inscription) {
+                    if ((int) ($inscription['idExpe'] ?? 0) === $idExpe) {
+                        $isInscrit = true;
+                        break;
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+            $error = 'Erreur lors du chargement de l’expérimentation.';
+        }
+
+        $canManage = $isAdmin || ($isTeacher && $isOwner);
+        $peutLire = $canManage || ($isParticipant && $isInscrit);
+
+        $idDossier = filter_var($_GET['idDossier'] ?? $_POST['idDossier'] ?? null, FILTER_VALIDATE_INT);
+        $idDossier = $idDossier === false ? null : $idDossier;
+        $idTag = filter_var($_GET['idTag'] ?? null, FILTER_VALIDATE_INT);
+        $idTag = $idTag === false ? null : $idTag;
+
+        if (!$peutLire) {
+            Authorization::denyPageAccess();
+            return;
+        }
+
+        if (isset($_GET['id'], $_GET['download']) || isset($_GET['id'], $_GET['preview'])) {
+            $this->servirDocument($documentModel, $idExpe, $peutLire, $isAdmin, $isTeacher, $isParticipant, $isInscrit, $isOwner);
+            return;
+        }
+
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+        $csrfToken = $_SESSION['csrf_token'];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $postedToken = $_POST['csrf_token'] ?? '';
+            if (!is_string($postedToken) || !hash_equals($csrfToken, $postedToken)) {
+                $error = 'Votre session a expiré. Rechargez la page et réessayez.';
+            } else {
+                $action = $_POST['action'] ?? '';
+                try {
+                    if ($action === 'upload') {
+                        if (!$canManage) {
+                            $error = 'Vous n’avez pas le droit d’importer des documents sur cette expérimentation.';
+                        } else {
+                            $postedDossier = $_POST['idDossier'] ?? null;
+                            $postedDossier = $postedDossier === '' || $postedDossier === null ? null : (int) $postedDossier;
+                            $this->importerDocument($documentModel, $idExpe, $userId, $postedDossier, $_POST['tags'] ?? '');
+                            $notice = 'Document importé.';
+                        }
+                    } elseif ($action === 'createDossier') {
+                        if (!$canManage) {
+                            $error = 'Vous n’avez pas le droit de créer un dossier.';
+                        } else {
+                            $nomDossier = trim($_POST['nomDossier'] ?? '');
+                            if ($nomDossier === '' || mb_strlen($nomDossier, 'UTF-8') > 100) {
+                                $error = 'Le nom du dossier est obligatoire et ne peut pas dépasser 100 caractères.';
+                            } else {
+                                try {
+                                    $documentModel->createDossier([
+                                        'nomDossier' => $nomDossier,
+                                        'idExpe' => $idExpe,
+                                        'idDossierParent' => $idDossier,
+                                    ], $userId);
+                                    $notice = 'Dossier créé.';
+                                } catch (\Throwable $e) {
+                                    error_log($e->getMessage());
+                                    $error = 'La création du dossier a échoué.';
+                                }
+                            }
+                        }
+                    } elseif ($action === 'deleteDossier') {
+                        if (!$canManage) {
+                            $error = 'Vous n’avez pas le droit de supprimer un dossier.';
+                        } else {
+                            $idDossierDel = (int) ($_POST['idDossierDel'] ?? 0);
+                            if (!$documentModel->deleteDossier($idDossierDel)) {
+                                $error = 'Le dossier est introuvable, non vide ou ne vous appartient pas.';
+                            } else {
+                                $notice = 'Dossier supprimé.';
+                            }
+                        }
+                    } elseif ($action === 'delete') {
+                        if (!$canManage) {
+                            $error = 'Vous n’avez pas le droit de supprimer ce document.';
+                        } else {
+                            $idDocument = (int) ($_POST['idDocument'] ?? 0);
+                            $document = $documentModel->find($idDocument);
+                            if (!$document || (int) $document['idExpe'] !== $idExpe) {
+                                $error = 'Ce document est introuvable.';
+                            } elseif (!$isAdmin && ((int) $document['idUtilisateur'] !== $userId || !$isOwner)) {
+                                $error = 'Vous ne pouvez supprimer que vos propres documents.';
+                            } else {
+                                $chemin = $documentModel->filePath((int) $idExpe, $document['nomFichier']);
+                                if (is_file($chemin)) {
+                                    @unlink($chemin);
+                                }
+                                $documentModel->delete($idDocument);
+                                $notice = 'Document supprimé.';
+                            }
+                        }
+                    } elseif ($action === 'visibility') {
+                        if (!$canManage) {
+                            $error = 'Vous n’avez pas le droit de modifier la visibilité de ce document.';
+                        } else {
+                            $idDocument = (int) ($_POST['idDocument'] ?? 0);
+                            $visible = (int) ($_POST['visible'] ?? 0) === 1;
+                            $document = $documentModel->find($idDocument);
+                            if (!$document || (int) $document['idExpe'] !== $idExpe) {
+                                $error = 'Ce document est introuvable.';
+                            } elseif (!$documentModel->setVisibility($idDocument, $visible)) {
+                                $error = 'La visibilité n’a pas pu être modifiée.';
+                            } else {
+                                $notice = 'Visibilité mise à jour.';
+                            }
+                        }
+                    } else {
+                        $error = 'Action non reconnue.';
+                    }
+                } catch (\Throwable $e) {
+                    error_log($e->getMessage());
+                    $error = 'L’action a échoué. Réessayez.';
+                }
+            }
+        }
+
+        $documents = $documentModel->documentsForExpe($idExpe, $userId, $roles, $canManage, $peutLire && !$canManage, $idDossier, $idTag);
+
+        $dossiers = $documentModel->dossiersForExpe($idExpe);
+        $dossierPath = $idDossier !== null ? $documentModel->dossierPath($idDossier) : [];
+        $allTags = $documentModel->allTagsForExpe($idExpe);
+
+        View::render('documents', compact(
+            'idExpe', 'expe', 'documents', 'dossiers', 'dossierPath', 'idDossier', 'allTags', 'idTag', 'documentModel',
+            'userId', 'roles', 'isAdmin', 'isTeacher', 'isParticipant',
+            'canManage', 'isOwner', 'isInscrit', 'csrfToken', 'error', 'notice'
+        ) + ['pageCss' => 'documents.css']);
+    }
+
+    private function importerDocument(Document $documentModel, int $idExpe, int $userId, $idDossier = null, string $tags = ''): void
+    {
+        $file = $_FILES['fichier'] ?? null;
+        if (!$file || !is_uploaded_file($file['tmp_name'])) {
+            throw new \RuntimeException('Aucun fichier reçu.');
+        }
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            throw new \RuntimeException('Erreur lors de l’importation du fichier.');
+        }
+        if ($file['size'] > Document::MAX_SIZE) {
+            throw new \RuntimeException('Le fichier est trop lourd (20 Mo maximum).');
+        }
+
+        $mime = mime_content_type($file['tmp_name']);
+        $nomOriginal = basename($file['name']);
+        $nomDisque = bin2hex(random_bytes(6)) . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $nomOriginal);
+        $directory = $documentModel->storageDir() . '/' . $idExpe;
+        if (!is_dir($directory) && !@mkdir($directory, 0770, true) && !is_dir($directory)) {
+            throw new \RuntimeException('Impossible de créer le dossier de stockage.');
+        }
+        $destination = $directory . '/' . $nomDisque;
+        if (!move_uploaded_file($file['tmp_name'], $destination)) {
+            throw new \RuntimeException('Échec de l’écriture du fichier.');
+        }
+
+        // create() gère déjà sa propre transaction — ne pas l'emballer ici (évite "already an active transaction")
+        $documentModel->create([
+            'nomDocument' => $nomOriginal,
+            'nomFichier' => $nomDisque,
+            'typeMime' => $mime,
+            'tailleFichier' => (int) $file['size'],
+            'idExpe' => $idExpe,
+            'idDossier' => $idDossier,
+            'visiblePourParticipant' => isset($_POST['visiblePourParticipant']) ? 1 : 0,
+            'tags' => array_filter(array_map('trim', explode(',', $tags))),
+        ], $userId);
+    }
+
+    private function servirDocument(Document $documentModel, int $idExpe, bool $peutLire, bool $isAdmin, bool $isTeacher, bool $isParticipant, bool $isInscrit, bool $isOwner): void
+    {
+        $idDocument = (int) ($_GET['id'] ?? 0);
+        $document = $documentModel->find($idDocument);
+
+        if (!$document || (int) $document['idExpe'] !== $idExpe) {
+            http_response_code(404);
+            echo 'Document introuvable.';
+            return;
+        }
+
+        $autorise = $peutLire
+            && ($isAdmin || !$isParticipant || ((int) $document['visiblePourParticipant'] === 1 && $isInscrit));
+
+        if (!$autorise) {
+            http_response_code(403);
+            echo 'Accès interdit.';
+            return;
+        }
+
+        $chemin = $documentModel->filePath((int) $idExpe, $document['nomFichier']);
+        if (!is_file($chemin)) {
+            http_response_code(404);
+            echo 'Fichier introuvable sur le serveur.';
+            return;
+        }
+
+        $nom = str_replace(['"', "\r", "\n"], '', $document['nomDocument']);
+        header('Content-Type: ' . $document['typeMime']);
+        header('Content-Disposition: ' . (isset($_GET['download']) ? 'attachment' : 'inline') . '; filename="' . $nom . '"');
+        header('Content-Length: ' . $document['tailleFichier']);
+        header('Cache-Control: private, max-age=0');
+        readfile($chemin);
+        exit;
+    }
+
+    // =========================================================================
+    // CONSENTEMENT (RGPD)
+    // =========================================================================
+
+    public function consentement(): void
+    {
+        if (!Authorization::isAuthenticated()) {
+            header('Location: /signin.php');
+            exit;
+        }
+
+        $rawId = $_GET['idExpe'] ?? $_POST['idExpe'] ?? $_SESSION['idExpeCourante'] ?? null;
+        $idExpe = filter_var($rawId, FILTER_VALIDATE_INT);
+
+        if ($idExpe === false || $idExpe < 1) {
+            header('Location: /mesExpeParticipant.php');
+            exit;
+        }
+
+        $_SESSION['idExpeCourante'] = $idExpe;
+
+        $userId = (int) ($_SESSION['idUtilisateur'] ?? 0);
+        $roles = Authorization::rolesForCurrentUser();
+        $isParticipant = in_array('Participant', $roles, true);
+        $isTeacher = in_array('Enseignant-chercheur', $roles, true);
+        $isAdmin = in_array('Administrateur', $roles, true);
+
+        $consentementModel = new \App\Models\Consentement();
+        $expeModel = new \App\Models\Experimentation();
+        $inscriptionModel = new \App\Models\Inscription();
+
+        $expe = null;
+        $isOwner = false;
+        $isInscrit = false;
+        $error = '';
+        $notice = '';
+
+        try {
+            $expe = $expeModel->findById($idExpe);
+            if (!$expe) {
+                $error = 'Expérimentation introuvable.';
+            } elseif ($isTeacher) {
+                $isOwner = $expeModel->findForOwner($idExpe, $userId) !== false;
+            } elseif ($isParticipant) {
+                foreach ($inscriptionModel->allForUser($userId) as $inscription) {
+                    if ((int) ($inscription['idExpe'] ?? 0) === $idExpe) {
+                        $isInscrit = true;
+                        break;
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+            $error = 'Erreur lors du chargement de l\'expérimentation.';
+        }
+
+        // Participant can view/sign if registered, Teacher can view if owner
+        $peutVoir = $isAdmin || ($isTeacher && $isOwner) || ($isParticipant && $isInscrit);
+        $peutSigner = $isParticipant && $isInscrit;
+
+        if (!$peutVoir) {
+            Authorization::denyPageAccess();
+            return;
+        }
+
+        // Get existing consentement
+        $consentement = null;
+        try {
+            $consentement = $consentementModel->findByExpeAndUser($idExpe, $userId);
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+        }
+
+        // Handle consent submission (participant only)
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $peutSigner) {
+            if (empty($_SESSION['csrf_token'])) {
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+            }
+            $csrfToken = $_SESSION['csrf_token'];
+            $postedToken = $_POST['csrf_token'] ?? '';
+
+            if (!is_string($postedToken) || !hash_equals($csrfToken, $postedToken)) {
+                $error = 'Votre session a expiré. Rechargez la page et réessayez.';
+            } else {
+                $action = $_POST['action'] ?? '';
+                if ($action === 'signer') {
+                    $accepte = isset($_POST['accepte']) && $_POST['accepte'] === '1';
+                    try {
+                        if ($consentement) {
+                            $consentementModel->update((int) $consentement['idConsentement'], $accepte);
+                        } else {
+                            $consentementModel->create($idExpe, $userId, $accepte);
+                        }
+                        $notice = $accepte ? __t('consent.signed') : 'Consentement refusé.';
+                        $consentement = ['statutConsentement' => $accepte ? 1 : 0, 'dateConsentement' => date('Y-m-d H:i:s')];
+                    } catch (\Throwable $e) {
+                        error_log($e->getMessage());
+                        $error = 'L\'enregistrement du consentement a échoué.';
+                    }
+                }
+            }
+        }
+
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+        $csrfToken = $_SESSION['csrf_token'];
+
+        View::render('consentement', [
+            'pageTitle' => __t('consent.title'),
+            'idExpe' => $idExpe,
+            'expe' => $expe,
+            'consentement' => $consentement,
+            'peutSigner' => $peutSigner,
+            'csrfToken' => $csrfToken,
+            'error' => $error,
+            'notice' => $notice,
+            'isTeacher' => $isTeacher && $isOwner,
+        ]);
+    }
+
+    public function consentementsExpe(): void
+    {
+        if (!in_array('Enseignant-chercheur', Authorization::rolesForCurrentUser(), true)) {
+            Authorization::denyPageAccess();
+            return;
+        }
+
+        $rawId = $_GET['idExpe'] ?? $_POST['idExpe'] ?? $_SESSION['idExpeCourante'] ?? null;
+        $idExpe = filter_var($rawId, FILTER_VALIDATE_INT);
+
+        if ($idExpe === false || $idExpe < 1) {
+            header('Location: /experimentations.php');
+            exit;
+        }
+
+        $_SESSION['idExpeCourante'] = $idExpe;
+
+        $userId = (int) ($_SESSION['idUtilisateur'] ?? 0);
+        $consentementModel = new \App\Models\Consentement();
+        $expeModel = new \App\Models\Experimentation();
+
+        $expe = null;
+        $isOwner = false;
+        $error = '';
+
+        try {
+            $expe = $expeModel->findById($idExpe);
+            if (!$expe) {
+                $error = 'Expérimentation introuvable.';
+            } else {
+                $isOwner = $expeModel->findForOwner($idExpe, $userId) !== false;
+            }
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+            $error = 'Erreur lors du chargement de l\'expérimentation.';
+        }
+
+        if (!$isOwner) {
+            Authorization::denyPageAccess();
+            return;
+        }
+
+        $consentements = [];
+        try {
+            $consentements = $consentementModel->findByExpe($idExpe);
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+        }
+
+        // Get all registered participants for this experiment
+        $inscrits = [];
+        try {
+            $inscrits = (new \App\Models\Inscription())->allForExpe($idExpe);
+        } catch (\Throwable $e) {
+            error_log($e->getMessage());
+        }
+
+        View::render('consentementsExpe', [
+            'pageTitle' => 'Consentements - ' . ($expe['nomExpe'] ?? ''),
+            'idExpe' => $idExpe,
+            'expe' => $expe,
+            'consentements' => $consentements,
+            'inscrits' => $inscrits,
+            'error' => $error,
         ]);
     }
 }

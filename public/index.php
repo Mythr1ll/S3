@@ -24,6 +24,7 @@ use App\Controllers\ApiUserController;
 use App\Controllers\AuthController;
 use App\Controllers\HomeController;
 use App\Core\Router;
+use App\Core\I18n;
 
 if (parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) !== '/adminer.php') {
     session_start();
@@ -31,6 +32,9 @@ if (parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) !== '/adminer.php') {
 
 // Mode démo local (actif seulement si le fichier ".demo" existe à la racine) : voir src/Core/Demo.php
 \App\Core\Demo::boot();
+
+// Initialize i18n (language) - after session_start
+I18n::init();
 
 $router = new Router();
 
@@ -73,9 +77,16 @@ $router->get('/logout.php', [AuthController::class, 'signout']);
 $router->get('/parametres.php', [HomeController::class, 'parametres']);
 $router->post('/parametres.php', [HomeController::class, 'parametres']);
 $router->get('/mentionslegal.php', [HomeController::class, 'mentionsLegal']);
+$router->get('/planning.php', [HomeController::class, 'planning']);
 $router->get('/gestionExpe.php', [HomeController::class, 'gestionExpe']);
 $router->post('/gestionExpe.php', [HomeController::class, 'gestionExpe']);
 $router->get('/participantsExpe.php', [HomeController::class, 'participantsExpe']);
 $router->post('/participantsExpe.php', [HomeController::class, 'participantsExpe']);
+$router->get('/documents.php', [HomeController::class, 'documents']);
+$router->post('/documents.php', [HomeController::class, 'documents']);
+
+$router->get('/consentement.php', [HomeController::class, 'consentement']);
+$router->post('/consentement.php', [HomeController::class, 'consentement']);
+$router->get('/consentementsExpe.php', [HomeController::class, 'consentementsExpe']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
