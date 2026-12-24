@@ -20,6 +20,8 @@ spl_autoload_register(function (string $class): void {
     }
 });
 
+require_once __DIR__ . '/../src/Core/helpers.php';
+
 use App\Controllers\ApiUserController;
 use App\Controllers\AuthController;
 use App\Controllers\HomeController;
@@ -69,6 +71,10 @@ $router->post('/api/users', [ApiUserController::class, 'handle']);
 $router->put('/api/users', [ApiUserController::class, 'handle']);
 $router->delete('/api/users', [ApiUserController::class, 'handle']);
 
+$router->get('/inscriptions.php', static function (): void {
+    header('Location: /inscriptionsExpe.php', true, 301);
+    exit;
+});
 $router->get('/inscriptionsExpe.php', [HomeController::class, 'inscriptionsExpe']);
 $router->post('/inscriptionsExpe.php', [HomeController::class, 'inscriptionsExpe']);
 $router->get('/utilisateurs.php', [HomeController::class, 'utilisateurs']);
