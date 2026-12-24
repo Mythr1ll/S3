@@ -1,0 +1,30 @@
+.creneau-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--s3-surface);
+  color: var(--s3-surface-text);
+}
+.creneau-item p {
+  margin: 0;
+}
+
+.inscriptions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.inscriptions-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--s3-item-bg);
+  border: 1px solid var(--s3-item-border);
+}/*# sourceMappingURL=inscriptionExpe.css.map */

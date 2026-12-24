@@ -2,7 +2,9 @@
 /** @var array $experimentations */
 /** @var array $notifications */
 /** @var array $inscriptions */
+/** @var string $csrfToken */
 $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
+$expesDejaInscrit = array_map('intval', array_column($inscriptions, 'idExpe'));
 ?>
 <div class="home-page">
     <main id="main-content" class="home-main">
@@ -14,8 +16,9 @@ $isParticipant = in_array('Participant', $_SESSION['roles'] ?? [], true);
                         <h2><?= htmlspecialchars($expe['nomExpe']) ?></h2>
                         <p><?= htmlspecialchars($expe['descExpe']) ?></p>
                         <div class="card-media"></div>
-                        <?php if ($isParticipant): ?>
-                            <form action="/mesExpeParticipant.php" method="post" class="inline-form">
+                        <?php if ($isParticipant && !in_array((int) $expe['idExpe'], $expesDejaInscrit, true)): ?>
+                            <form action="/inscriptionsExpe.php" method="post" class="inline-form">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                                 <input type="hidden" name="idExpe" value="<?= (int) $expe['idExpe'] ?>">
                                 <button type="submit" class="btn btn-outline card-link"><?= __t('home.register_btn') ?></button>
                             </form>

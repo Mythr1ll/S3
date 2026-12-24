@@ -11,7 +11,7 @@
 ### Contrôleurs
 - Namespace : `App\Controllers`
 - Fichier : `src/Controllers/<Nom>Controller.php`
-- Méthodes publiques retournant `void`, nommées selon l'action (index, experimentations, inscriptions, utilisateurs, admin, about, contact, mentionsLegal, mesExpeParticipant)
+- Méthodes publiques retournant `void`, nommées selon l'action (index, experimentations, inscriptionsExpe, utilisateurs, admin, about, contact, mentionsLegal, mesExpeParticipant)
 - Chaque contrôleur reçoit les modèles et le View via injection manuelle (pas de conteneur DI)
 
 ### Vues
@@ -54,7 +54,7 @@ Envoie une réponse 403 et arrête l'exécution de la page. À appeler en début
 ### Visibilité dans le header (`header.php`)
 Les liens de navigation sont conditionnels selon `$_SESSION['roles']` :
 - Enseignant-chercheur → lien "Mes expérimentations" (`/experimentations.php`)
-- Participant → liens "Mes inscriptions" (`/inscriptions.php`) et "Mes expérimentations" (`/mesExpeParticipant.php`)
+- Participant → liens "Mes inscriptions" (`/inscriptionsExpe.php`) et "Mes expérimentations" (`/mesExpeParticipant.php`)
 - Administrateur → liens "Utilisateurs" (`/utilisateurs.php`) et "Administration" (`/admin.php`)
 - Connecté → lien "Déconnexion" (`/logout.php`)
 - Non connecté → liens "Connexion" (`/signin.php`) et "Créer un compte" (`/signup.php`)

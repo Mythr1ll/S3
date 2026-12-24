@@ -20,6 +20,8 @@ spl_autoload_register(function (string $class): void {
     }
 });
 
+require_once __DIR__ . '/../src/Core/helpers.php';
+
 use App\Controllers\ApiUserController;
 use App\Controllers\AuthController;
 use App\Controllers\HomeController;
@@ -47,6 +49,7 @@ $router->post('/vueExpeParticipant.php', [HomeController::class, 'vueExpePartici
 $router->get('/vueStatsParticipant.php', [HomeController::class, 'vueStatsParticipant']);
 $router->post('/vueStatsParticipant.php', [HomeController::class, 'vueStatsParticipant']);
 $router->get('/experimentations.php', [HomeController::class,'experimentations']);
+$router->post('/experimentations.php', [HomeController::class, 'experimentations']);
 $router->get('/profilUtilisateur.php', [HomeController::class,'profilUtilisateur']);
 $router->get('/editerProfil.php', [HomeController::class, 'editerProfil']);
 $router->post('/editerProfil.php', [HomeController::class, 'editerProfil']);
@@ -68,7 +71,12 @@ $router->post('/api/users', [ApiUserController::class, 'handle']);
 $router->put('/api/users', [ApiUserController::class, 'handle']);
 $router->delete('/api/users', [ApiUserController::class, 'handle']);
 
-$router->get('/inscriptions.php', [HomeController::class, 'inscriptions']);
+$router->get('/inscriptions.php', static function (): void {
+    header('Location: /inscriptionsExpe.php', true, 301);
+    exit;
+});
+$router->get('/inscriptionsExpe.php', [HomeController::class, 'inscriptionsExpe']);
+$router->post('/inscriptionsExpe.php', [HomeController::class, 'inscriptionsExpe']);
 $router->get('/utilisateurs.php', [HomeController::class, 'utilisateurs']);
 $router->get('/admin.php', [HomeController::class, 'admin']);
 $router->get('/logout.php', [AuthController::class, 'signout']);

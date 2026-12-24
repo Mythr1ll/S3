@@ -10,16 +10,6 @@ $locales = \App\Core\I18n::getAvailableLocales();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle ?? "LabExp") ?></title>
     <link rel="stylesheet" href="/css/style.css">
-    <?php
-    // Feuille CSS propre à la page (ex: public/css/foo.css pour foo.php). Accepte aussi une liste
-    // d'URLs (fichiers locaux ou CDN) pour les pages qui en ont besoin.
-    $pageCss = $pageCss ?? (basename($currentPage, '.php') . '.css');
-    foreach ((array) $pageCss as $cssFile):
-        $href = is_file(__DIR__ . '/../../../public/css/' . $cssFile)
-            ? '/css/' . $cssFile
-            : $cssFile; ?>
-        <link rel="stylesheet" href="<?= htmlspecialchars($href) ?>">
-    <?php endforeach; ?>
 </head>
 <body class="theme-<?= htmlspecialchars($_SESSION['theme'] ?? 'light') ?>">
 
@@ -66,8 +56,8 @@ if (isset($_SESSION['idUtilisateur'])) {
             <?php endif; ?>
 
             <?php if ($isParticipant): ?>
-                <a href="/inscriptions.php"
-                   class="<?= $currentPage === 'inscriptions.php' ? 'active' : '' ?>">
+                <a href="/inscriptionsExpe.php"
+                   class="<?= $currentPage === 'inscriptionsExpe.php' ? 'active' : '' ?>">
                     <?= __t('nav.my_registrations') ?>
                 </a>
                 <a href="/mesExpeParticipant.php"

@@ -187,3 +187,48 @@ $status-red: #DC2626;
     max-width: none;
   }
 }
+
+.expe-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+  gap: 16px;
+  align-items: start;
+
+  .gestion-expe {
+    margin-top: 0;
+  }
+}
+
+.expe-card.is-selected {
+  outline: 2px solid var(--s3-action);
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+a.save-button {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.delete-button {
+  padding: 10px 20px;
+  border: 1px solid $status-red;
+  border-radius: 6px;
+  background: transparent;
+  color: $status-red;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: $status-red;
+    color: #ffffff;
+  }
+}
+
+@media (max-width: 900px) {
+  .expe-layout {
+    grid-template-columns: 1fr;
+  }
+}

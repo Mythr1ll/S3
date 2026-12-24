@@ -19,18 +19,18 @@
     </div>
 
     <?php if ($error !== ''): ?>
-      <p class="feedback error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="form-errors" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
     <?php elseif ($notice !== ''): ?>
-      <p class="feedback success" role="status"><?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?></p>
+        <p class="form-success" role="status"><?= htmlspecialchars($notice, ENT_QUOTES, 'UTF-8') ?></p>
     <?php endif; ?>
 
     <div class="content-grid">
         <section class="experiments-list" aria-label="<?= __t('expe.title') ?>">
             <?php foreach ($experimentations as $experiment):
                 $statusClass = match ($experiment['statutExpe']) {
-                    'Terminée' => 'completed',
-                    'Stoppée' => 'stopped',
-                    default => 'in-progress',
+                    'Terminée' => 'terminee',
+                    'Stoppée' => 'stoppee',
+                    default => 'en-cours',
                 };
                 $isSelected = !$creating && (int) $experiment['idExpe'] === $selectedId; ?>
                 <a class="experiment-card<?= $isSelected ? ' selected' : '' ?>" href="/gestionExpe.php?idExpe=<?= (int) $experiment['idExpe'] ?>" aria-current="<?= $isSelected ? 'page' : 'false' ?>">
@@ -38,9 +38,8 @@
                         <h2 class="experiment-name"><?= htmlspecialchars($experiment['nomExpe'], ENT_QUOTES, 'UTF-8') ?></h2>
                         <p class="experiment-description"><?= htmlspecialchars($experiment['descExpe'] ?? __t('expe.no_summary'), ENT_QUOTES, 'UTF-8') ?></p>
                     </div>
-                    <div class="card-actions">
-                        <span class="status <?= $statusClass ?>"><?= htmlspecialchars($experiment['statutExpe'], ENT_QUOTES, 'UTF-8') ?></span>
-                        <svg class="card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    <div class="expe-card-side">
+                        <span class="status status--<?= $statusClass ?>"><?= htmlspecialchars($experiment['statutExpe'], ENT_QUOTES, 'UTF-8') ?></span>
                     </div>
                 </a>
             <?php endforeach; ?>

@@ -96,8 +96,4 @@ class I18n
     }
 }
 
-// Global helper function for templates
-function __t(string $key, array $params = []): string
-{
-    return \App\Core\I18n::t($key, $params);
-}
+?>
