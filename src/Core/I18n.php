@@ -53,7 +53,7 @@ class I18n
 
     private static function loadTranslations(string $locale): void
     {
-        $file = __DIR__ . "/../../lang/{$locale}.php";
+        $file = __DIR__ . "/../lang/{$locale}.php";
         if (is_file($file)) {
             self::$translations = require $file;
         } else {
